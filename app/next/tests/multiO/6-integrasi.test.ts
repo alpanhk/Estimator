@@ -45,3 +45,20 @@ test("O6-I03 area dan kunci dari A1 dipakai apa adanya", () => {
   assert.equal(r4.area, "1802");
   assert.equal(r4.locked, false);
 });
+
+test("O6-I04 total resmi O6 == bulat rekapO A4 per sheet dan seluruh pohon", () => {
+  const p = multiFixture();
+  for (const ref of listSheetRefs(p)) {
+    const t = totalsOf(ref.project);
+    assert.ok(t);
+    dekat(t.summary.bulat, sheetRekapO(ref.project).summary.bulat, `bulat ${ref.title}`);
+    dekat(t.summary.pembulatan, sheetRekapO(ref.project).summary.pembulatan, `pembulatan ${ref.title}`);
+  }
+  const a4 = rekapO(p);
+  const o6 = scopeSummary(sheetsForScope(p, "semua"));
+  dekat(o6.basis, a4.total, "basis sebelum pembulatan == total rekapO");
+  dekat(o6.bulat, a4.bulat, "bulat seluruh pohon == rekapO.bulat");
+  dekat(o6.totalResmi, a4.bulat, "total resmi O6 == rekapO.bulat");
+  dekat(o6.pembulatan, a4.pembulatan, "selisih agregat == rekapO.pembulatan");
+  dekat(o6.totalResmi, o6.basis + o6.pembulatan, "resmi = basis + selisih");
+});

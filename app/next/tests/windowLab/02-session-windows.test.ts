@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as M from "@/docking/model";
 import { stepCloseO12 } from "@/adapters/windowO12";
-import { env, layoutFloat, multiProyek } from "./fixture";
+import { createWindowO12, type WindowO12Ports } from "@/state/windowO12";
+import { env, FakeBridge, layoutFloat, layoutRAB, multiProyek } from "./fixture";
 
 test("openSheet dua kali: jendela kedua difokuskan, bukan dibuat (tanpa duplikat)", async () => {
   const e = env();
@@ -169,4 +170,94 @@ test("tutup: flush yang melempar tetap dibatalkan dengan alasan, bukan menggantu
   });
   assert.equal(r.kind, "cancel");
   assert.deepEqual(ev, ["cancel:Penyimpanan gagal: disk putus"]);
+});
+
+// ---------- sesi sebagai jendela anak itu sendiri ----------
+// Berbeda dengan env() di atas (sesi induk yang membuka anak), di sini sesi
+// adalah jendela anaknya: selfLabel sama dengan label tiket dan tidak ada
+// record pembuka. Draf pada sesi ini adalah draf ANAK, bukan draf induk.
+
+function sesiAnakSendiri() {
+  const bridge = new FakeBridge();
+  const project = multiProyek();
+  const state = {
+    hasDraft: false,
+    flushed: 0,
+    onFlush: null as null | (() => void),
+    info: [] as string[],
+    errors: [] as string[],
+  };
+  const ports: WindowO12Ports = {
+    bridge,
+    getLayout: () => layoutRAB(),
+    setLayout: () => undefined,
+    lookupProject: (id) => (id === project.id ? project : null),
+    getProject: () => project,
+    selfLabel: "o15-sheet-S2",
+    hasActiveDraft: () => state.hasDraft,
+    panelIds: () => ["doc.rab", "tool.props"],
+    flush: () => {
+      state.flushed++;
+      state.onFlush?.();
+      return { ok: true, message: "Tersimpan & terverifikasi" };
+    },
+    isDirty: () => true,
+    notify: (kind, text) => (kind === "error" ? state.errors : state.info).push(text),
+  };
+  return { bridge, project, state, session: createWindowO12(ports) };
+}
+
+async function tiketAnak(e: ReturnType<typeof sesiAnakSendiri>) {
+  const rec = e.bridge.preopen("sheet", "S2", "P-WL");
+  const req = await e.bridge.requestClose("P-WL", rec.label, "return");
+  assert.equal(req.status, "ok");
+  if (req.status !== "ok") return null;
+  return req.value;
+}
+
+test("anak sendiri berdraf: tutup kembali dibatalkan, anak tetap terbuka dan tidak dikonfirmasi", async () => {
+  const e = sesiAnakSendiri();
+  e.state.hasDraft = true;
+  const ticket = await tiketAnak(e);
+  assert.ok(ticket);
+  if (!ticket) return;
+  const done = await e.session.onCloseRequested(ticket);
+  assert.equal(done.ok, false);
+  assert.equal(e.state.flushed, 0, "tidak ada penyimpanan/konfirmasi di bawah draf anak");
+  assert.equal(e.bridge.of("confirmClose").length, 0);
+  assert.equal(e.bridge.of("cancelClose").length, 1);
+  assert.match(e.state.errors.join(" "), /draf edit/i);
+  const list = await e.bridge.list("P-WL");
+  assert.equal(list.status, "ok");
+  if (list.status === "ok") assert.equal(list.value.length, 1, "jendela anak tetap terbuka");
+});
+
+test("anak sendiri bersih: tutup kembali disimpan lalu dikonfirmasi", async () => {
+  const e = sesiAnakSendiri();
+  const ticket = await tiketAnak(e);
+  assert.ok(ticket);
+  if (!ticket) return;
+  const done = await e.session.onCloseRequested(ticket);
+  assert.equal(done.ok, true, done.message);
+  assert.equal(e.state.flushed, 1);
+  assert.equal(e.bridge.of("confirmClose").length, 1);
+  const list = await e.bridge.list("P-WL");
+  assert.equal(list.status, "ok");
+  if (list.status === "ok") assert.equal(list.value.length, 0);
+});
+
+test("anak sendiri: draf yang muncul selama flush tetap membatalkan konfirmasi", async () => {
+  const e = sesiAnakSendiri();
+  e.state.onFlush = () => {
+    e.state.hasDraft = true;
+  };
+  const ticket = await tiketAnak(e);
+  assert.ok(ticket);
+  if (!ticket) return;
+  const done = await e.session.onCloseRequested(ticket);
+  assert.equal(done.ok, false);
+  assert.equal(e.state.flushed, 1);
+  assert.equal(e.bridge.of("confirmClose").length, 0, "konfirmasi tidak terjadi di bawah draf baru");
+  assert.equal(e.bridge.of("cancelClose").length, 1);
+  assert.match(e.state.errors.join(" "), /draf edit/i);
 });

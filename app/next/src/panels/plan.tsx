@@ -13,13 +13,12 @@ import { getUi, pkey, selectItem, setUi, usePUi, useSel, useUi } from "@/state/u
 import { elSchedule } from "./bim";
 import { ContextBar, Empty, SimTag, useCtxRow, type PanelProps } from "./common";
 import { NumInput } from "./estimasi";
-import { scheduleCoverage, scheduleReconciliation } from "@/domain/scheduleCoverage";
+import { scheduleCalendarValid, scheduleCoverage, scheduleReconciliation } from "@/domain/scheduleCoverage";
 import { criticalPath } from "@/domain/integration";
 import { evmAt } from "@/domain/evm";
 import { ScheduleDraftPanel, ScheduleUndoBar } from "./control";
 import { checkDuration, checkProgressPct, checkStartWeek } from "./controlValidation";
 import { useVersionedSummary } from "@/adapters/compute";
-import { isIsoDate } from "@/domain/harianNotes";
 import type { Project } from "@/domain/types";
 
 const W = 22;
@@ -88,8 +87,9 @@ export function JadwalDoc(_: PanelProps) {
   const acts = activities(p, p.info.minggu);
   // Sama dengan analyzeSheet MultiKendali: tanggal mulai kosong = kalender bawaan (sah),
   // ISO = sah, selain itu tidak sah sehingga item tidak dianggap terjadwal.
+  // Tanggal tersimpan pengguna hanya dibaca untuk validasi dan ditampilkan apa adanya.
   const rawStart = p.schedule?.calendar?.startDate;
-  const calendarValid = rawStart === undefined || rawStart === "" || isIsoDate(rawStart);
+  const calendarValid = scheduleCalendarValid(p);
   const coverage = scheduleCoverage(p, acts, c, calendarValid);
   const recon = scheduleReconciliation(p, { acts, c, calendarValid, status: ver.status === "ok" ? ver.summary : undefined });
   const sisaTidakTerjelaskan = recon.selisih - recon.coverage.unscheduledContract;
@@ -102,7 +102,10 @@ export function JadwalDoc(_: PanelProps) {
     return (
       <div className="pan">
         <Empty icon={ChartGantt} title="Proyek ini belum memiliki jadwal">
-          RAB aktif: {coverage.unscheduledItems.length} pekerjaan belum terjadwal ({rp(coverage.unscheduled)} biaya langsung). Aktivitas dibuat dari bab/subbab daun pada RAB, lengkap dengan dependensi awal yang dapat Anda sunting di Planning &amp; CPM. Pekerjaan bebas tanpa bab dijadwalkan terpisah di bawah.
+          RAB aktif: {coverage.unscheduledItems.length} pekerjaan belum terjadwal ({rp(coverage.unscheduled)} biaya langsung; {rp(coverage.unscheduledContract)} nilai RAB sebelum PPN). Basis biaya langsung seluruh item {rp(coverage.budget)} dan basis nilai RAB A seluruh item {rp(coverage.contract)}; jadwal bernilai {rp(recon.activityContract)} terhadap status A {rp(recon.status.a)} sehingga belum dapat dinyatakan setara.
+          {!calendarValid && (<div className="notice bad" role="status">Tanggal mulai kalender jadwal tidak sah{rawStart ? ` (tersimpan: “${rawStart}”)` : ""}; tanggal tersimpan tidak diubah. Perbaiki tanggal mulai kalender itu sendiri — sampai sah, cakupan jadwal ditahan 0 dan nominal yang sama tidak dianggap setara.</div>)}
+          {coverage.budget <= 0 && coverage.contract <= 0 && " Persentase cakupan tidak dihitung karena dasar pembagi tidak positif; itu bukan cakupan 0% yang setara."}
+          {" "}Aktivitas dibuat dari bab/subbab daun pada RAB, lengkap dengan dependensi awal yang dapat Anda sunting di Planning &amp; CPM. Pekerjaan bebas tanpa bab dijadwalkan terpisah di bawah.
           <ScheduleDraftPanel p={p} testId="jadwal-buat-draf" />
         </Empty>
         <JadwalkanBebas p={p} />
@@ -154,7 +157,7 @@ export function JadwalDoc(_: PanelProps) {
         <span className="chip err">{cpm.critical.length} jalur kritis</span><span className="muted">Kurva S linear per aktivitas</span>
       </div>
       <ScheduleUndoBar p={p} testId="jadwal-undo" />
-      <div className="ptool" role="status">RAB aktif · biaya langsung terjadwal {rp(coverage.scheduled)} dari {rp(coverage.budget)} · cakupan {coverage.budget > 0 ? fmt(coverage.scheduled / coverage.budget * 100, 1) : "—"}% · {coverage.unscheduledItems.length} pekerjaan belum terjadwal. Lihat Multi-RAB → Kendali untuk rincian lintas RAB.</div>
+      <div className="ptool" role="status">RAB aktif · biaya langsung terjadwal {rp(coverage.scheduled)} dari {rp(coverage.budget)} · cakupan {recon.persenCakupanLangsung !== null ? fmt(recon.persenCakupanLangsung, 1) : "—"}% · {coverage.unscheduledItems.length} pekerjaan belum terjadwal{!calendarValid ? " · kalender tidak sah — cakupan ditahan sampai tanggal mulai kalender diperbaiki" : ""}. Lihat Multi-RAB → Kendali untuk rincian lintas RAB.</div>
       {serentak && (
         <div className="notice" role="status" data-testid="jadwal-serentak">
           Semua {leavesValid.length} kegiatan berdurasi 1 minggu dan mulai M{leavesValid[0].start + 1}; kurva S rencana mencapai {fmt(kurvaSerentak ?? 0, 1)}% pada minggu ke-{mingguSerentak} (bobot RAB {rp(nilaiValid)}). Ini bawaan lag/durasi, bukan progres nyata; ubah durasi atau lag massal lewat pratinjau di Planning &amp; CPM sebelum menyimpulkan jadwal.
@@ -174,10 +177,12 @@ export function JadwalDoc(_: PanelProps) {
       )}
       <details className="ptool" open={recon.perluPerhatian} data-testid="jadwal-rekonsiliasi">
         <summary>
-          Rekonsiliasi jadwal ↔ status RAB: jadwal {rp(recon.activityContract)} vs status A {rp(recon.status.a)} · {recon.setara ? "setara" : `selisih ${rp(recon.selisih)}`} · PPN dan pembulatan terpisah
+          Rekonsiliasi jadwal ↔ status RAB: jadwal {rp(recon.activityContract)} vs status A {rp(recon.status.a)} · {recon.setara ? "setara" : recon.nominalSama ? "nominal sama, belum dapat dinyatakan setara" : `selisih ${rp(recon.selisih)}`} · PPN dan pembulatan terpisah
         </summary>
         <div className="muted small" style={{ margin: "4px 0" }}>
-          Dokumen: RAB aktif {p.info.name || "(tanpa nama)"} · lingkup: {recon.activityCount} kegiatan terjadwal{recon.activityInvalid ? ` · ${recon.activityInvalid} kegiatan tidak sah` : ""} · basis nilai RAB sebelum PPN.
+          Dokumen: RAB aktif {p.info.name || "(tanpa nama)"} · lingkup: {calendarValid
+            ? `${recon.activityCount} kegiatan daun sah; ${recon.jumlahItemTerjadwal} dari ${recon.jumlahItem} item tercakup`
+            : `${recon.activityCount} kegiatan daun sah menurut minggu relatif, tetapi ${recon.jumlahItemTerjadwal} dari ${recon.jumlahItem} item tercakup karena kalender tidak sah`}{recon.activityInvalid ? ` · ${recon.activityInvalid} kegiatan tidak sah` : ""} · kalender: {calendarValid ? (rawStart ? `sah (${rawStart})` : "bawaan — tanggal mulai kosong") : `tidak sah (tersimpan: “${rawStart ?? ""}”; tidak diubah)`} · basis nilai RAB sebelum PPN; biaya langsung/RAP terpisah.
           {` ${statusSumber}`}
         </div>
         <table className="tbl">
@@ -185,10 +190,12 @@ export function JadwalDoc(_: PanelProps) {
           <tbody>
             <tr><td>Status RAB A (sebelum PPN)</td><td className="num">{rp(recon.status.a)}</td><td>nilai kontrak seluruh item</td></tr>
             <tr><td>Jumlah nilai item RAB</td><td className="num">{rp(recon.coverage.contract)}</td><td>selisih status {rp(recon.selisihStatus)}</td></tr>
-            <tr><td>Jadwal: nilai kegiatan terjadwal</td><td className="num">{rp(recon.activityContract)}</td><td>{recon.activityCount} kegiatan daun</td></tr>
+            <tr><td>Jadwal: nilai kegiatan daun sah</td><td className="num">{rp(recon.activityContract)}</td><td>{calendarValid ? `${recon.activityCount} kegiatan daun sah` : `${recon.activityCount} kegiatan daun sah menurut minggu relatif — bukan cakupan karena kalender tidak sah`}</td></tr>
             <tr><td>Nilai item tercakup jadwal</td><td className="num">{rp(recon.coverage.scheduledContract)}</td><td>selisih kegiatan {rp(recon.selisihKegiatan)}</td></tr>
-            <tr className="grand"><td>Selisih status − jadwal</td><td className="num">{rp(recon.selisih)}</td><td>{recon.setara ? "setara" : recon.terjelaskan ? "dijelaskan item belum terjadwal" : "tidak sepenuhnya dijelaskan"}</td></tr>
-            <tr><td>Sisa setelah item belum terjadwal</td><td className="num">{rp(sisaTidakTerjelaskan)}</td><td>{recon.terjelaskan ? "dijelaskan item belum tercakup" : Math.abs(sisaTidakTerjelaskan) <= 0.01 ? "0, tetapi ada selisih lain yang saling menutup; lihat peringatan" : "belum dijelaskan; periksa dokumen berbeda, kegiatan ganda, atau baris tak terpetakan"}</td></tr>
+            <tr><td>Cakupan jadwal (biaya langsung RAP)</td><td className="num">{recon.persenCakupanLangsung !== null ? `${fmt(recon.persenCakupanLangsung, 1)}%` : "—"}</td><td>terjadwal {rp(recon.coverage.scheduled)} dari {rp(recon.coverage.budget)} biaya langsung{recon.persenCakupanLangsung === null ? "; dasar pembagi tidak positif — persen tidak dihitung, bukan 0%" : ""}</td></tr>
+            <tr><td>Cakupan jadwal (nilai RAB A)</td><td className="num">{recon.persenCakupanKontrak !== null ? `${fmt(recon.persenCakupanKontrak, 1)}%` : "—"}</td><td>terjadwal {rp(recon.coverage.scheduledContract)} dari {rp(recon.coverage.contract)} nilai RAB sebelum PPN{recon.persenCakupanKontrak === null ? "; dasar pembagi tidak positif — persen tidak dihitung, bukan 0%" : ""}</td></tr>
+            <tr className="grand"><td>Selisih status − jadwal</td><td className="num">{rp(recon.selisih)}</td><td>{recon.setara ? "setara" : recon.nominalSama ? "nominal sama, tetapi validitas/cakupan/basis belum terpenuhi; lihat peringatan" : recon.terjelaskan ? "dijelaskan item belum terjadwal" : "tidak sepenuhnya dijelaskan"}</td></tr>
+            <tr><td>Sisa setelah item belum terjadwal</td><td className="num">{rp(sisaTidakTerjelaskan)}</td><td>{!calendarValid ? "timbul karena cakupan digerbang kalender tidak sah (0 tercakup), sedangkan kegiatan daun tetap dijumlahkan menurut minggu relatif; lihat selisih kegiatan dan peringatan" : recon.terjelaskan ? "dijelaskan item belum tercakup" : Math.abs(sisaTidakTerjelaskan) <= 0.01 ? "0, tetapi ada selisih lain yang saling menutup; lihat peringatan" : "belum dijelaskan; periksa dokumen berbeda, kegiatan ganda, atau baris tak terpetakan"}</td></tr>
             <tr><td>Item belum tercakup jadwal</td><td className="num">{rp(recon.coverage.unscheduledContract)}</td><td>{recon.coverage.unscheduledItems.length} item</td></tr>
             <tr><td>Biaya langsung status (RAP)</td><td className="num">{rp(recon.status.rap)}</td><td>markup {rp(recon.markup)}</td></tr>
             <tr><td>Biaya langsung kegiatan</td><td className="num">{rp(recon.activityDirect)}</td><td>item tercakup {rp(recon.coverage.scheduled)}</td></tr>

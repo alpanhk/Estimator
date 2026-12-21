@@ -4,7 +4,7 @@
 import type { Project, VolRow, VolumeCell, VolumeColumn, VolumeTable, WorkItem } from "./types";
 import { activeVolumeTable, sheetViews, tableOutputColumn, VOLUME_ISSUE_CODES, type VolumeIssue } from "./volumeP1";
 import { evaluateFormulaSet, evaluateTableCell, type FormulaContext, type FormulaSetEntry } from "./volumeP3";
-import { buildRefGraph, createRefResolver, resolveRefValue, type RefGraph } from "./volumeP4";
+import { createRefResolver } from "./volumeP4";
 import { volRowCheck } from "./volume";
 
 function columnLetter(i: number): string {
@@ -283,12 +283,41 @@ const cellHasContent = (c: VolumeCell | undefined): boolean => {
   return (c.refIds?.length ?? 0) > 0;
 };
 
+/**
+ * Klasifikasi isi baris selaras P9 (`rowContentKind` di volumeP9):
+ * - `berisi`: ada sel masukan non-formula berisi — termasuk rumus pada kolom
+ *   masukan non-formula (tetap masukan nyata), teks nyata, atau rujukan;
+ * - `templat`: hanya sel rumus yang berisi, tanpa masukan nyata.
+ * Sel rumus saja tidak membuat baris menjadi baris nyata; templat baru
+ * diabaikan di keluaran bila rumusnya terbukti sah (probe di
+ * `evaluateTableA12`), bukan semua baris berumus.
+ */
+function rowContentKindA12(row: VolumeTable["rows"][number], columns: readonly VolumeColumn[]): { berisi: boolean; templat: boolean } {
+  const byId = new Map(columns.map((c) => [c.id, c]));
+  let hasFormula = false;
+  let hasNonFormulaInput = false;
+  for (const [columnId, cell] of Object.entries(row.cells ?? {})) {
+    if (!cellHasContent(cell)) continue;
+    const col = byId.get(columnId);
+    const startsFormula = typeof cell.raw === "string" && cell.raw.trim().startsWith("=");
+    if (startsFormula || col?.type === "formula") hasFormula = true;
+    if (!col) {
+      if (!startsFormula) hasNonFormulaInput = true;
+    } else if (col.type !== "formula") {
+      hasNonFormulaInput = true;
+    }
+  }
+  return { berisi: hasNonFormulaInput, templat: hasFormula && !hasNonFormulaInput };
+}
+
 export interface EvaluatedTableA12 {
   rows: { rowId: string; cells: Record<string, VolumeCell>; issues: VolumeIssue[] }[];
   /**
-   * `rows` = baris berisi (placeholder kosong tidak dihitung), `filled` = baris
-   * yang keluarannya angka, `complete` = tidak ada baris berisi yang keluaran-
-   * nya hilang sehingga total tidak pernah merupakan jumlah sebagian.
+   * `rows` = baris yang dihitung ke keluaran (baris berisi atau templat
+   * berumus cacat), `filled` = baris yang keluarannya angka, `complete` =
+   * tidak ada baris terhitung yang keluarannya hilang sehingga total tidak
+   * pernah merupakan jumlah sebagian. Baris templat berumus sah yang hanya
+   * menunggu masukan tidak dihitung.
    */
   output: { columnId?: string; name?: string; value: number; filled: number; rows: number; complete: boolean };
   issues: VolumeIssue[];
@@ -319,15 +348,30 @@ export function evaluateTableA12(t: VolumeTable): EvaluatedTableA12 {
   const columns = logicalColumns(t, order);
   const deletedColumns = deletedFormulaColumns(t);
   const entries: FormulaSetEntry[] = [];
+  const probeEntries: FormulaSetEntry[] = [];
+  const formulaKeysByRow: { key: string; columnId: string }[][] = t.rows.map(() => []);
   const baseCells = new Map<string, number | string>();
   t.rows.forEach((row, ri) => {
     const aliases = new Map<string, string>();
+    // Alias probe: semua kolom yang ada (bukan hanya sel berisi) agar rumus
+    // templat dapat dinilai sah/tidaknya tanpa masukan. Nilai probe hanya
+    // untuk vonis sah, tidak pernah diterbitkan (lihat templateProbeForRow).
+    const probeAliases = new Map<string, string>();
+    for (const col of columns) {
+      const probeKey = address(col, ri);
+      const label = paramKey(col.name);
+      if (label) probeAliases.set(label.toUpperCase(), probeKey);
+      probeAliases.set(col.id.toUpperCase(), probeKey);
+    }
     for (const col of columns) {
       const cell = row.cells[col.id];
       if (!cell) continue;
       const key = address(col, ri);
-      if (isCalculatedColumn(col) && cell.raw?.trim()) entries.push({ key, expr: cell.raw, aliases });
-      else {
+      if (isCalculatedColumn(col) && cell.raw?.trim()) {
+        entries.push({ key, expr: cell.raw, aliases });
+        probeEntries.push({ key, expr: cell.raw, aliases: probeAliases });
+        formulaKeysByRow[ri]!.push({ key, columnId: col.id });
+      } else {
         const value = evaluateTableCell(cell, col).value;
         if (typeof value === "number" || typeof value === "string") baseCells.set(key, value);
       }
@@ -339,39 +383,142 @@ export function evaluateTableA12(t: VolumeTable): EvaluatedTableA12 {
     }
   });
   const evaluated = evaluateFormulaSet(entries, { cells: baseCells, deletedColumns, decimalComma: true });
+  // Validasi rumus templat tanpa menerbitkan nilai fallback: sel yang benar-
+  // benar kosong diisi angka probe positif berbeda per kolom (dua putaran
+  // berlawanan agar galat akibat pilihan probe, mis. penyebut nol karena
+  // probe, tidak salah vonis), lalu rumus baris dinilai ulang dari raw yang
+  // sama. Rumus sah hanya menunggu masukan bila semua rumusnya berhasil
+  // pada salah satu putaran; cacat/titik desimal, nama salah, siklus, dan
+  // bagi nol literal gagal di kedua putaran. Nilai probe tidak pernah
+  // masuk sel atau total — hanya vonis sah/tidaknya yang dipakai.
+  const formulaKeySet = new Set(probeEntries.map((e) => e.key));
+  const probeBaseCells = (round: 1 | 2): Map<string, number | string> => {
+    const cells = new Map(baseCells);
+    t.rows.forEach((row, ri) => {
+      for (const col of columns) {
+        const key = address(col, ri);
+        if (formulaKeySet.has(key)) continue;
+        if (cellHasContent(row.cells[col.id])) continue;
+        const base = cells.get(key);
+        if (typeof base === "number" || (typeof base === "string" && base.trim() !== "")) continue;
+        const ci = slots.get(col.id) ?? 0;
+        cells.set(key, round === 1 ? 2 + ci : 102 + Math.max(0, order.length - 1 - ci));
+      }
+    });
+    return cells;
+  };
+  let probeRound1: ReturnType<typeof evaluateFormulaSet> | undefined;
+  let probeRound2: ReturnType<typeof evaluateFormulaSet> | undefined;
+  const templateProbeForRow = (ri: number): { valid: boolean; firstErrors: Map<string, string> } => {
+    const keys = formulaKeysByRow[ri] ?? [];
+    if (!keys.length) return { valid: false, firstErrors: new Map() };
+    probeRound1 ??= evaluateFormulaSet(probeEntries, { cells: probeBaseCells(1), deletedColumns, decimalComma: true });
+    const round1 = probeRound1;
+    if (keys.every(({ key }) => round1.results.get(key)?.ok)) return { valid: true, firstErrors: new Map() };
+    probeRound2 ??= evaluateFormulaSet(probeEntries, { cells: probeBaseCells(2), deletedColumns, decimalComma: true });
+    const round2 = probeRound2;
+    const valid = keys.every(({ key }) => round2.results.get(key)?.ok);
+    const firstErrors = new Map<string, string>();
+    if (!valid) {
+      for (const { key } of keys) {
+        const r1 = round1.results.get(key);
+        const r2 = round2.results.get(key);
+        if (!r1 || r1.ok || !r2 || r2.ok) continue;
+        firstErrors.set(key, r1.error);
+      }
+    }
+    return { valid, firstErrors };
+  };
   let total = 0;
   let filled = 0;
   let outputRows = 0;
   let complete = true;
   t.rows.forEach((row, ri) => {
     const cells: Record<string, VolumeCell> = {};
-    const rowIssues: VolumeIssue[] = [];
+    const cellIssueRecords: { columnId: string; issue: VolumeIssue }[] = [];
     t.columns.forEach((col) => {
       const cell = row.cells[col.id];
       if (!cell) return;
       const ev = evaluateTableCell(cell, col, {}, evaluated.results.get(address(col, ri)));
       cells[col.id] = ev;
-      if (ev.status === "error") rowIssues.push({ code: VOLUME_ISSUE_CODES.CELL, sev: "error", msg: `${col.name}: ${ev.msg ?? "nilai tidak sah"}`, rowId: row.id });
-      else if (ev.status === "warn") rowIssues.push({ code: VOLUME_ISSUE_CODES.CELL, sev: "warn", msg: `${col.name}: ${ev.msg ?? "periksa nilai"}`, rowId: row.id });
+      if (ev.status === "error") cellIssueRecords.push({ columnId: col.id, issue: { code: VOLUME_ISSUE_CODES.CELL, sev: "error", msg: `${col.name}: ${ev.msg ?? "nilai tidak sah"}`, rowId: row.id } });
+      else if (ev.status === "warn") cellIssueRecords.push({ columnId: col.id, issue: { code: VOLUME_ISSUE_CODES.CELL, sev: "warn", msg: `${col.name}: ${ev.msg ?? "periksa nilai"}`, rowId: row.id } });
     });
-    // Dimensi wajib kosong/tidak sah dibedakan dari nol eksplisit SEBELUM total
-    // dihitung, agar sel bermasalah tidak ikut menyumbang nominal.
-    for (const { columnId, issue } of dimensionIssuesForRow(t, row, cells, ri)) {
-      const cur = cells[columnId];
-      if (cur) cells[columnId] = { ...cur, value: null, status: "error", msg: cur.msg ? `${issue.msg}; ${cur.msg}` : issue.msg };
-      rowIssues.push(issue);
+    // Hitung hanya masukan nyata dan hasil sah. Baris templat (hanya rumus,
+    // tanpa masukan non-formula) diabaikan hanya bila probe membuktikan
+    // rumusnya sah dan gagal semata karena masukan masih kosong; rumus
+    // mandiri yang menghasilkan angka tetap dihitung di bawah. Templat
+    // berumus cacat tetap memblokir dan pesannya tidak ditutupi dimensi
+    // wajib, agar galat manualnya terlihat apa adanya.
+    const kind = rowContentKindA12(row, t.columns);
+    const outValue = outCol ? cells[outCol.id]?.value : undefined;
+    const outFinite = typeof outValue === "number" && Number.isFinite(outValue);
+    let ignorableTemplate = false;
+    let defectiveTemplateErrors: Map<string, string> | undefined;
+    if (outCol && kind.templat && !outFinite) {
+      const probe = templateProbeForRow(ri);
+      if (probe.valid) ignorableTemplate = true;
+      else defectiveTemplateErrors = probe.firstErrors;
     }
-    const berisi = Object.values(row.cells).some(cellHasContent);
-    if (outCol && berisi) {
-      outputRows++;
-      const v = cells[outCol.id]?.value;
-      if (typeof v === "number" && Number.isFinite(v)) {
-        total += v;
+    const entryColumnIds = new Set((formulaKeysByRow[ri] ?? []).map(({ columnId }) => columnId));
+    // Dimensi wajib kosong/tidak sah dibedakan dari nol eksplisit SEBELUM total
+    // dihitung, agar sel bermasalah tidak ikut menyumbang nominal. Untuk
+    // templat sah pesan dimensi wajib tetap ditempelkan ke sel (penanda
+    // yang dibaca P9 untuk tidak menuduh baris menunggu masukan), tetapi
+    // tidak diterbitkan sebagai masalah; untuk templat cacat pesan galat
+    // probe yang intrinsik menggantikan pesan tanpa-masukan yang samar.
+    const dimIssues = defectiveTemplateErrors ? [] : dimensionIssuesForRow(t, row, cells, ri);
+    if (defectiveTemplateErrors) {
+      for (const { key, columnId } of formulaKeysByRow[ri] ?? []) {
+        const err = defectiveTemplateErrors.get(key);
+        if (!err) continue;
+        const cur = cells[columnId];
+        if (!cur || cur.status !== "error") continue;
+        cells[columnId] = { ...cur, value: null, status: "error", msg: err };
+        const rec = cellIssueRecords.find((r) => r.columnId === columnId && r.issue.sev === "error");
+        if (rec) rec.issue = { ...rec.issue, msg: `${t.columns.find((c) => c.id === columnId)?.name ?? columnId}: ${err}` };
+      }
+    } else {
+      for (const { columnId, issue } of dimIssues) {
+        const cur = cells[columnId];
+        if (cur) cells[columnId] = { ...cur, value: null, status: "error", msg: cur.msg ? `${issue.msg}; ${cur.msg}` : issue.msg };
+      }
+      if (ignorableTemplate) {
+        // Sel dependen dalam rantai rumus templat (mis. VOL =ISI) mewarisi
+        // galat parameter sel akar tanpa penanda dimensi; tempelkan pesan
+        // akar yang sama agar P9 tidak menuduhnya galat terpisah.
+        const rootMsg = dimIssues.length ? [...new Set(dimIssues.map(({ issue }) => issue.msg))].join("; ") : "nilai wajib: masukan rumus belum diisi (kosong ≠ 0)";
+        for (const columnId of entryColumnIds) {
+          const cur = cells[columnId];
+          if (!cur || cur.status !== "error") continue;
+          if (cur.msg && /dimensi wajib|nilai wajib/.test(cur.msg)) continue;
+          cells[columnId] = { ...cur, msg: cur.msg ? `${rootMsg}; ${cur.msg}` : rootMsg };
+        }
+      }
+    }
+    const rowIssues: VolumeIssue[] = [];
+    for (const rec of cellIssueRecords) {
+      if (ignorableTemplate && rec.issue.sev === "error" && entryColumnIds.has(rec.columnId)) continue;
+      rowIssues.push(rec.issue);
+    }
+    if (!ignorableTemplate && !defectiveTemplateErrors) {
+      for (const { issue } of dimIssues) rowIssues.push(issue);
+    }
+    if (outCol) {
+      if (outFinite) {
+        // Hasil sah selalu dihitung (termasuk rumus angka mandiri, nol
+        // eksplisit, dan negatif); tidak pernah memakai nilai probe.
+        total += outValue as number;
         filled++;
-      } else {
-        // Baris berisi tanpa angka keluaran = total sebagian, bukan 0.
+        outputRows++;
+      } else if (!ignorableTemplate && (kind.berisi || kind.templat)) {
+        // Baris berisi nyata tanpa angka keluaran, atau templat berumus
+        // cacat, membuat total tidak lengkap — bukan 0 dan bukan
+        // abaikan diam-diam.
+        outputRows++;
         complete = false;
       }
+      // Baris templat sah dan baris placeholder kosong tidak dihitung.
     }
     issues.push(...rowIssues);
     rows.push({ rowId: row.id, cells, issues: rowIssues });
@@ -515,7 +662,9 @@ export function syncTableCache(t: VolumeTable): VolumeTable {
 
 /** Satu putaran: semua tabel disegarkan terhadap snapshot masukan yang sama. */
 function refreshVolumePass(p: Project): { next: Project; changed: boolean } {
-  const resolver = createRefResolver(p);
+  // Satu resolver per snapshot konteks yang sah: seluruh tabel pada putaran
+  // ini membaca graf/indeks yang sama, bukan resolver baru per tabel/baris.
+  const resolver = revisionRefResolver(p);
   const sheets = new Map<string, Project>();
   let changed = false;
   for (const view of sheetViews(p)) {
@@ -559,6 +708,22 @@ function rebuildWithSheets(p: Project, sheets: Map<string, Project>): Project {
   };
 }
 
+/**
+ * Masalah P4 yang membatalkan nilai referensi pada revisi (sama dengan
+ * REF_BLOCKING di builder DTO): target hilang, ambigu, atau siklus.
+ * REF_UNIT hanya peringatan satuan dan tidak memblokir angka yang sah.
+ *
+ * Predikat ini SENGAJA tidak membaca `VOLUME_ISSUE_CODES` saat evaluasi
+ * top-level modul: siklus volumeP1 → compute → volumeA12 → volumeP1 berarti
+ * badan volumeA12 dapat dievaluasi sebelum konstanta volumeP1 tersedia
+ * (TDZ) bila volumeP1 adalah titik masuk. Kode dibaca hanya saat filter
+ * issues dijalankan, lama setelah seluruh modul termuat.
+ */
+const isRefBlockingIssue = (issue: VolumeIssue): boolean =>
+  issue.code === VOLUME_ISSUE_CODES.REF ||
+  issue.code === VOLUME_ISSUE_CODES.REF_TARGET ||
+  issue.code === VOLUME_ISSUE_CODES.REF_CYCLE;
+
 /** Segarkan satu tabel: nilai kolom referensi dari graf, lalu semua sel rumus dari `raw`. */
 function refreshTable(
   p: Project,
@@ -577,16 +742,24 @@ function refreshTable(
       const isRefUse = !!col.ref || (col.type === "reference" && (cell.refIds?.length ?? 0) > 0);
       if (!isRefUse) continue;
       const res = resolver.resolve({ sheetId, itemId, rowId: row.id, tableId: t.id, columnId: col.id });
-      if (Number.isFinite(res.value)) {
+      // Masalah pemblokir (target hilang/ambigu/siklus) membatalkan nilai
+      // resolver — termasuk fallback manual P4 — untuk keperluan total:
+      // sel tak valid tidak menyumbang angka cache lama ke rumus turunan,
+      // dan pesannya tetap terlihat pada salinan revisi.
+      const blockers = res.issues.filter(isRefBlockingIssue);
+      if (Number.isFinite(res.value) && !blockers.length) {
         if (cell.value !== res.value || cell.status !== "ok" || cell.msg !== undefined) {
           const next = { ...cell, value: res.value, status: "ok" as const };
           delete next.msg;
           cells[col.id] = next;
           rowChanged = true;
         }
-      } else if (cell.status !== "error" || cell.msg !== "referensi tidak terselesaikan") {
-        cells[col.id] = { ...cell, status: "error", msg: "referensi tidak terselesaikan" };
-        rowChanged = true;
+      } else {
+        const msg = blockers.length ? blockers.map((i) => i.msg).join("; ") : "referensi tidak terselesaikan";
+        if (cell.value !== null || cell.status !== "error" || cell.msg !== msg) {
+          cells[col.id] = { ...cell, value: null, status: "error", msg };
+          rowChanged = true;
+        }
       }
     }
     return rowChanged ? { ...row, cells } : row;
@@ -614,6 +787,49 @@ function refreshTable(
 }
 
 /**
+ * Tabel aktif dari revisi perhitungan TERKINI bila proyek tersedia.
+ *
+ * Pembacaan tabel aktif tidak boleh mendahului `calculationRevision`:
+ * kolom referensi pada tabel asli bisa memuat cache lama (mis. parameter
+ * sumber baru diubah tanpa sel turunan difokuskan/F2+Enter), sehingga
+ * evaluator lokal akan menghitung rumus dari angka basi. Dengan proyek,
+ * tabel dicari pada item yang sama di revisi (sheet diminta lebih dulu,
+ * lalu pencarian cadangan lintas sheet); tanpa proyek, tabel asli dipakai
+ * apa adanya (rumus lokal tetap dinilai ulang dari `raw`).
+ */
+export function revisedActiveTable(p: Project | undefined, it: WorkItem, sheetId?: string): VolumeTable | undefined {
+  const original = activeVolumeTable(it);
+  if (!original) return undefined;
+  if (!p) return original;
+  const rev = calculationRevision(p);
+  const sid = sheetId ?? rev.multiRab?.activeId ?? rev.id;
+  const views = sheetViews(rev);
+  const inSheet = views.find((v) => v.sheetId === sid)?.project.items.find((x) => x.id === it.id);
+  const rit = inSheet ?? views.flatMap((v) => v.project.items).find((x) => x.id === it.id) ?? rev.items.find((x) => x.id === it.id);
+  return (rit ? activeVolumeTable(rit) : undefined) ?? original;
+}
+
+export interface ActiveTableEvaluationA12 {
+  table: VolumeTable;
+  outputColumn: VolumeColumn;
+  ev: EvaluatedTableA12;
+}
+
+/**
+ * Evaluasi tabel aktif pekerjaan pada revisi terkini (bila proyek tersedia)
+ * — SATU objek tabel yang sama untuk keputusan kelengkapan dan nilai, agar
+ * pembaca (RAB, builder DTO, dokumen) tidak mencampur tabel pra-revisi
+ * dengan hasil revisi. Undefined bila tidak ada tabel aktif ber-keluaran.
+ */
+export function activeTableEvaluationA12(it: WorkItem, p?: Project, sheetId?: string): ActiveTableEvaluationA12 | undefined {
+  const table = revisedActiveTable(p, it, sheetId);
+  if (!table) return undefined;
+  const outputColumn = tableOutputColumn(table);
+  if (!outputColumn) return undefined;
+  return { table, outputColumn, ev: evaluateTableA12(table) };
+}
+
+/**
  * Volume neto satu pekerjaan menurut aturan anti hitung ganda P1:
  * - tabel aktif + kolom keluaran → total keluaran tabel (A3) yang lengkap; rincian
  *   lama/qty hanyalah riwayat dan tidak pernah menahan atau menggantikan hasil tabel;
@@ -622,10 +838,13 @@ function refreshTable(
  *   (rantai, faktor, tanda, siklus; nilai tak terselesaikan tidak pernah dianggap 0);
  * - tanpa keluaran tabel → rincian lama (`volSum`), lalu qty langsung (perilaku lama).
  *
- * Catatan: jalur referensi memakai `calculationRevision` (kolom referensi dari
- * graf P4, sel rumus dinilai ulang dari raw), sehingga tidak ada cache basi yang
- * terbaca sebagai hasil sekarang. Audit Volume (P9) tetap memeriksa cache asli
- * dan menahan final bila kedaluwarsa; draf tetap dapat disimpan.
+ * Catatan: bila proyek tersedia, KEDUA jalur aktif (keluaran tabel dan
+ * referensi) memakai `calculationRevision` (kolom referensi dari graf P4,
+ * sel rumus dinilai ulang dari raw), sehingga tidak ada cache basi yang
+ * terbaca sebagai hasil sekarang — perubahan parameter sumber langsung
+ * terlihat tanpa F2+Enter pada sel turunan. Audit Volume (P9) tetap
+ * memeriksa cache asli dan menahan final bila kedaluwarsa; draf tetap
+ * dapat disimpan.
  */
 export function itemVolumeA12(it: WorkItem, legacySum: (rows: VolRow[]) => number, p?: Project, sheetId?: string): number {
   const table = activeVolumeTable(it);
@@ -642,8 +861,13 @@ export function itemVolumeA12(it: WorkItem, legacySum: (rows: VolRow[]) => numbe
   // juga NaN, bukan 0 dan bukan qty manual: 0 hanya sah bila memang ada sel
   // keluaran bernilai 0 eksplisit.
   if (table && tableOutput) {
-    const ev = evaluateTableA12(table);
-    return ev.output.complete && ev.output.filled ? ev.output.value : Number.NaN;
+    // Tabel dari revisi terkini (bila proyek diketahui): referensi pada
+    // tabel diselesaikan graf P4 lebih dulu, rumus dinilai dari hasil itu.
+    // Membaca tabel asli di sini akan menerbitkan cache lama sebagai hasil
+    // sekarang dan/atau mencampurnya dengan riwayat manual.
+    const active = activeTableEvaluationA12(it, p, sheetId);
+    if (!active) return Number.NaN;
+    return active.ev.output.complete && active.ev.output.filled ? active.ev.output.value : Number.NaN;
   }
   if (p && hasItemRefs(it)) {
     // Revisi segar: resolver membaca kolom referensi dan sel rumus dari raw,
@@ -658,13 +882,35 @@ export function itemVolumeA12(it: WorkItem, legacySum: (rows: VolRow[]) => numbe
   return it.qty ?? 0;
 }
 
+const refResolverCache = new WeakMap<Project, ReturnType<typeof createRefResolver>>();
+
 /**
- * Nilai satu node referensi (item/baris/sel) pada sheet tertentu.
+ * Satu resolver graf P4 per obyek proyek revisi (konteks yang sah): graf dan
+ * indeks dibangun sekali untuk seluruh pembacaan pada revisi itu. Tiap
+ * `resolve` tetap memakai memo/siklus sendiri (kontrak P4), jadi nilai antar
+ * pembacaan tidak tercampur dan resolver tidak pernah membaca cache proyek
+ * pra-revisi.
+ */
+export function revisionRefResolver(p: Project): ReturnType<typeof createRefResolver> {
+  let r = refResolverCache.get(p);
+  if (!r) {
+    r = createRefResolver(p);
+    refResolverCache.set(p, r);
+  }
+  return r;
+}
+
+/**
+ * Nilai satu node referensi (item/baris/sel) pada sheet tertentu, diselesaikan
+ * pada revisi perhitungan TERKINI — bukan graf/cache proyek asal. Revisi dari
+ * revisi itu sendiri, jadi pemanggil yang sudah melewati `calculationRevision`
+ * tidak menghitung ulang.
  * NaN = tidak terselesaikan (siklus/target hilang) — pemanggil wajib menanganinya
  * eksplisit, tidak boleh menganggapnya 0.
  */
 export function resolveVolumeNode(p: Project, sheetId: string, from: { itemId: string; rowId?: string; tableId?: string; columnId?: string }): number {
-  return resolveRefValue(p, graphOf(p), { sheetId, ...from }).value;
+  const rev = calculationRevision(p);
+  return revisionRefResolver(rev).resolve({ sheetId, ...from }).value;
 }
 
 /**
@@ -675,17 +921,10 @@ export function resolveVolumeNode(p: Project, sheetId: string, from: { itemId: s
  */
 export function resolveRowVolumeA12(p: Project, sheetId: string, itemId: string, rowId: string): { value: number; issues: VolumeIssue[] } {
   const rev = calculationRevision(p);
-  const r = createRefResolver(rev).resolve({ sheetId, itemId, rowId });
+  // Resolver yang sama untuk semua baris pada revisi ini (builder DTO
+  // memanggil berulang per baris ber-referensi).
+  const r = revisionRefResolver(rev).resolve({ sheetId, itemId, rowId });
   return { value: r.value, issues: r.issues };
-}
-
-function graphOf(p: Project): RefGraph {
-  let g = refGraphCache.get(p);
-  if (!g) {
-    g = buildRefGraph(p);
-    refGraphCache.set(p, g);
-  }
-  return g;
 }
 
 /** Apakah pekerjaan memakai referensi eksplisit (sumber sisi graf P4)? */
@@ -699,5 +938,3 @@ export function hasItemRefs(it: WorkItem): boolean {
   }
   return false;
 }
-
-const refGraphCache = new WeakMap<Project, RefGraph>();

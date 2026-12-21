@@ -25,6 +25,11 @@ import {
   volumeTablesFromWire,
   volumeTablesToWire,
 } from "@/domain/volumeP1";
+// Regresi UAT04-REF: impor volumeP1 di atas tetap yang pertama agar berkas ini
+// menjadi kasus titik-masuk P1 (P1 → compute → volumeA12 → P1). Impor A12
+// berikut hanya dipakai sesudah modul-modul itu termuat.
+import { volSum } from "@/domain/volume";
+import { itemVolumeA12 } from "@/domain/volumeA12";
 
 const info = (name = "Proyek Tabel"): ProjectInfo => ({
   name, lokasi: "", tahun: 2026, pemilik: "", sumberHarga: "", acuan: "",
@@ -302,4 +307,43 @@ test("ID tabel/kolom/baris baru: unik terhadap yang sudah dipakai dan berprefiks
   }
   assert.match(newVolumeTableId("table"), /^VT-/);
   assert.match(newVolumeTableId("row"), /^VTR-/);
+});
+
+// ---------- UAT04-REF: regresi siklus impor P1 → compute → A12 ----------
+
+test("UAT04-REF muat dari P1: referensi sah dihitung, target hilang & siklus tetap menahan hasil", () => {
+  // Berkas ini mengimpor volumeP1 lebih dulu, jadi termuatnya suite ini sendiri
+  // adalah regresi titik-masuk P1. Sisanya membuktikan filter A12 tidak berubah:
+  // hasil tabel aktif yang sah dipakai apa adanya (manual lama hanya riwayat),
+  // sedangkan target tak ada dan siklus tidak jatuh ke cache/manual/0.
+  const refTable = (cellValue: number, refIds: string[], columnRef?: VolumeTable["columns"][number]["ref"]): VolumeTable => ({
+    id: "VT-REF",
+    name: "Tabel Referensi",
+    schema: 1,
+    columns: [{ id: "VC-REF", name: "Ref", type: "reference", ...(columnRef ? { ref: columnRef } : {}) }],
+    rows: [{ id: "VTR-REF", cells: { "VC-REF": { value: cellValue, refIds } } }],
+    outputColumnId: "VC-REF",
+  });
+  const manual2: VolRow[] = [{ id: "VR-M", ket: "manual lama", kind: "n", n: 2 }];
+
+  const sumber = wi("WI-S", { vol: [{ id: "VR-S", ket: "sumber", kind: "n", n: 9 }] });
+  const valid = wi("WI-T", { qty: 2, vol: manual2, volTables: [refTable(5, ["VR-S"])], activeVolTableId: "VT-REF" });
+  assert.equal(itemVolumeA12(valid, volSum, proj([sumber, valid])), 9, "hasil tabel segar 9 saja: bukan cache 5, bukan manual 2, bukan jumlah keduanya");
+
+  const hilang = wi("WI-H", { qty: 2, vol: manual2, volTables: [refTable(7, ["TIDAK-ADA"])], activeVolTableId: "VT-REF" });
+  assert.ok(Number.isNaN(itemVolumeA12(hilang, volSum, proj([hilang]))), "target tak ada menahan hasil: bukan cache 7, manual 2, atau 0");
+
+  const siklik = wi("WI-SIK", {
+    vol: [
+      { id: "VR-A", ket: "A", kind: "n", n: 1, ref: { kind: "row", id: "VR-B" } },
+      { id: "VR-B", ket: "B", kind: "n", n: 1, ref: { kind: "row", id: "VR-A" } },
+    ],
+  });
+  const siklus = wi("WI-TC", {
+    qty: 2,
+    vol: manual2,
+    volTables: [refTable(77, ["VR-A"], { kind: "row", id: "VR-A", itemId: "WI-SIK" })],
+    activeVolTableId: "VT-REF",
+  });
+  assert.ok(Number.isNaN(itemVolumeA12(siklus, volSum, proj([siklik, siklus]))), "siklus menahan hasil: bukan cache 77, manual 2, atau 0");
 });

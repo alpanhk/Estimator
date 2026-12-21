@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { switchSheet } from "@/domain/multiO";
 import { kendaliO, resolveScheduleScope, type O7Node } from "@/domain/multiO7";
+import { scheduleCalendarValid, scheduleCoverage, scheduleReconciliation } from "@/domain/scheduleCoverage";
 import { ctxOf60 } from "@/domain/reports";
 import { G4 } from "@/domain/reports/g4";
 import { emitReportXlsx } from "@/domain/reports/xlsxEmit";
@@ -234,4 +235,222 @@ test("P1-01 ekspor XLSX seluruh proyek membaca kembali PV gabungan", () => {
   assert.ok(cells.some((cell) => Number(cell.v) === 62.5), "rencana minggu 2 62,5% ada di XLSX");
   assert.ok(cells.some((cell) => cell.text?.includes("Gedung A")), "RAB gedung A tercantum");
   assert.ok(cells.some((cell) => cell.text?.includes("Gedung B")), "RAB gedung B tercantum");
+});
+
+test("UAT03-JADWAL jadwal lengkap sah: rekonsiliasi setara dengan basis yang sama bertahan", () => {
+  const p = mkSheet("PUAT-LENGKAP", [
+    { id: "gA", start: 0, dur: 2, price: 100000 },
+    { id: "gB", start: 0, dur: 2, price: 300000 },
+  ]);
+  const sebelum = JSON.stringify(p);
+  // Kalender bawaan/kosong dan ISO nyata sama-sama sah; kalender absent pun sah.
+  assert.equal(scheduleCalendarValid(p), true);
+  assert.equal(scheduleCalendarValid(mkSheet("PUAT-BAWAAN", [{ id: "gA", start: 0, dur: 1, price: 1 }], { calendar: "" })), true);
+  assert.equal(scheduleCalendarValid({ ...p, schedule: undefined }), true);
+
+  const cov = scheduleCoverage(p);
+  assert.equal(cov.budget, 400000);
+  assert.equal(cov.scheduled, 400000);
+  assert.equal(cov.unscheduled, 0);
+  assert.equal(cov.contract, 400000);
+  assert.equal(cov.scheduledContract, 400000);
+  assert.equal(cov.unscheduledContract, 0);
+  assert.deepEqual(cov.unscheduledItems, []);
+
+  const r = scheduleReconciliation(p);
+  // Status summarize(p) dan baris compute(p) adalah basis yang sama dengan
+  // scheduleCoverage default, jadi rekonsiliasi sah tidak boleh berubah.
+  assert.equal(r.calendarValid, true);
+  assert.equal(r.jumlahItem, 2);
+  assert.equal(r.jumlahItemTerjadwal, 2);
+  assert.equal(r.cakupanLengkap, true);
+  assert.equal(r.persenCakupanLangsung, 100);
+  assert.equal(r.persenCakupanKontrak, 100);
+  assert.equal(r.activityCount, 2);
+  assert.equal(r.activityInvalid, 0);
+  assert.equal(r.activityContract, 400000);
+  assert.equal(r.activityDirect, 400000);
+  assert.equal(r.selisih, 0);
+  assert.equal(r.nominalSama, true);
+  assert.equal(r.setara, true);
+  assert.equal(r.terjelaskan, true);
+  assert.equal(r.perluPerhatian, false);
+  assert.deepEqual(r.warnings, []);
+  assert.equal(JSON.stringify(p), sebelum, "nominal RAB, sched, dan tanggal kalender tidak dimutasi");
+});
+
+test("UAT03-JADWAL kalender tak sah: cakupan 0% tidak pernah ditandai setara", () => {
+  const p = mkSheet("PUAT-KALENDER", [
+    { id: "gA", start: 0, dur: 2, price: 100000 },
+    { id: "gB", start: 0, dur: 2, price: 300000 },
+  ], { calendar: "2026-02-31" });
+  const sebelum = JSON.stringify(p);
+  assert.equal(scheduleCalendarValid(p), false, "tanggal berpola ISO tetapi tidak nyata tetap tidak sah");
+
+  // Turunan default dari tanggal tersimpan dan flag eksplisit harus memberi hasil sama.
+  for (const r of [scheduleReconciliation(p), scheduleReconciliation(p, { calendarValid: false })]) {
+    assert.equal(r.calendarValid, false);
+    assert.equal(r.coverage.budget, 400000);
+    assert.equal(r.coverage.scheduled, 0);
+    assert.equal(r.coverage.unscheduled, 400000);
+    assert.equal(r.coverage.contract, 400000);
+    assert.equal(r.coverage.scheduledContract, 0);
+    assert.equal(r.coverage.unscheduledContract, 400000);
+    assert.equal(r.coverage.unscheduledItems.length, 2);
+    assert.ok(r.coverage.unscheduledItems.every((i) => /kalender.*tidak sah/.test(i.reason)));
+    assert.equal(r.jumlahItem, 2);
+    assert.equal(r.jumlahItemTerjadwal, 0);
+    assert.equal(r.cakupanLengkap, false);
+    assert.equal(r.persenCakupanLangsung, 0);
+    assert.equal(r.persenCakupanKontrak, 0);
+    // Kegiatan daun sah menurut minggu relatif tetap dijumlahkan apa adanya,
+    // sehingga nominal tampak sama — tetapi itu bukan kesetaraan.
+    assert.equal(r.activityCount, 2);
+    assert.equal(r.activityContract, 400000);
+    assert.equal(r.selisih, 0);
+    assert.equal(r.nominalSama, true);
+    assert.equal(r.setara, false);
+    assert.equal(r.terjelaskan, false);
+    assert.equal(r.selisihKegiatan, -400000);
+    assert.equal(r.perluPerhatian, true);
+    assert.ok(r.warnings.some((w) => /Tanggal mulai kalender jadwal tidak sah/.test(w)));
+    assert.ok(r.warnings.some((w) => /gerbang kalender/.test(w)));
+    assert.ok(r.warnings.some((w) => /belum dapat dinyatakan setara/.test(w)));
+    assert.ok(r.warnings.some((w) => /cakupan jadwal dihitung 0%/.test(w)));
+  }
+  assert.equal(scheduleCoverage(p).scheduledContract, 0);
+  assert.equal(p.schedule?.calendar?.startDate, "2026-02-31", "tanggal pengguna tidak diperbaiki diam-diam");
+  assert.equal(JSON.stringify(p), sebelum);
+});
+
+test("UAT03-JADWAL kosong: tanpa kegiatan selisih dijelaskan item, tanpa item tidak ada basis setara", () => {
+  const pTanpaKegiatan = { ...mkSheet("PUAT-KOSONG", [
+    { id: "gA", start: 0, dur: 2, price: 100000 },
+    { id: "gB", start: 0, dur: 2, price: 300000 },
+  ]), sched: {} };
+  const r = scheduleReconciliation(pTanpaKegiatan);
+  assert.equal(r.activityCount, 0);
+  assert.equal(r.activityContract, 0);
+  assert.equal(r.selisih, 400000);
+  assert.equal(r.nominalSama, false);
+  assert.equal(r.setara, false);
+  assert.equal(r.terjelaskan, true);
+  assert.equal(r.cakupanLengkap, false);
+  assert.equal(r.persenCakupanLangsung, 0);
+  assert.equal(r.persenCakupanKontrak, 0);
+  assert.equal(r.jumlahItemTerjadwal, 0);
+  assert.equal(r.coverage.unscheduledItems.length, 2);
+  assert.ok(r.coverage.unscheduledItems.every((i) => /Tidak ada aktivitas jadwal yang mencakup pekerjaan/.test(i.reason)));
+  assert.equal(r.perluPerhatian, true);
+  assert.ok(r.warnings.some((w) => /Belum ada kegiatan terjadwal; seluruh nilai RAB 400000 belum masuk jadwal/.test(w)));
+  assert.ok(r.warnings.some((w) => /seluruh selisih itu adalah nilai 2 item yang belum tercakup jadwal/.test(w)));
+
+  const pTanpaItem = { ...mkSheet("PUAT-TANPA-ITEM", []), sched: {} };
+  const rz = scheduleReconciliation(pTanpaItem);
+  assert.equal(rz.jumlahItem, 0);
+  assert.equal(rz.jumlahItemTerjadwal, 0);
+  assert.equal(rz.activityContract, 0);
+  assert.equal(rz.selisih, 0);
+  assert.equal(rz.nominalSama, true);
+  assert.equal(rz.setara, false, "0 = 0 tanpa item/kegiatan bukan bukti kesetaraan");
+  assert.equal(rz.cakupanLengkap, false);
+  assert.equal(rz.persenCakupanLangsung, null);
+  assert.equal(rz.persenCakupanKontrak, null);
+  assert.equal(rz.perluPerhatian, true);
+  assert.ok(rz.warnings.some((w) => /tidak ada basis untuk menyatakan kesetaraan/.test(w)));
+  assert.ok(rz.warnings.some((w) => /tidak ada item RAB sebagai pembanding/.test(w)));
+});
+
+test("UAT03-JADWAL bobot nol: persen null, nol terjadwal sah tetap setara, nol tak terjadwal/tak sah tidak", () => {
+  const pTerjadwal = mkSheet("PUAT-NOL-OK", [{ id: "gZ", start: 0, dur: 2, price: 0 }]);
+  const covOk = scheduleCoverage(pTerjadwal);
+  assert.equal(covOk.budget, 0);
+  assert.equal(covOk.contract, 0);
+  assert.deepEqual(covOk.unscheduledItems, []);
+  const rOk = scheduleReconciliation(pTerjadwal);
+  assert.equal(rOk.jumlahItem, 1);
+  assert.equal(rOk.jumlahItemTerjadwal, 1);
+  assert.equal(rOk.cakupanLengkap, true);
+  assert.equal(rOk.persenCakupanLangsung, null, "pembagi nol: bukan 0%, bukan NaN");
+  assert.equal(rOk.persenCakupanKontrak, null);
+  assert.equal(rOk.activityCount, 1);
+  assert.equal(rOk.activityContract, 0);
+  finite(rOk.activityContract);
+  assert.equal(rOk.selisih, 0);
+  assert.equal(rOk.nominalSama, true);
+  assert.equal(rOk.setara, true, "item nol yang benar-benar terjadwal sah memenuhi syarat kesetaraan");
+  assert.equal(rOk.perluPerhatian, false);
+  assert.deepEqual(rOk.warnings, []);
+
+  const pBelum = { ...mkSheet("PUAT-NOL-BELUM", [{ id: "gZ", start: 0, dur: 2, price: 0 }]), sched: {} };
+  const rBelum = scheduleReconciliation(pBelum);
+  assert.equal(rBelum.coverage.unscheduledItems.length, 1);
+  assert.equal(rBelum.coverage.unscheduledItems[0].amount, 0);
+  assert.equal(rBelum.coverage.unscheduledItems[0].contract, 0);
+  assert.equal(rBelum.selisih, 0);
+  assert.equal(rBelum.nominalSama, true);
+  assert.equal(rBelum.setara, false, "item nol belum terjadwal tidak boleh disembunyikan oleh 0 = 0");
+  assert.equal(rBelum.cakupanLengkap, false);
+  assert.equal(rBelum.persenCakupanLangsung, null);
+  assert.equal(rBelum.persenCakupanKontrak, null);
+  assert.equal(rBelum.perluPerhatian, true);
+  assert.ok(rBelum.warnings.some((w) => /Belum ada kegiatan terjadwal dan nilai RAB masih nol/.test(w)));
+  assert.ok(rBelum.warnings.some((w) => /belum dapat dinyatakan setara/.test(w)));
+  assert.ok(rBelum.warnings.some((w) => /nilai nol pada item tersebut tidak menghapus status belum tercakup/.test(w)));
+
+  const pTakSah = mkSheet("PUAT-NOL-TAKSAH", [{ id: "gZ", start: 0, dur: 0, price: 0 }]);
+  const rTakSah = scheduleReconciliation(pTakSah);
+  assert.equal(rTakSah.activityInvalid, 1);
+  assert.equal(rTakSah.activityContract, 0);
+  assert.equal(rTakSah.selisih, 0);
+  assert.equal(rTakSah.setara, false);
+  assert.equal(rTakSah.cakupanLengkap, false);
+  assert.ok(rTakSah.coverage.unscheduledItems.every((i) => /Jadwal bab induk tidak sah/.test(i.reason)));
+  assert.ok(rTakSah.warnings.some((w) => /1 kegiatan daun tidak sah/.test(w)));
+});
+
+test("UAT03-JADWAL cakupan sebagian: selisih dijelaskan item belum terjadwal, bukan angka hilang", () => {
+  const dasar = mkSheet("PUAT-SEBAGIAN", [
+    { id: "gA", start: 0, dur: 2, price: 100000 },
+    { id: "gB", start: 0, dur: 2, price: 300000 },
+  ]);
+  const p = { ...dasar, sched: { gA: { start: 0, dur: 2 } } };
+  const sebelum = JSON.stringify(p);
+  const r = scheduleReconciliation(p);
+  assert.equal(r.coverage.budget, 400000);
+  assert.equal(r.coverage.scheduled, 100000);
+  assert.equal(r.coverage.unscheduled, 300000);
+  assert.equal(r.coverage.contract, 400000);
+  assert.equal(r.coverage.scheduledContract, 100000);
+  assert.equal(r.coverage.unscheduledContract, 300000);
+  assert.equal(r.coverage.unscheduledItems.length, 1);
+  assert.equal(r.coverage.unscheduledItems[0].itemId, "gB-I");
+  assert.equal(r.coverage.unscheduledItems[0].amount, 300000);
+  assert.equal(r.coverage.unscheduledItems[0].contract, 300000);
+  assert.match(r.coverage.unscheduledItems[0].reason, /Tidak ada aktivitas jadwal yang mencakup pekerjaan/);
+  assert.equal(r.jumlahItem, 2);
+  assert.equal(r.jumlahItemTerjadwal, 1);
+  assert.equal(r.persenCakupanLangsung, 25);
+  assert.equal(r.persenCakupanKontrak, 25);
+  assert.equal(r.activityContract, 100000);
+  assert.equal(r.activityDirect, 100000);
+  assert.equal(r.selisih, 300000);
+  assert.equal(r.nominalSama, false);
+  assert.equal(r.setara, false);
+  assert.equal(r.terjelaskan, true);
+  assert.equal(r.cakupanLengkap, false);
+  assert.equal(r.perluPerhatian, true);
+  assert.ok(r.warnings.some((w) => /seluruh selisih itu adalah nilai 1 item yang belum tercakup jadwal/.test(w)));
+  assert.equal(JSON.stringify(p), sebelum, "nominal RAB dan sched pengguna tidak dimutasi");
+
+  const pTakSah = { ...dasar, sched: { gA: { start: 0, dur: 2 }, gB: { start: 0, dur: 0 } } };
+  const rt = scheduleReconciliation(pTakSah);
+  assert.equal(rt.activityInvalid, 1);
+  assert.equal(rt.activityContract, 100000);
+  assert.equal(rt.selisih, 300000);
+  assert.equal(rt.setara, false);
+  assert.equal(rt.terjelaskan, true);
+  assert.equal(rt.persenCakupanKontrak, 25);
+  assert.ok(rt.coverage.unscheduledItems.every((i) => /Jadwal bab induk tidak sah/.test(i.reason)));
+  assert.ok(rt.warnings.some((w) => /1 kegiatan daun tidak sah/.test(w)));
 });

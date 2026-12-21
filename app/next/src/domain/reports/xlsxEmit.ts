@@ -2,6 +2,11 @@
 // Sel turunan memakai FORMULA AKTIF Excel (<f>) dengan nilai cache (= hasil hitung domain),
 // sehingga membuka ulang di Excel/LibreOffice menghitung ulang dari sel sumbernya.
 // Bentuk formula kontrak: "sum:<kol>" | "prod:i,j" | "div:i,j" | "pct:i,j" (kolom 0-based dalam seksi).
+// Pembulatan G1 membawa kebijakan proyeknya secara eksplisit pada sel:
+// "fround:<kol>:<barisFoot>:<kelipatan>:<nearest|down|none>" (vround analog per baris data),
+// sehingga formula hitung-ulang selalu memakai kelipatan/arah yang sama dengan cache
+// tersimpan — bukan ROUNDDOWN(-3) tetap. Bentuk lama tanpa sufiks tetap diterima dan
+// kebijakannya diturunkan dari Project yang diekspor (default paritas nextRequest).
 import { terbilang } from "../../core/format";
 import type { Project } from "../types";
 import { cellVal, isFCell, type Cell, type ReportDoc, type Section } from "./contract";
@@ -87,7 +92,56 @@ const sheetName = (doc: ReportDoc): string => {
   return s || doc.id;
 };
 
-function resolveFormula(f: string, selfCol: number, row: number, firstData: number, lastData: number, footFirst?: number): string | null {
+type RoundMode = "nearest" | "down" | "none";
+interface RoundPolicy {
+  multiple: number;
+  mode: RoundMode;
+}
+
+/** Kebijakan cadangan untuk bentuk lama fround/vround tanpa sufiks: default paritas
+ * 1000/ke bawah, setelan eksplisit proyek (termasuk kelipatan 0 dan roundDown=false
+ * untuk terdekat) dihormati. Nilai tidak sah jatuh ke default paritas lama. */
+const projectRoundPolicy = (p: Project): RoundPolicy => {
+  const r = p.info?.rounding;
+  const multiple = typeof r === "number" && Number.isFinite(r) && r >= 0 ? r : 1000;
+  if (multiple === 0) return { multiple, mode: "none" };
+  const rd = p.info?.roundDown;
+  return { multiple, mode: typeof rd === "boolean" ? (rd ? "down" : "nearest") : "down" };
+};
+
+/** Sufiks eksplisit sel menang atas kebijakan cadangan proyek; sufiks tidak sah -> null (tanpa formula). */
+const parseRoundSuffix = (parts: string[], fallback: RoundPolicy): RoundPolicy | null => {
+  const multS = parts[3];
+  const modeS = parts[4];
+  if (multS === undefined && modeS === undefined) return fallback;
+  const multiple = Number(multS);
+  if (!Number.isFinite(multiple) || multiple < 0) return null;
+  if (multiple === 0 || modeS === "none") return { multiple, mode: "none" };
+  if (modeS === "nearest" || modeS === "down") return { multiple, mode: modeS };
+  return null;
+};
+
+/**
+ * Formula pembulatan satu sel. Sengaja hanya memakai ROUNDDOWN/IF/aritmetika —
+ * fungsi yang sama yang sudah dipakai emitter lama dan yang dapat dihitung ulang
+ * evaluator independen di repo — dengan makna setara ROUND/INT Excel untuk semua tanda:
+ * - down (Math.floor ke kelipatan): ROUNDDOWN memotong ke nol, jadi koreksi -1 unit
+ *   hanya bila hasil potong itu masih di atas nilai asal (hanya mungkin untuk negatif
+ *   bukan-kelipatan), sehingga hasilnya lantai matematis, bukan potong ke nol.
+ * - nearest (setengah menjauhi nol, seperti Excel ROUND/Rust): potong(|q| ditambah
+ *   0,5 searah tanda) — tanda negatif memakai -0,5 agar titik tengah tepat menjauhi nol.
+ * - none: identitas ke sel dasar sebelum pembulatan.
+ */
+const roundFormula = (ref: string, pol: RoundPolicy): string => {
+  if (pol.mode === "none" || pol.multiple === 0) return ref;
+  const m = String(pol.multiple);
+  if (pol.mode === "down") {
+    return `(ROUNDDOWN(${ref}/${m},0)-IF(ROUNDDOWN(${ref}/${m},0)*${m}>${ref},1,0))*${m}`;
+  }
+  return `ROUNDDOWN(${ref}/${m}+IF(${ref}<0,-0.5,0.5),0)*${m}`;
+};
+
+function resolveFormula(f: string, selfCol: number, row: number, firstData: number, lastData: number, footFirst?: number, fallbackRound: RoundPolicy = { multiple: 1000, mode: "down" }): string | null {
   const L = (i: number, r: number) => `${colLetter(i)}${r}`;
   if (f.startsWith("sumidx:")) {
     const [, colS, idxS] = f.split(":");
@@ -116,10 +170,11 @@ function resolveFormula(f: string, selfCol: number, row: number, firstData: numb
     return null;
   };
   if (f.startsWith("vround:")) {
-    const [, colS, idxS] = f.split(":");
-    const col = Number(colS), idx = Number(idxS);
+    const parts = f.split(":");
+    const col = Number(parts[1]), idx = Number(parts[2]);
     if (!isFinite(col) || !isFinite(idx)) return null;
-    return `ROUNDDOWN(${L(col, firstData + idx)},-3)`;
+    const pol = parseRoundSuffix(parts, fallbackRound);
+    return pol ? roundFormula(L(col, firstData + idx), pol) : null;
   }
   if (f.startsWith("vsub:") || f.startsWith("vadd:")) return vert(f.slice(0, 4), firstData);
   if (f.startsWith("vpct:")) return vert("vpct", firstData);
@@ -127,10 +182,11 @@ function resolveFormula(f: string, selfCol: number, row: number, firstData: numb
     if (f.startsWith("fsub:") || f.startsWith("fadd:")) return vert(f.slice(0, 4), footFirst);
     if (f.startsWith("fpct:")) return vert("fpct", footFirst);
     if (f.startsWith("fround:")) {
-      const [, colS, idxS] = f.split(":");
-      const col = Number(colS), idx = Number(idxS);
+      const parts = f.split(":");
+      const col = Number(parts[1]), idx = Number(parts[2]);
       if (!isFinite(col) || !isFinite(idx)) return null;
-      return `ROUNDDOWN(${L(col, footFirst + idx)},-3)`;
+      const pol = parseRoundSuffix(parts, fallbackRound);
+      return pol ? roundFormula(L(col, footFirst + idx), pol) : null;
     }
   }
   const [kind, rest] = f.split(":");
@@ -150,7 +206,7 @@ function resolveFormula(f: string, selfCol: number, row: number, firstData: numb
 
 const styleFor = (kind?: string): number => (kind === "money" ? 2 : kind === "pct" ? 3 : kind === "num" ? 4 : 0);
 
-function cellXml(cell: Cell, col: number, row: number, ctx: { first: number; last: number; kind?: string; head?: boolean; footFirst?: number }): string {
+function cellXml(cell: Cell, col: number, row: number, ctx: { first: number; last: number; kind?: string; head?: boolean; footFirst?: number; round?: RoundPolicy }): string {
   const ref = `${colLetter(col)}${row}`;
   const style = ctx.head ? 1 : styleFor(ctx.kind);
   const sAttr = style ? ` s="${style}"` : "";
@@ -158,7 +214,7 @@ function cellXml(cell: Cell, col: number, row: number, ctx: { first: number; las
   if (v === null || v === "") return `<c r="${ref}"${sAttr}/>`;
   if (typeof v === "number") {
     if (isFCell(cell) && cell.f) {
-      const f = resolveFormula(cell.f, col, row, ctx.first, ctx.last, ctx.footFirst);
+      const f = resolveFormula(cell.f, col, row, ctx.first, ctx.last, ctx.footFirst, ctx.round);
       if (f) return `<c r="${ref}"${sAttr}><f>${esc(f)}</f><v>${v}</v></c>`;
     }
     return `<c r="${ref}"${sAttr}><v>${v}</v></c>`;
@@ -167,6 +223,7 @@ function cellXml(cell: Cell, col: number, row: number, ctx: { first: number; las
 }
 
 function sheetXml(doc: ReportDoc, p: Project, paper: string, orient: string): string {
+  const roundPol = projectRoundPolicy(p);
   let r = 0;
   const rows: string[] = [];
   const row = (cells: string[]) => { r++; rows.push(`<row r="${r}">${cells.join("")}</row>`); };
@@ -184,12 +241,12 @@ function sheetXml(doc: ReportDoc, p: Project, paper: string, orient: string): st
     const last = first + sec.rows.length - 1;
     sec.rows.forEach((cells, ri) => {
       const thisRow = first + ri;
-      row(sec.columns.map((_, ci) => cellXml(cells[ci] ?? null, ci, thisRow, { first, last, kind: sec.columns[ci]?.kind })));
+      row(sec.columns.map((_, ci) => cellXml(cells[ci] ?? null, ci, thisRow, { first, last, kind: sec.columns[ci]?.kind, round: roundPol })));
     });
     const footFirst = (sec.foot && sec.foot.length ? r + 1 : undefined);
     for (const cells of sec.foot ?? []) {
       const thisRow = r + 1;
-      row(sec.columns.map((_, ci) => cellXml(cells[ci] ?? null, ci, thisRow, { first, last, kind: sec.columns[ci]?.kind, footFirst })));
+      row(sec.columns.map((_, ci) => cellXml(cells[ci] ?? null, ci, thisRow, { first, last, kind: sec.columns[ci]?.kind, footFirst, round: roundPol })));
     }
     row([]);
   }

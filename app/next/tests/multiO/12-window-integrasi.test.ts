@@ -140,7 +140,7 @@ interface Env {
   errors: string[];
 }
 
-function env(opts: { layout?: Layout; project?: Project; dirty?: boolean } = {}): Env {
+function env(opts: { layout?: Layout; project?: Project; dirty?: boolean; hasDraft?: boolean } = {}): Env {
   const bridge = new FakeBridge();
   const project = opts.project ?? multiProyek();
   const applied: { project: Project; label: string }[] = [];
@@ -162,6 +162,7 @@ function env(opts: { layout?: Layout; project?: Project; dirty?: boolean } = {})
     switchSheet,
     applyProject: (next, label) => { e.applied.push({ project: next, label }); return true; },
     openPanel: (id) => { opened.push(`panel:${id}`); },
+    hasActiveDraft: () => opts.hasDraft ?? false,
     panelIds: () => ["doc.rab", "tool.props"],
     area: () => ({ w: 1200, h: 700 }),
     flush: () => { e.flushed++; return e.flushResult; },
@@ -561,4 +562,20 @@ test("monitor: kegagalan daftar monitor tidak mengubah layout", async () => {
   assert.match(r.message, /shell tanpa monitor/);
   assert.equal(JSON.stringify(e.layout), before);
   e.bridge.monitors = orig;
+});
+
+test("kembali: draf induk tidak menghalangi tutup anak, sheet induk tidak diganti", async () => {
+  const e = env({ hasDraft: true });
+  await e.session.openSheet("S2");
+  const label = e.session.records()[0].label;
+  await e.session.reattach(label);
+  const token = e.session.records()[0].token;
+  assert.ok(token);
+  const done = await e.session.onCloseRequested({ label, token: token!, reason: "return" });
+  assert.equal(done.ok, true, done.message);
+  assert.equal(e.flushed, 1, "anak tetap disimpan sebelum kembali");
+  assert.equal(e.bridge.of("confirmClose").length, 1);
+  assert.equal(e.applied.length, 0, "pilihan sheet induk tidak diganti saat induk berdraf");
+  assert.equal(e.session.records().length, 0);
+  assert.match(e.info.join(" "), /draf edit .*dipertahankan/i);
 });

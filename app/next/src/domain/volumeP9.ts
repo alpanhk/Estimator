@@ -1,4 +1,4 @@
-import { tableFormulaContextA12 } from "./volumeA12";
+import { evaluateTableA12 } from "./volumeA12";
 // P9 (A9) — PEMERIKSAAN DATA & AUDIT PERUBAHAN.
 // Kontrak: P/agen/1/api.md bagian 7.7 (aturan ROADMAP P6).
 //
@@ -14,7 +14,7 @@ import { tableFormulaContextA12 } from "./volumeA12";
 // - Kolom TERSEMBUNYIKAN tetap diperiksa. Menyembunyikan kolom tidak boleh
 //   menyembunyikan masalah; hasil validasi harus sama saat kolom ditampilkan
 //   lagi. Kolom yang DIHAPUS permanen diperiksa lewat `columnDeleteImpact`.
-import type { LogEntry, Project, VolumeCell, VolumeColumn, VolumeTableRow, WorkItem } from "./types";
+import type { LogEntry, Project, VolumeCell, VolumeColumn, VolumeTable, VolumeTableRow, WorkItem } from "./types";
 import {
   VOLUME_ISSUE_CODES,
   VOLUME_SCHEMA,
@@ -26,7 +26,7 @@ import {
   type VolumeIssue,
 } from "./volumeP1";
 import { MULTI_SCHEMA } from "./multiO";
-import { computeVolumeRows, evaluateTableCell, type FormulaContext } from "./volumeP3";
+import { computeVolumeRows } from "./volumeP3";
 import { buildRefGraph, createRefResolver, refIssues, refKey, resolveRefValue } from "./volumeP4";
 
 // ---------- batas & kategori ----------
@@ -34,7 +34,13 @@ import { buildRefGraph, createRefResolver, refIssues, refKey, resolveRefValue } 
 /** Skema berkas tunggal lama (sinkron dengan `SCHEMA` di `state/project.ts`, 6). */
 export const VOLUME_COMPAT_SCHEMA_LEGACY = 6;
 
-/** Batas sel yang dievaluasi ulang saat inspeksi; sisanya DILAPORKAN, bukan dilewati diam-diam. */
+/**
+ * Batas laporan galat/kedaluwarsa per sel saat inspeksi; sisanya DILAPORKAN
+ * (`info`), bukan dilewati diam-diam. Evaluasi tabelnya sendiri memakai
+ * evaluator P2/A12 yang sama dengan tabel utama (snapshot segar per tabel
+ * per audit P9, lihat `evaluateTableCurrent`), jadi P9 tidak lagi
+ * menciptakan arti rumus kedua per sel.
+ */
 export const VOLUME_INSPECT_MAX_CELLS = 200_000;
 
 /** Kode peringatan yang menahan final: total bisa salah bila diterbitkan. */
@@ -105,10 +111,53 @@ function p9Sheets(p: Project): P9Sheet[] {
   return sheetViews(p).map((v) => ({ sheetId: v.sheetId, name: v.name, project: v.project }));
 }
 
-const cellHasContent = (c: VolumeCell | undefined): boolean =>
-  !!c && (c.raw !== undefined || c.value !== undefined || (c.refIds?.length ?? 0) > 0);
+/**
+ * "Berisi" SELARAS A12 (`volumeA12.cellHasContent`): placeholder templat
+ * (`{}`, `raw: ""`/spasi, `value: null`) BUKAN isi, sedangkan masukan
+ * eksplisit — termasuk nol eksplisit (`raw: "0"`/`value: 0`), teks nyata,
+ * atau rujukan — adalah isi. Dengan ini baris templat kosong tidak dituduh
+ * galat oleh P9 sementara baris berisi tanpa angka keluaran tetap terbaca.
+ */
+const cellHasContent = (c: VolumeCell | undefined): boolean => {
+  if (!c) return false;
+  if (typeof c.raw === "string" && c.raw.trim() !== "") return true;
+  if (typeof c.value === "number") return true;
+  if (typeof c.value === "string" && c.value.trim() !== "") return true;
+  return (c.refIds?.length ?? 0) > 0;
+};
 
-const rowHasContent = (r: VolumeTableRow): boolean => Object.values(r.cells).some(cellHasContent);
+const cellStartsWithFormula = (c: VolumeCell | undefined): boolean => typeof c?.raw === "string" && c.raw.trim().startsWith("=");
+
+/**
+ * Klasifikasi isi baris selaras A12 untuk pemeriksaan P9:
+ * - `berisi`: ada sel input non-formula berisi — sel berisi pada kolom
+ *   berjenis bukan `formula` (masukan eksplisit termasuk nol, teks nyata,
+ *   atau rujukan; untuk kolom tak dikenal, sel non-rumus). Sel rumus
+ *   saja TIDAK membuat baris "berisi" untuk tujuan keluaran tabel.
+ * - `templat`: baris berisi rumus (sel berisi pada kolom `formula` atau
+ *   raw diawali `=`) tanpa sel input non-formula berisi. Rumus
+ *   keluarannya memang belum dapat menghasilkan angka selama dimensi
+ *   sengaja kosong menunggu diisi, dan A12 tidak menghitung baris ini
+ *   sebagai baris terisi maupun tidak lengkap. Sel pada kolom masukan
+ *   yang isinya rumus (mis. dimensi `=2*3`) tetap masukan nyata, jadi
+ *   barisnya bukan templat dan dimensi wajibnya yang kosong tetap
+ *   dilaporkan.
+ */
+function rowContentKind(row: VolumeTableRow, columns: readonly VolumeColumn[]): { berisi: boolean; templat: boolean } {
+  let hasFormula = false;
+  let hasNonFormulaInput = false;
+  for (const [columnId, cell] of Object.entries(row.cells ?? {})) {
+    if (!cellHasContent(cell)) continue;
+    const col = columns.find((c) => c.id === columnId);
+    if (cellStartsWithFormula(cell) || col?.type === "formula") hasFormula = true;
+    if (!col) {
+      if (!cellStartsWithFormula(cell)) hasNonFormulaInput = true;
+    } else if (col.type !== "formula") {
+      hasNonFormulaInput = true;
+    }
+  }
+  return { berisi: hasNonFormulaInput, templat: hasFormula && !hasNonFormulaInput };
+}
 
 function mkIssue(
   sev: VolumeIssue["sev"],
@@ -153,23 +202,96 @@ const UNVERIFIABLE_MSG = /parameter ".*" tidak dikenal|tidak ditemukan|tidak pun
 /** Rumus lintas sheet/tabel terstruktur tidak dapat diverifikasi dengan konteks lokal. */
 const locallyVerifiable = (raw: string): boolean => !raw.includes("!") && !raw.includes("[");
 
-function outputCellValue(col: VolumeColumn, cell: VolumeCell | undefined, ctx: FormulaContext): number {
-  if (!cell) return Number.NaN;
-  if (typeof cell.raw === "string" && cell.raw.trim() !== "") {
-    const res = evaluateTableCell(cell, col, ctx);
-    return isNum(res.value) ? res.value : Number.NaN;
-  }
-  return isNum(cell.value) ? cell.value : Number.NaN;
+/**
+ * Penanda dimensi wajib dari evaluator A12: kolom masukan numerik yang
+ * dirujuk rumus tetapi selnya kosong/tidak sah (`dimensi wajib` untuk kolom
+ * peran dimension, `nilai wajib` untuk input lain). Membedakan ini dari
+ * formula manual invalid (mis. `=1/0`, titik desimal pada mode koma) adalah
+ * bukti distingsi yang dituntut kontrak Q10-P9: pesan berbeda, sama-sama
+ * menahan final. Nol eksplisit tidak pernah cocok dengan pola ini.
+ */
+const DIMENSION_REQUIRED_MSG = /dimensi wajib|nilai wajib/;
+
+type EvaluatedTableCurrent = ReturnType<typeof evaluateTableA12>;
+
+/**
+ * Memo evaluasi DALAM satu audit P9 saja, dikunci identitas tabel asli.
+ * Peta ini dibuat baru oleh setiap pemanggilan publik P9 dan dibuang saat
+ * pemanggilan itu selesai — tidak pernah menjadi cache lintas-audit.
+ */
+type P9TableEvaluationCache = WeakMap<VolumeTable, EvaluatedTableCurrent>;
+
+/**
+ * Evaluasi tabel dengan evaluator A12 yang sama, selalu dari data terkini.
+ * Cache WeakMap A12 dikunci identitas `t`, `rows`, dan `columns`, sehingga
+ * mutasi in-place meski pada objek yang sama (mis. `cell.raw` diganti dari
+ * `=PJG*LBR*TINGGI` menjadi `=PJG*HILANG`) dapat mengembalikan hasil lama
+ * dan rumus rusak lolos dari `validateFinal`. Snapshot dangkal dengan
+ * objek tabel baru serta salinan array `rows`/`columns` memaksa panggilan
+ * evaluasi A12 yang baru tanpa mengubah masukan asli; hasilnya kemudian
+ * dipakai ulang hanya lewat `cache` audit ini — satu evaluasi per tabel
+ * per audit, bukan evaluasi ulang per sel dan bukan cache lintas audit.
+ */
+function evaluateTableCurrent(t: VolumeTable, cache?: P9TableEvaluationCache): EvaluatedTableCurrent {
+  const hit = cache?.get(t);
+  if (hit) return hit;
+  const result = evaluateTableA12({ ...t, rows: [...t.rows], columns: [...t.columns] });
+  cache?.set(t, result);
+  return result;
+}
+
+/**
+ * Keadaan bacaan tabel aktif menurut evaluator P2/A12 yang SAMA. Distingsi
+ * dipertahankan di sini dan di pesan `cellIssues`:
+ * - `value`: lengkap dan terisi (nol eksplisit termasuk sah) -> diterbitkan;
+ * - `unfilled`: tidak ada baris berisi (semua baris placeholder templat,
+ *   termasuk templat berisi rumus tanpa sel input non-formula);
+ * - `incomplete`: ada baris berisi tanpa angka keluaran (dimensi wajib
+ *   kosong/hilang, formula manual invalid, keluaran kosong, atau siklus).
+ * Di batas nilai, `unfilled` dan `incomplete` sama-sama menjadi `NaN`
+ * (keputusan pemilik: blokir hasil tak valid dan dimensi wajib kosong;
+ * kosong tidak pernah menjadi 0, total sebagian tidak diterbitkan).
+ * `undefined` di `activeTableValue` = tidak ada tabel aktif berkeluaran.
+ */
+type ActiveTableState = "value" | "unfilled" | "incomplete";
+
+function activeTableReading(it: WorkItem, cache?: P9TableEvaluationCache): { state: ActiveTableState; value: number } | undefined {
+  const t = activeVolumeTable(it);
+  if (!t || !tableOutputColumn(t)) return undefined;
+  const out = evaluateTableCurrent(t, cache).output;
+  if (!out.complete) return { state: "incomplete", value: Number.NaN };
+  if (!out.filled) return { state: "unfilled", value: Number.NaN };
+  return { state: "value", value: out.value };
+}
+
+function activeTableValue(it: WorkItem, cache?: P9TableEvaluationCache): number | undefined {
+  const r = activeTableReading(it, cache);
+  return r ? r.value : undefined;
+}
+
+/** Total rincian lama (mesin P3): `NaN` bila ada baris kosong/tidak sah; nol eksplisit tetap 0. */
+function legacyDetailValue(it: WorkItem): number {
+  const r = computeVolumeRows(it.vol ?? [], { itemUnit: it.unit });
+  if (r.issues.some((i) => i.sev === "error")) return Number.NaN;
+  return r.net;
 }
 
 /**
  * Masalah per sel semua tabel semua sheet:
  * status galat/kedaluwarsa, nilai non-hingga, satuan sel ≠ satuan kolom, pilihan
- * tak dikenal, galat rumus (P3), nilai cache ≠ hasil hitung, dan baris berisi yang
- * keluaran aktifnya kosong (total tidak lengkap). Kolom tersembunyi TETAP diperiksa.
+ * tak dikenal, galat rumus, nilai cache ≠ hasil hitung, dan baris berisi yang
+ * keluaran aktifnya kosong (total tidak lengkap). Baris templat berisi rumus
+ * tanpa sel input non-formula dikecualikan dari galat dimensi wajib dan
+ * keluaran-tanpa-angka (lihat `rowContentKind`). Kolom tersembunyi TETAP diperiksa.
+ * Hasil hitung rumusnya adalah hasil `evaluateTableA12` yang sama dengan
+ * P2/A12 (mode koma desimal, parameter bernama, siklus, dimensi wajib), bukan
+ * evaluasi per sel kedua.
  */
 export function cellIssues(p: Project): VolumeIssue[] {
   const out: VolumeIssue[] = [];
+  // Cache hanya untuk pemanggilan ini: snapshot segar per tabel per audit,
+  // tanpa hasil basi lintas audit dari WeakMap identitas A12.
+  const tableEvaluations: P9TableEvaluationCache = new WeakMap();
   let evaluated = 0;
   let limitReported = false;
   // Dibangun malas: satu indeks/graf untuk semua sel referensi, bukan per sel.
@@ -178,10 +300,15 @@ export function cellIssues(p: Project): VolumeIssue[] {
     for (const it of sh.project.items) {
       for (const t of it.volTables ?? []) {
         const outCol = t.outputColumnId ? t.columns.find((c) => c.id === t.outputColumnId) : undefined;
+        // Satu evaluasi tabel A12 per tabel per audit, dari snapshot data
+        // terkini: sumber nilai/status/pesan yang sama dengan P2 (desimal
+        // koma, parameter bernama, set rumus/siklus, dimensi wajib).
+        // Tidak ada konteks rumus per sel kedua.
+        const ev = evaluateTableCurrent(t, tableEvaluations);
         for (const [ri, row] of t.rows.entries()) {
-          const ctx = tableFormulaContextA12(t, ri);
+          const evRow = ev.rows[ri];
           const where = { sheetId: sh.sheetId, itemId: it.id, rowId: row.id };
-          const berisi = rowHasContent(row);
+          const { berisi, templat } = rowContentKind(row, t.columns);
           for (const [columnId, cell] of Object.entries(row.cells)) {
             const col = t.columns.find((c) => c.id === columnId);
             if (!col) continue; // sel menunjuk kolom tak dikenal → dilaporkan P1 lewat validasi tabel
@@ -229,14 +356,24 @@ export function cellIssues(p: Project): VolumeIssue[] {
               continue;
             }
             evaluated++;
-            const res = evaluateTableCell(cell, col, ctx);
+            const res = evRow?.cells[columnId];
+            if (!res) continue;
             if (res.status === "error") {
               const msg = res.msg ?? "rumus tidak dapat dihitung";
               // Galat pada rumus yang dapat diverifikasi lokal adalah cacat nyata
               // (mis. parameter diganti nama/dihapus) → tahan final. Hanya rumus
               // terstruktur/lintas sheet yang konteks lokalnya memang tidak lengkap
               // yang dicatat sebagai info, bukan "sah".
-              if (UNVERIFIABLE_MSG.test(msg) && !locallyVerifiable(cell.raw ?? ""))
+              if (DIMENSION_REQUIRED_MSG.test(msg)) {
+                // Dimensi wajib kosong/tidak sah adalah fakta lokal dari A12:
+                // tetap `warn` penahan final meski rumus juga lintas konteks —
+                // KECUALI pada baris templat berisi rumus tanpa sel input
+                // non-formula: di sana dimensi memang sengaja kosong menunggu
+                // diisi dan barisnya bukan baris nyata yang tidak lengkap.
+                // Galat intrinsik rumus templat (bukan dimensi wajib, mis.
+                // titik desimal atau bagi nol) tetap dilaporkan cabang bawah.
+                if (!templat) out.push(mkIssue("warn", VOLUME_ISSUE_CODES.CELL, `Sel "${row.id}/${columnId}" galat rumus: ${msg}`, where));
+              } else if (UNVERIFIABLE_MSG.test(msg) && !locallyVerifiable(cell.raw ?? ""))
                 out.push(mkIssue("info", VOLUME_ISSUE_CODES.CELL, `Sel "${row.id}/${columnId}" tidak dapat diverifikasi: ${msg}`, where));
               else out.push(mkIssue("warn", VOLUME_ISSUE_CODES.CELL, `Sel "${row.id}/${columnId}" galat rumus: ${msg}`, where));
             } else if (res.status === "warn" && res.msg) {
@@ -252,8 +389,9 @@ export function cellIssues(p: Project): VolumeIssue[] {
               );
             }
           }
-          if (outCol && berisi) {
-            const v = outputCellValue(outCol, row.cells[outCol.id], ctx);
+          if (outCol && berisi && !templat) {
+            const evOut = evRow?.cells[outCol.id];
+            const v = evOut && isNum(evOut.value) ? evOut.value : Number.NaN;
             if (!isNum(v))
               out.push(
                 mkIssue(
@@ -532,44 +670,43 @@ export function formatVolumeBlocker(b: VolumeBlocker): string {
 
 /**
  * Nilai detail satu pekerjaan menurut aturan anti hitung ganda P1:
- * keluaran tabel aktif (dihitung A3) → rincian lama (A3) → qty.
- * `NaN` bila tidak ada nilai atau total tidak lengkap (ada baris berisi tanpa angka).
+ * keluaran tabel aktif (evaluator P2/A12) → rincian lama (A3) → qty.
+ * `NaN` bila tidak ada nilai atau total tidak lengkap (ada baris berisi tanpa
+ * angka, galat, dimensi wajib kosong, atau siklus). Nol eksplisit diterbitkan 0.
  */
 export function itemDetailValue(it: WorkItem): number {
-  const t = activeVolumeTable(it);
-  const oc = t ? tableOutputColumn(t) : undefined;
-  if (t && oc) {
-    if (!t.rows.length) return Number.NaN;
-    let sum = 0;
-    let any = false;
-    for (const [ri, row] of t.rows.entries()) {
-      if (!rowHasContent(row)) continue; // baris kosong = placeholder, bukan 0
-      const v = outputCellValue(oc, row.cells[oc.id], tableFormulaContextA12(t, ri));
-      if (!isNum(v)) return Number.NaN; // total sebagian tidak boleh diterbitkan
-      sum += v;
-      any = true;
-    }
-    return any ? sum : Number.NaN;
-  }
-  if (it.vol && it.vol.length) {
-    const r = computeVolumeRows(it.vol, { itemUnit: it.unit });
-    if (r.issues.some((i) => i.sev === "error")) return Number.NaN;
-    return r.net;
-  }
+  return itemDetailValueIn(it, new WeakMap());
+}
+
+function itemDetailValueIn(it: WorkItem, cache: P9TableEvaluationCache): number {
+  const table = activeTableValue(it, cache);
+  if (table !== undefined) return table;
+  if (it.vol && it.vol.length) return legacyDetailValue(it);
   return isNum(it.qty) ? it.qty : Number.NaN;
 }
 
 /**
- * Nilai volume yang sekarang dipakai RAB untuk pekerjaan ini (jalur lama
- * `compute.itemVolume`): rincian lama bila ada, selain itu qty.
- * `NaN` bila qty kosong — sengaja TIDAK meniru fallback 0 lama.
+ * Nilai volume yang sekarang dipakai RAB untuk pekerjaan ini.
+ * Rincian lama tetap menang bila ada: itu sumber RAB historis yang nyata, dan
+ * perbedaannya dengan keluaran tabel harus tetap terlihat panel rekonsiliasi.
+ * Tanpa rincian lama, tabel aktif (sumber efektif P2/A12) menang atas qty
+ * manual: qty hanyalah cadangan, bukan nilai tandingan yang boleh menghasilkan
+ * selisih semu. `NaN` bila sumbernya kosong/tidak sah/bersiklus; nol eksplisit 0.
  */
 export function itemRabValue(it: WorkItem): number {
+  return itemRabValueIn(it, new WeakMap());
+}
+
+function itemRabValueIn(it: WorkItem, cache: P9TableEvaluationCache): number {
   if (it.vol && it.vol.length) {
-    const r = computeVolumeRows(it.vol, { itemUnit: it.unit });
-    if (r.issues.some((i) => i.sev === "error")) return Number.NaN;
-    return r.net;
+    // Tabel aktif yang ada tetapi tidak lengkap/tidak sah tetap menahan hasil:
+    // galatnya tidak boleh tersembunyi di balik rincian lama.
+    const table = activeTableValue(it, cache);
+    if (table !== undefined && !isNum(table)) return Number.NaN;
+    return legacyDetailValue(it);
   }
+  const table = activeTableValue(it, cache);
+  if (table !== undefined) return table;
   return isNum(it.qty) ? it.qty : Number.NaN;
 }
 
@@ -585,26 +722,6 @@ function itemHasVolumeInput(it: WorkItem): boolean {
   return (it.vol?.length ?? 0) > 0 || (it.volTables?.length ?? 0) > 0 || it.qty !== undefined;
 }
 
-/**
- * Selisih detail vs RAB per pekerjaan (semua sheet, urutan sheetViews).
- * ID pekerjaan boleh sama antar sheet (lingkup terpisah) → baris dapat berulang;
- * panel memakai `detailVsRabDetailed` untuk konteks sheet/nama/satuan.
- * Pekerjaan tanpa masukan volume dilewati; pekerjaan bermasalah TETAP muncul
- * dengan `NaN` (tidak tersembunyi, tidak dianggap 0).
- */
-export function detailVsRab(p: Project): DetailVsRabRow[] {
-  const out: DetailVsRabRow[] = [];
-  for (const sh of p9Sheets(p)) {
-    for (const it of sh.project.items) {
-      if (it.type === "group" || !itemHasVolumeInput(it)) continue;
-      const detail = itemDetailValue(it);
-      const rab = itemRabValue(it);
-      out.push({ itemId: it.id, detail, rab, delta: isNum(detail) && isNum(rab) ? detail - rab : Number.NaN });
-    }
-  }
-  return out;
-}
-
 export interface DetailVsRabDetailedRow extends DetailVsRabRow {
   sheetId: string;
   sheetName: string;
@@ -612,14 +729,23 @@ export interface DetailVsRabDetailedRow extends DetailVsRabRow {
   unit: string;
 }
 
-/** Versi konteks untuk panel: sama dengan `detailVsRab` + sheet/nama/satuan. */
+/**
+ * Baris rekonsiliasi detail vs RAB dengan konteks sheet/nama/satuan.
+ * Satu sumber nilai untuk `detailVsRab`: detail memakai keluaran tabel aktif
+ * P2/A12 lebih dulu, RAB tidak membiarkan qty manual menandingi tabel; `delta`
+ * hanya dihitung bila kedua sisi angka (nol eksplisit termasuk), selain itu
+ * `NaN` untuk kosong, tidak sah, atau siklus.
+ */
 export function detailVsRabDetailed(p: Project): DetailVsRabDetailedRow[] {
   const out: DetailVsRabDetailedRow[] = [];
+  // Satu audit: detail dan RAB memakai evaluasi A12 segar yang sama per
+  // tabel, bukan dua evaluasi dan bukan cache lintas pemanggilan.
+  const tableEvaluations: P9TableEvaluationCache = new WeakMap();
   for (const sh of p9Sheets(p)) {
     for (const it of sh.project.items) {
       if (it.type === "group" || !itemHasVolumeInput(it)) continue;
-      const detail = itemDetailValue(it);
-      const rab = itemRabValue(it);
+      const detail = itemDetailValueIn(it, tableEvaluations);
+      const rab = itemRabValueIn(it, tableEvaluations);
       out.push({
         sheetId: sh.sheetId,
         sheetName: sh.name,
@@ -633,6 +759,17 @@ export function detailVsRabDetailed(p: Project): DetailVsRabDetailedRow[] {
     }
   }
   return out;
+}
+
+/**
+ * Selisih detail vs RAB per pekerjaan (semua sheet, urutan sheetViews).
+ * ID pekerjaan boleh sama antar sheet (lingkup terpisah) → baris dapat berulang;
+ * panel memakai `detailVsRabDetailed` untuk konteks sheet/nama/satuan.
+ * Pekerjaan tanpa masukan volume dilewati; pekerjaan bermasalah TETAP muncul
+ * dengan `NaN` (tidak tersembunyi, tidak dianggap 0).
+ */
+export function detailVsRab(p: Project): DetailVsRabRow[] {
+  return detailVsRabDetailed(p).map(({ itemId, detail, rab, delta }) => ({ itemId, detail, rab, delta }));
 }
 
 export interface VolumeRekapRow {
@@ -818,6 +955,10 @@ export function diffProjectVolumes(before: Project, after: Project): VolumeDiffE
   const b = itemSnapshotMap(after);
   const keys = [...new Set([...a.keys(), ...b.keys()])];
   const out: VolumeDiffEntry[] = [];
+  // Memo hanya untuk pemanggilan diff ini. Objek tabel yang berbeda pada
+  // kedua snapshot tetap dievaluasi dari isinya masing-masing; tidak ada
+  // hasil yang dibawa ke pemanggilan berikutnya.
+  const tableEvaluations: P9TableEvaluationCache = new WeakMap();
   for (const key of keys) {
     const old = a.get(key);
     const cur = b.get(key);
@@ -832,8 +973,8 @@ export function diffProjectVolumes(before: Project, after: Project): VolumeDiffE
     const columnsBefore = JSON.stringify((old?.item.volTables ?? []).map((t) => t.columns));
     const columnsAfter = JSON.stringify((cur?.item.volTables ?? []).map((t) => t.columns));
     if (columnsBefore !== columnsAfter) for (const t of [...(old?.item.volTables ?? []), ...(cur?.item.volTables ?? [])]) for (const r of t.rows) rowIds.add(r.id);
-    const beforeValue = old ? itemDetailValue(old.item) : Number.NaN;
-    const afterValue = cur ? itemDetailValue(cur.item) : Number.NaN;
+    const beforeValue = old ? itemDetailValueIn(old.item, tableEvaluations) : Number.NaN;
+    const afterValue = cur ? itemDetailValueIn(cur.item, tableEvaluations) : Number.NaN;
     const valueChanged = beforeValue !== afterValue && !(Number.isNaN(beforeValue) && Number.isNaN(afterValue));
     if (!rowIds.size && !valueChanged) continue;
     out.push({

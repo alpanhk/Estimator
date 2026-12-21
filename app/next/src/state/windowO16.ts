@@ -596,6 +596,11 @@ export function createWindowO16(opts: O16Options): O16Handle {
   let seen = new Map<string, O16SeenOp>();
   let seenPersisted: Record<string, number> = {};
   let pendingJournal: O16JournalEntry[] = [];
+  /** opId entri yang dipisahkan saat recover terakhir (termasuk ekor robek yang
+   *  dipotong tanpa pending). Dipakai persistJournal agar entri lama yang
+   *  sudah dipisahkan tidak digabung kembali sebagai entri aktif. Op yang
+   *  berhasil diputar ulang pada recover berikutnya dihapus dari set ini. */
+  let separatedJournalOps = new Set<string>();
 
   // Riwayat tunggal (otoritas) / cermin (pengikut)
   let history: O16HistoryEntry[] = [];
@@ -617,6 +622,35 @@ export function createWindowO16(opts: O16Options): O16Handle {
   let opSeq = 0;
   let authorityId: string | null = null;
   let lastError: string | null = null;
+  /**
+   * Peringatan jurnal rusak/robek yang dipertahankan di status walau pesan
+   * sinkronisasi kemudian mencatat kesalahan lain. Ekor robek dipotong tanpa
+   * tersisa sebagai pending, jadi tanpa catatan terpisah ini peringatan itu
+   * hanya ada di `lastError` dan hilang ketika welcome/state otoritas lama
+   * menimpanya hanya dengan pesan "salinan lokal lebih maju".
+   */
+  let peringatanJurnalTetap: string[] = [];
+  function gabungPeringatan(...pesan: (string | null | undefined)[]): string {
+    const bagian: string[] = [];
+    for (const satu of pesan) {
+      if (!satu) continue;
+      for (const segmen of satu.split("; ")) {
+        const bersih = segmen.trim();
+        if (bersih && !bagian.includes(bersih)) bagian.push(bersih);
+      }
+    }
+    return bagian.join("; ");
+  }
+  function ingatPeringatanJurnal(pesan: string): void {
+    const bersih = pesan.trim();
+    if (!bersih) return;
+    if (!peringatanJurnalTetap.includes(bersih)) peringatanJurnalTetap.push(bersih);
+    if (!lastError?.includes(bersih)) lastError = gabungPeringatan(bersih, lastError);
+  }
+  /** Catat pesan baru tanpa menghapus peringatan jurnal yang dipertahankan. */
+  function catatPeringatan(pesan: string): void {
+    lastError = gabungPeringatan(...peringatanJurnalTetap, lastError, pesan) || pesan;
+  }
   let conflicts: O16Conflict[] = [];
   let rejectedOps = new Map<string, O16Reject>();
   let autosaveInFlight = false;
@@ -692,6 +726,9 @@ export function createWindowO16(opts: O16Options): O16Handle {
 
   function status(): O16Status {
     const others = [...windows].filter((w) => w !== windowId);
+    // Peringatan jurnal dipertahankan apa adanya di tampilan status walau
+    // jalur lain menimpa lastError internal setelah pemulihan.
+    const lastErrorTerlihat = gabungPeringatan(...peringatanJurnalTetap, lastError);
     return {
       projectId,
       windowId,
@@ -708,7 +745,7 @@ export function createWindowO16(opts: O16Options): O16Handle {
       connected: others,
       leaseExpiresAt: lease?.expiresAt ?? null,
       closed,
-      lastError,
+      lastError: lastErrorTerlihat || null,
     };
   }
   function publish(): O16Status {
@@ -748,6 +785,19 @@ export function createWindowO16(opts: O16Options): O16Handle {
   // mencegah badai hello/state, tetapi tetap mencoba lagi setelah respons hilang.
   let lastSyncKey: string | null = null;
   let lastSyncAt = -Infinity;
+  // Salinan lokal yang LEBIH MAJU dari otoritas tidak boleh memicu balas
+  // hello↔welcome tanpa akhir: satu pemberitahuan per tupel
+  // (otoritas, epoch, revisi lokal, revisi otoritas). Kunci disimpan SEBELUM
+  // mengirim agar welcome balasan yang datang sinkron (Hub langsung
+  // meneruskan pesan) langsung terdeteksi sebagai keadaan yang sama dan
+  // dihentikan, bukan dikirim ulang. Tupel berubah (revisi/epoch/otoritas
+  // baru) selalu boleh memberi tahu lagi, jadi rekonsiliasi sah tidak ditolak.
+  let newerLocalNotifyKey: string | null = null;
+  // Sisi otoritas: welcome balasan untuk klien yang lebih maju dari otoritas
+  // juga cukup sekali per tupel yang sama (jendela, epoch, revisi otoritas,
+  // revisi klien). Ini memutus perulangan walau pesan hello yang sama
+  // dikirimkan berulang secara asinkron.
+  let lastNewerClientWelcomeKey: string | null = null;
   function sendSyncRequest(reason: string): void {
     const key = `${epoch}:${revision}`;
     const at = now();
@@ -814,14 +864,23 @@ export function createWindowO16(opts: O16Options): O16Handle {
         baseRev = lama.baseRevision;
         baseProj = lama.baseProject;
       }
-      const byOp = new Map<string, O16JournalEntry>();
-      for (const e of entries) if (e.revision > baseRev) byOp.set(e.opId, e);
-      for (const e of lama.entries) if (e.revision > baseRev && !byOp.has(e.opId)) byOp.set(e.opId, e);
-      entriesGabung = [...byOp.values()].sort((a, b) => a.revision - b.revision || a.seq - b.seq);
       const pByOp = new Map<string, O16JournalEntry>();
       // Pending di memori lebih baru dari salinan lama: jangan ditimpa lama.
       for (const e of [...(lama.pending ?? []), ...pendingGabung]) pByOp.set(e.opId, e);
       pendingGabung = [...pByOp.values()];
+      // Entri yang sudah dipisahkan sebagai pending (rusak/tidak terpulihkan,
+      // tercakup dasar baru, atau sisa cabang lokal yang lebih maju) TIDAK
+      // boleh ditambahkan kembali sebagai entri aktif saat jurnal ditulis
+      // ulang: jurnal lama masih memuatnya di `entries`, dan menggabungnya
+      // tanpa saringan akan membatalkan pemisahan itu pada pemulihan
+      // berikutnya (prefiks sah terancam terputar ulang bersama rantai
+      // rusak). Pengecualian berlaku untuk pending dari jurnal lama juga,
+      // bukan hanya memori sesi ini.
+      const pendingOps = new Set(pendingGabung.map((e) => e.opId));
+      const byOp = new Map<string, O16JournalEntry>();
+      for (const e of entries) if (e.revision > baseRev && !pendingOps.has(e.opId)) byOp.set(e.opId, e);
+      for (const e of lama.entries) if (e.revision > baseRev && !byOp.has(e.opId) && !pendingOps.has(e.opId) && !separatedJournalOps.has(e.opId)) byOp.set(e.opId, e);
+      entriesGabung = [...byOp.values()].sort((a, b) => a.revision - b.revision || a.seq - b.seq);
       for (const [k, v] of Object.entries(lama.seen ?? {})) seenGabung[k] = Math.max(seenGabung[k] ?? 0, v);
     }
     // Cap tetap juga setelah penggabungan: catatan lama tidak boleh membuat
@@ -1073,10 +1132,15 @@ export function createWindowO16(opts: O16Options): O16Handle {
     const verified = verifyJournal(list);
     const kandidat: O16JournalEntry[] = [];
     const sisaRusak: O16JournalEntry[] = [];
+    // Peringatan jurnal disimpan terpisah agar tidak tertimpa pesan lain
+    // selama pemulihan (mis. galat putar ulang atau cabang lokal lebih maju):
+    // status harus tetap melaporkan entri robek/rusak apa adanya.
+    let journalWarning: string | null = null;
     if (verified.ok) {
       kandidat.push(...list);
     } else {
-      lastError = `Jurnal rusak: ${verified.errors[0]}${verified.tailTorn ? " (entri terakhir robek karena crash, dipotong)" : ""}`;
+      journalWarning = `Jurnal rusak: ${verified.errors[0]}${verified.tailTorn ? " (entri terakhir robek karena crash, dipotong)" : ""}`;
+      ingatPeringatanJurnal(journalWarning);
       const prefix = list.slice(0, verified.valid);
       kandidat.push(...prefix);
       const rest = list.slice(verified.valid);
@@ -1094,6 +1158,12 @@ export function createWindowO16(opts: O16Options): O16Handle {
           if (!(verified.tailTorn && i === rest.length - 1)) {
             rusak = true;
             sisaRusak.push(...rest.slice(i));
+          } else {
+            // Ekor robek dipotong dari rantai aktif: catat opId-nya agar
+            // persistJournal tidak menggabungkan kembali entri robek dari
+            // jurnal lama (commit berikutnya harus menempel pada rantai
+            // bersih, bukan di belakang entri yang checksum-nya mati).
+            separatedJournalOps.add(e.opId);
           }
           continue;
         }
@@ -1130,7 +1200,17 @@ export function createWindowO16(opts: O16Options): O16Handle {
       for (const [op, v] of seenLama) if (!seen.has(op)) seen.set(op, v);
       // Penolakan lama tidak boleh menang atas commit yang kini ada di jurnal.
       for (const op of [...rejectedOps.keys()]) if (seen.get(op)?.outcome === "commit") rejectedOps.delete(op);
-      lastError = `Jurnal/snapshot (revisi ${result.revision}) lebih lama dari salinan lokal (${localRevision}) — salinan lokal dipertahankan untuk tinjauan${result.error ? `; ${result.error}` : ""}`;
+      const peringatanLokal: string[] = [];
+      if (journalWarning) peringatanLokal.push(journalWarning);
+      if (result.error && result.error !== journalWarning) peringatanLokal.push(result.error);
+      if (!peringatanLokal.length && journal?.pending?.length)
+        peringatanLokal.push(`Jurnal rusak: ${pendingJournal.length} entri tidak diputar ulang dan disimpan sebagai pending untuk ditinjau`);
+      else if (!peringatanLokal.length && pendingJournal.length)
+        peringatanLokal.push(`${pendingJournal.length} entri jurnal disimpan sebagai pending untuk ditinjau`);
+      for (const satu of peringatanLokal) if (satu.startsWith("Jurnal rusak")) ingatPeringatanJurnal(satu);
+      catatPeringatan(
+        `Jurnal/snapshot (revisi ${result.revision}) lebih lama dari salinan lokal (${localRevision}) — salinan lokal dipertahankan untuk tinjauan${peringatanLokal.length ? `; ${peringatanLokal.join("; ")}` : ""}`,
+      );
       seedOpStamp();
       persistJournal();
       return;
@@ -1140,7 +1220,20 @@ export function createWindowO16(opts: O16Options): O16Handle {
     history = result.history;
     applied = result.applied;
     pendingJournal = gabungPending5(pendingJournal, [...sisaRusak, ...result.pending]);
-    if (result.error) lastError = result.error;
+    // Gabungkan peringatan alih-alih saling menimpa: peringatan jurnal
+    // robek/rusak dan galat putar ulang keduanya harus terlihat. Pada
+    // pemulihan kedua jurnal sudah bersih (entri rusak tinggal sebagai
+    // pending; ekor robek bahkan tidak tinggal sebagai pending), jadi
+    // peringatan juga dipertahankan lewat peringatanJurnalTetap dan/atau
+    // diturunkan dari pending yang dimuat agar tidak hilang hanya karena
+    // rantai aktif kini sah.
+    const peringatan: string[] = [];
+    if (journalWarning) peringatan.push(journalWarning);
+    if (result.error && result.error !== journalWarning) peringatan.push(result.error);
+    if (!peringatan.length && journal?.pending?.length)
+      peringatan.push(`Jurnal rusak: ${pendingJournal.length} entri tidak diputar ulang dan disimpan sebagai pending untuk ditinjau`);
+    for (const satu of peringatan) if (satu.startsWith("Jurnal rusak")) ingatPeringatanJurnal(satu);
+    if (peringatan.length) catatPeringatan(peringatan.join("; "));
     baseRevision = startRev;
     baseProject = startProject;
     entries = result.entries.filter((e) => e.revision > startRev);
@@ -1152,6 +1245,8 @@ export function createWindowO16(opts: O16Options): O16Handle {
     // Bukti simpan tidak boleh mundur (snapshot lama < savedRevision eksplisit).
     if (snapValid) savedRevision = Math.max(savedRevision, snap!.revision);
     redoStack = result.redo;
+    // Entri yang kini berhasil diputar ulang bukan lagi entri terpisah.
+    for (const e of entries) separatedJournalOps.delete(e.opId);
     seedOpStamp();
     acks = recordAck(acks, windowId, revision);
     persistJournal();
@@ -1288,7 +1383,9 @@ export function createWindowO16(opts: O16Options): O16Handle {
       authorityId = lease.holder;
       epoch = Math.max(epoch, lease.epoch);
     }
-    if (reason) lastError = reason;
+    // Demosi adalah bagian jalur welcome/state: gabung alasan ini, jangan
+    // menimpa peringatan jurnal robek yang baru dipulihkan.
+    if (reason) catatPeringatan(reason);
     sendHello();
     publish();
   }
@@ -1814,6 +1911,22 @@ export function createWindowO16(opts: O16Options): O16Handle {
     // epoch ini harus benar-benar terkirim dan di-ACK.
     if (msg.lastEpoch !== undefined && msg.lastEpoch !== epoch) acks = forgetAckWindow(acks, msg.windowId);
     acks = recordAck(acks, msg.windowId, Math.min(msg.lastRevision, revision));
+    if (msg.lastRevision > revision) {
+      // Klien lebih maju dari otoritas setelah rekonsiliasi: snapshot/delta
+      // otoritas yang lebih lama tidak dapat menimpanya dan welcome berulang
+      // hanya memancing hello balasan tanpa akhir (sinkron: stack overflow;
+      // asinkron: badai pesan). Beri tahu cukup sekali per keadaan yang
+      // sama; kunci disimpan sebelum mengirim agar hello balasan yang
+      // datang sinkron langsung berhenti. Bila revisi otoritas/klien atau
+      // epoch berubah, welcome ini dikirim lagi pada hello berikutnya.
+      const key = `${msg.windowId}:${epoch}:${revision}:${msg.lastRevision}`;
+      if (lastNewerClientWelcomeKey !== key) {
+        lastNewerClientWelcomeKey = key;
+        broadcastWelcome(msg.windowId);
+      }
+      publish();
+      return;
+    }
     broadcastWelcome(msg.windowId);
     if (revision !== revSebelum) {
       // Revisi bergeser karena rebase: delta berbasis nomor revisi lama tidak
@@ -1894,7 +2007,30 @@ export function createWindowO16(opts: O16Options): O16Handle {
       else if (msg.revision === revision) sendAck(revision);
       // Kita lebih maju dari otoritas (cabang lama): beri tahu agar otoritas
       // merekonsiliasi jurnal, bukan diam menunggu snapshot yang lebih lama.
-      else sendHello();
+      // Pemberitahuan cukup sekali per tupel keadaan: welcome balasan pada
+      // revisi yang sama berarti otoritas sudah menerima pemberitahuan ini
+      // dan tetap berada di revisi tersebut, jadi hello lagi hanya berputar
+      // (sinkron: rekursi tak berujung/stack overflow; asinkron: pesan
+      // berulang tak berhenti). Kunci disimpan SEBELUM mengirim hello agar
+      // balasan sinkron terdeteksi sebagai keadaan yang sama. Revisi lokal,
+      // revisi otoritas, epoch, atau otoritas yang berubah membuka kunci
+      // ini lagi, sehingga sinkronisasi sah berikutnya tidak ditolak.
+      // Pesan ini DIGABUNG ke peringatan yang ada, bukan menimpanya: bila
+      // salinan ini baru dipulihkan dari jurnal ekor robek, peringatan
+      // "Jurnal rusak … robek" tidak tersisa sebagai pending sehingga
+      // lastError/peringatanJurnalTetap adalah satu-satunya catatannya.
+      // Menimpanya di sini akan menghapus peringatan itu hanya karena
+      // welcome otoritas yang lebih lama diterima.
+      else {
+        const key = `${msg.authorityId}:${msg.epoch}:${revision}:${msg.revision}`;
+        if (newerLocalNotifyKey !== key) {
+          newerLocalNotifyKey = key;
+          catatPeringatan(
+            `Salinan lokal (revisi ${revision}) lebih maju dari otoritas ${msg.authorityId} (revisi ${msg.revision}) — salinan lokal dipertahankan, otoritas diberi tahu untuk rekonsiliasi jurnal`,
+          );
+          sendHello();
+        }
+      }
     }
   }
 
@@ -1940,11 +2076,11 @@ export function createWindowO16(opts: O16Options): O16Handle {
           snapshotAuthority = msg.authorityId;
           sendAck(revision);
         } else {
-          lastError = `Snapshot otoritas pada revisi sama (${revision}) berbeda isi — salinan lokal dipertahankan, menunggu rekonsiliasi jurnal`;
+          catatPeringatan(`Snapshot otoritas pada revisi sama (${revision}) berbeda isi — salinan lokal dipertahankan, menunggu rekonsiliasi jurnal`);
           sendSyncRequest("Snapshot berbeda pada revisi sama");
         }
       } else {
-        lastError = `Snapshot otoritas (revisi ${msg.snapshot.revision}) lebih lama dari salinan lokal (revisi ${revision}) — salinan lokal dipertahankan`;
+        catatPeringatan(`Snapshot otoritas (revisi ${msg.snapshot.revision}) lebih lama dari salinan lokal (revisi ${revision}) — salinan lokal dipertahankan`);
       }
       publish();
       return;

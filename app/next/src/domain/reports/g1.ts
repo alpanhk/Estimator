@@ -15,6 +15,7 @@ import {
 } from "@/domain/volumeP7";
 import type { VolumeDocColumn, VolumeDocModel, VolumeDocOptions, VolumeDocRow } from "@/domain/volumeP7";
 import { AHSP_MAP, PRICE_BOOKS, priceBook } from "@/data/master";
+import { effectiveRounding } from "@/domain/nextRequest";
 import {
   canonDirectAmount,
   canonDirectUnit,
@@ -25,7 +26,6 @@ import {
   doc,
   fadd,
   fpct,
-  fround,
   fsub,
   heldSection,
   itemRows,
@@ -35,10 +35,9 @@ import {
   sumidx,
   vadd,
   vpct,
-  vround,
   vsub,
 } from "./contract";
-import type { Cell, Column, ReportBuilder, ReportCtx, Section } from "./contract";
+import type { Cell, Column, FCell, ReportBuilder, ReportCtx, Section } from "./contract";
 
 const col = (label: string, kind: Column["kind"], unit?: string): Column => ({ label, kind, ...(unit ? { unit } : {}) });
 /** Persen tampil tanpa artefak floating point (15, bukan 14.999999999999991); tarif hitung tidak diubah. */
@@ -51,28 +50,91 @@ const padFoot = (label: string, value: Cell, amtCol: number, nCols: number): Cel
   r[amtCol] = value;
   return r;
 };
+type RoundMode = "nearest" | "down" | "none";
+interface RoundEffect {
+  /** Total akhir resmi sesudah pembulatan proyek — satu nilai untuk footer, terbilang, PDF, dan cache XLSX. */
+  bulat: number;
+  /** Selisih resmi (bulat − dasar sebelum pembulatan), ditampilkan terpisah; 0 pada mode tanpa pembulatan. */
+  pembulatan: number;
+  /** Dasar sebelum pembulatan (totalAkhir = A + PPN), tidak pernah diubah oleh pembulatan. */
+  totalAkhir: number;
+  multiple: number;
+  mode: RoundMode;
+  blockers: string[];
+  label: string;
+}
+
+/** Unit terdekat dengan titik tengah tepat menjauhi nol (aturan Excel ROUND/Rust, bukan Math.round untuk negatif). */
+const halfAwayUnits = (q: number): number => (q >= 0 ? Math.floor(q + 0.5) : Math.ceil(q - 0.5));
+
+/**
+ * Turunkan total resmi dari dasar sebelum pembulatan sesuai kebijakan proyek:
+ * DTO kanonis bila ada (sudah lewat effectiveRounding di nextRequest), selain itu
+ * info proyek langsung. summarize() legacy mengabaikan setelan ini (selalu floor
+ * Rp1.000), jadi sum.bulat tidak lagi dipercaya pada jalur legacy — totalAkhir dari
+ * summarize yang dipakai sebagai dasar, lalu dibulatkan di sini sekali di total
+ * akhir (tidak per baris, tidak menimpa PPN/dasar). Kelipatan tidak sah tidak
+ * ditebak: final ditahan dan cache legacy dipertahankan apa adanya.
+ */
+function roundEffectOf(ctx: ReportCtx): RoundEffect {
+  const src = ctx.canon?.request
+    ? { rounding: ctx.canon.request.project.rounding, roundDown: ctx.canon.request.project.roundDown }
+    : { rounding: ctx.p.info.rounding, roundDown: ctx.p.info.roundDown };
+  const eff = effectiveRounding(src);
+  const total = ctx.sum.totalAkhir;
+  if (!Number.isFinite(eff.multiple) || eff.multiple < 0) {
+    return {
+      bulat: ctx.sum.bulat,
+      pembulatan: ctx.sum.pembulatan,
+      totalAkhir: total,
+      multiple: 1000,
+      mode: "down",
+      blockers: [`Pengaturan kelipatan pembulatan proyek tidak sah (${String(src.rounding)}) — tentukan kelipatan pembulatan secara eksplisit pada proyek; final ditahan dan tidak ada kelipatan baru yang ditebak.`],
+      label: "kelipatan tidak sah (final ditahan)",
+    };
+  }
+  if (eff.multiple === 0) {
+    return { bulat: total, pembulatan: 0, totalAkhir: total, multiple: 0, mode: "none", blockers: [], label: "tanpa pembulatan (kelipatan 0)" };
+  }
+  const mode: RoundMode = eff.roundDown ? "down" : "nearest";
+  const bulat = (mode === "down" ? Math.floor(total / eff.multiple) : halfAwayUnits(total / eff.multiple)) * eff.multiple;
+  const asal = eff.multipleExplicit || eff.roundDownExplicit ? "setelan proyek" : "default paritas proyek";
+  const label = `${mode === "down" ? "ke bawah" : "terdekat (titik tengah menjauhi nol)"} kelipatan Rp${eff.multiple.toLocaleString("id-ID")} (${asal})`;
+  return { bulat, pembulatan: bulat - total, totalAkhir: total, multiple: eff.multiple, mode, blockers: [], label };
+}
+
+const roundTrace = (eff: RoundEffect): string =>
+  `Pembulatan resmi atas total akhir: dasar sebelum pembulatan Rp${eff.totalAkhir.toLocaleString("id-ID")} dibulatkan menjadi Rp${eff.bulat.toLocaleString("id-ID")} (${eff.label}); selisih pembulatan Rp${eff.pembulatan.toLocaleString("id-ID")} ditampilkan terpisah pada baris koreksi/selisih — pembulatan hanya pada total akhir, bukan per baris.`;
+
+/** Sel bulat footer (fround) / baris data (vround) dengan kebijakan eksplisit pada bentuk formula
+ *  agar emitter XLSX menghitung ulang tepat dengan kelipatan+arah yang sama dengan cache `v`. */
+const froundCell = (eff: RoundEffect, col: number, footIdx: number): FCell => ({ v: eff.bulat, f: `fround:${col}:${footIdx}:${eff.multiple}:${eff.mode}` });
+const vroundCell = (eff: RoundEffect, col: number, rowIdx: number): FCell => ({ v: eff.bulat, f: `vround:${col}:${rowIdx}:${eff.multiple}:${eff.mode}` });
+
 /** Footer summarize 7 baris (pola laporan RAB lama laporan.tsx:100-129).
  *  aCell dari pemanggil (populasi murni: scl utk BoQ / sumidx baris level-0 utk RAB);
- *  X polos dari summarize (subhimpunan NONPPN tak terpetakan ke sel baris); sisanya formula antar-foot. */
-const foot7 = (sum: Summary, amtCol: number, nCols: number, aCell: Cell): Cell[][] => [
+ *  X polos dari summarize (subhimpunan NONPPN tak terpetakan ke sel baris); sisanya formula antar-foot.
+ *  Baris Total akhir adalah dasar sebelum pembulatan; Dibulatkan/Pembulatan dari roundEffectOf. */
+const foot7 = (sum: Summary, amtCol: number, nCols: number, aCell: Cell, eff: RoundEffect): Cell[][] => [
   padFoot("Jumlah (sebelum pajak)", aCell, amtCol, nCols),
   padFoot("Pekerjaan tidak dikenakan pajak (NONPPN)", sum.x, amtCol, nCols),
   padFoot("Dasar pengenaan pajak (A − NONPPN)", fsub(sum.dpp, amtCol, 0, 1), amtCol, nCols),
   padFoot(`PPN ${sum.ppnRate}%`, fpct(sum.pajak, amtCol, 2, sum.ppnRate), amtCol, nCols),
   padFoot("Total akhir", fadd(sum.totalAkhir, amtCol, 0, 3), amtCol, nCols),
-  padFoot("Dibulatkan", fround(sum.bulat, amtCol, 4), amtCol, nCols),
-  padFoot("Pembulatan (koreksi)", fsub(sum.pembulatan, amtCol, 5, 4), amtCol, nCols),
+  padFoot("Dibulatkan", froundCell(eff, amtCol, 4), amtCol, nCols),
+  padFoot("Pembulatan (koreksi)", fsub(eff.pembulatan, amtCol, 5, 4), amtCol, nCols),
 ];
 const EMPTY_MSG = "Belum ada pekerjaan (item) pada proyek — isi pekerjaan pada RAB terlebih dahulu; laporan ditahan, bukan templat kosong.";
 
 // ---------- 01 RAB ----------
 const rab: ReportBuilder = (ctx) => {
   const { p, c, sum } = ctx;
+  const eff = roundEffectOf(ctx);
   if (c.nItems === 0) {
     return doc(ctx, "01", "RAB", "Perencanaan",
       "Rencana Anggaran Biaya lengkap per baris pekerjaan beserta rekap pajak dan pembulatan.",
       [heldSection("RAB", EMPTY_MSG)],
-      { blockers: [EMPTY_MSG], traces: ["Sumber: compute() (c.rows) + summarize() (sum.a/x/dpp/pajak/totalAkhir/bulat/pembulatan)."], signRole: signRoleOf(p) });
+      { blockers: [EMPTY_MSG, ...eff.blockers], traces: ["Sumber: compute() (c.rows) + summarize() (sum.a/x/dpp/pajak/totalAkhir); total resmi dibulatkan dari totalAkhir sesuai setelan pembulatan proyek."], signRole: signRoleOf(p) });
   }
   const AMT = 5;
   const rows: Cell[][] = c.rows.map((r, gi) => {
@@ -105,12 +167,12 @@ const rab: ReportBuilder = (ctx) => {
       title: "Rencana Anggaran Biaya",
       columns: [col("No", "text"), col("Uraian Pekerjaan", "text"), col("Sat", "text"), col("Volume", "num"), col("Harga Satuan (Rp)", "money"), col("Jumlah Harga (Rp)", "money")],
       rows,
-      foot: foot7(sum, AMT, 6, sumidx(totalSum, AMT, totalIdx)),
+      foot: foot7(sum, AMT, 6, sumidx(totalSum, AMT, totalIdx), eff),
     }],
     {
-      blockers: errBlockers(c),
-      traces: ["Baris dari compute() c.rows apa adanya (bab+sub bab+item); jumlah item = volume × harga satuan (pcell prod:3,4); jumlah bab = SUM baris item keturunannya (sumidx), footer A = SUM baris level-0 (atau baris item bila proyek flat tanpa bab). Footer 7 baris dari summarize()."],
-      terbilang: sum.bulat,
+      blockers: [...errBlockers(c), ...eff.blockers],
+      traces: ["Baris dari compute() c.rows apa adanya (bab+sub bab+item); jumlah item = volume × harga satuan (pcell prod:3,4); jumlah bab = SUM baris item keturunannya (sumidx), footer A = SUM baris level-0 (atau baris item bila proyek flat tanpa bab). Footer 7 baris dari summarize(); baris Dibulatkan/Pembulatan dari dasar sebelum pembulatan sesuai setelan proyek.", roundTrace(eff)],
+      terbilang: eff.bulat,
       signRole: signRoleOf(p),
     });
 };
@@ -118,6 +180,7 @@ const rab: ReportBuilder = (ctx) => {
 // ---------- 02 Rekap RAB ----------
 const rekapRab: ReportBuilder = (ctx) => {
   const { p, c, sum } = ctx;
+  const eff = roundEffectOf(ctx);
   // Tingkat atas = parent null, bukan hanya level 0: proyek flat tanpa bab (item level > 0
   // tanpa induk) tetap direkap dan tidak ditahan palsu sebagai "belum ada pekerjaan".
   const chapters = c.rows.filter((r) => r.parent === null);
@@ -125,7 +188,7 @@ const rekapRab: ReportBuilder = (ctx) => {
     return doc(ctx, "02", "Rekap RAB", "Perencanaan",
       "Rekap jumlah dan bobot tiap bab level-0.",
       [heldSection("Rekap RAB", EMPTY_MSG)],
-      { blockers: [EMPTY_MSG], traces: ["Sumber: baris tingkat atas c.rows (parent null) + summarize()."], signRole: signRoleOf(p) });
+      { blockers: [EMPTY_MSG, ...eff.blockers], traces: ["Sumber: baris tingkat atas c.rows (parent null) + summarize()."], signRole: signRoleOf(p) });
   }
   const AMT = 2;
   const rows: Cell[][] = chapters.map((r) => {
@@ -137,8 +200,9 @@ const rekapRab: ReportBuilder = (ctx) => {
     padFoot("A. Jumlah (sebelum pajak)", scl(sum.a, AMT), AMT, 4),
     padFoot("B. Dasar pengenaan pajak", sum.dpp, AMT, 4),
     padFoot(`C. PPN ${sum.ppnRate}%`, fpct(sum.pajak, AMT, 1, sum.ppnRate), AMT, 4),
-    padFoot("D. Total akhir", fadd(sum.totalAkhir, AMT, 0, 2), AMT, 4),
-    padFoot("E. Dibulatkan", fround(sum.bulat, AMT, 3), AMT, 4),
+    padFoot("D. Total akhir (sebelum pembulatan)", fadd(sum.totalAkhir, AMT, 0, 2), AMT, 4),
+    padFoot("E. Dibulatkan", froundCell(eff, AMT, 3), AMT, 4),
+    padFoot("F. Pembulatan (selisih)", fsub(eff.pembulatan, AMT, 4, 3), AMT, 4),
   ];
   return doc(ctx, "02", "Rekap RAB", "Perencanaan",
     "Rekap jumlah dan bobot tiap bab level-0.",
@@ -149,9 +213,9 @@ const rekapRab: ReportBuilder = (ctx) => {
       foot,
     }],
     {
-      blockers: errBlockers(c),
-      traces: [`Bab/baris tingkat atas dari c.rows (parent null, termasuk proyek flat tanpa bab); bobot = jumlah baris / summarize().a × 100 (pctsum kolom Jumlah terhadap total kolom Jumlah/footer A). Footer A–E sama seperti laporan rekap lama (laporan.tsx).`],
-      terbilang: sum.bulat,
+      blockers: [...errBlockers(c), ...eff.blockers],
+      traces: [`Bab/baris tingkat atas dari c.rows (parent null, termasuk proyek flat tanpa bab); bobot = jumlah baris / summarize().a × 100 (pctsum kolom Jumlah terhadap total kolom Jumlah/footer A). Footer A–F: D adalah dasar sebelum pembulatan, E total resmi sesudah pembulatan proyek, F selisihnya.`, roundTrace(eff)],
+      terbilang: eff.bulat,
       signRole: signRoleOf(p),
     });
 };
@@ -159,12 +223,13 @@ const rekapRab: ReportBuilder = (ctx) => {
 // ---------- 03 BoQ ----------
 const boq: ReportBuilder = (ctx) => {
   const { p, c, sum } = ctx;
+  const eff = roundEffectOf(ctx);
   const items = itemRows(c);
   if (items.length === 0) {
     return doc(ctx, "03", "BoQ", "Perencanaan",
       "Daftar kuantitas pekerjaan (item saja tanpa baris bab) dengan harga satuan dan jumlah.",
       [heldSection("BoQ", EMPTY_MSG)],
-      { blockers: [EMPTY_MSG], traces: ["Sumber: itemRows(c) + summarize()."], signRole: signRoleOf(p) });
+      { blockers: [EMPTY_MSG, ...eff.blockers], traces: ["Sumber: itemRows(c) + summarize()."], signRole: signRoleOf(p) });
   }
   const AMT = 6;
   const rows: Cell[][] = items.map((r) => [r.path, r.ahsp || "—", r.name, r.unit, r.volume, canonItemPrice(ctx, r), pcell(canonItemAmount(ctx, r), 4, 5)]);
@@ -174,12 +239,12 @@ const boq: ReportBuilder = (ctx) => {
       title: "Bill of Quantity (item saja, tanpa baris bab — beda dari 01 RAB)",
       columns: [col("No", "text"), col("Kode AHSP", "text"), col("Uraian", "text"), col("Satuan", "text"), col("Volume", "num"), col("Harga Satuan (Rp)", "money"), col("Jumlah (Rp)", "money")],
       rows,
-      foot: foot7(sum, AMT, 7, scl(sum.a, AMT)),
+      foot: foot7(sum, AMT, 7, scl(sum.a, AMT), eff),
     }],
     {
-      blockers: errBlockers(c),
-      traces: ["Item saja dari itemRows(c); jumlah = volume × harga satuan (pcell prod:4,5) baris compute(); footer summarize() sama seperti 01."],
-      terbilang: sum.bulat,
+      blockers: [...errBlockers(c), ...eff.blockers],
+      traces: ["Item saja dari itemRows(c); jumlah = volume × harga satuan (pcell prod:4,5) baris compute(); footer summarize() sama seperti 01.", roundTrace(eff)],
+      terbilang: eff.bulat,
       signRole: signRoleOf(p),
     });
 };
@@ -606,15 +671,17 @@ const smkk: ReportBuilder = (ctx) => {
 // ---------- 12 HPS ----------
 const hps: ReportBuilder = (ctx) => {
   const { p, c, sum } = ctx;
+  const eff = roundEffectOf(ctx);
   const traces = [
-    "Sumber: summarize() — A (sum.a) sebelum pajak, X (sum.x) NONPPN, DPP (sum.dpp), PPN (sum.pajak = tarif × DPP), total akhir dan pembulatan ke bawah Rp1.000 (sum.bulat).",
+    `Sumber: summarize() — A (sum.a) sebelum pajak, X (sum.x) NONPPN, DPP (sum.dpp), PPN (sum.pajak = tarif × DPP), total akhir sebelum pembulatan, lalu ${eff.label}.`,
+    roundTrace(eff),
     "Acuan penyusunan HPS: Peraturan LKPP No. 3 Tahun 2026 — definisi HPS Pasal 1 angka 22 (perkiraan harga barang/jasa oleh PPK yang memperhitungkan biaya tidak langsung, keuntungan, dan PPN) dan Lampiran II (penyusunan & penetapan HPS berdasar perkiraan biaya/RAB tahap perencanaan). Salinan teks acuan perlkpp3.txt tidak tersedia di salinan kerja ini; definisi mengikuti peta acuan Standar.md §2.2.",
   ];
   if (c.nItems === 0) {
     return doc(ctx, "12", "HPS", "Perencanaan",
       "Harga Perkiraan Sendiri: dasar, PPN, total, dan nilai dibulatkan dari perhitungan proyek.",
       [heldSection("HPS", EMPTY_MSG)],
-      { blockers: [EMPTY_MSG], traces, terbilang: sum.bulat, signRole: signRoleOf(p) });
+      { blockers: [EMPTY_MSG, ...eff.blockers], traces, terbilang: eff.bulat, signRole: signRoleOf(p) });
   }
   const VAL = 1;
   const rows: Cell[][] = [
@@ -623,28 +690,29 @@ const hps: ReportBuilder = (ctx) => {
     ["Dasar pengenaan pajak (DPP = A − X)", vsub(sum.dpp, VAL, 0, 1)],
     [`PPN ${sum.ppnRate}% × DPP`, vpct(sum.pajak, VAL, 2, sum.ppnRate)],
     ["Total HPS sebelum pembulatan", vadd(sum.totalAkhir, VAL, 0, 3)],
-    ["Dibulatkan", vround(sum.bulat, VAL, 4)],
-    ["Pembulatan (koreksi)", vsub(sum.pembulatan, VAL, 5, 4)],
+    ["Dibulatkan", vroundCell(eff, VAL, 4)],
+    ["Pembulatan (koreksi)", vsub(eff.pembulatan, VAL, 5, 4)],
   ];
   return doc(ctx, "12", "HPS", "Perencanaan",
     "Harga Perkiraan Sendiri: dasar, PPN, total, dan nilai dibulatkan dari perhitungan proyek.",
     [{ title: "Harga Perkiraan Sendiri (HPS)", columns: [col("Uraian", "text"), col("Nilai (Rp)", "money")], rows }],
-    { blockers: errBlockers(c), traces, terbilang: sum.bulat, signRole: signRoleOf(p) });
+    { blockers: [...errBlockers(c), ...eff.blockers], traces, terbilang: eff.bulat, signRole: signRoleOf(p) });
 };
 
 // ---------- 13 Kertas kerja HPS ----------
 const kertasKerja: ReportBuilder = (ctx) => {
   const { p, c, sum } = ctx;
+  const eff = roundEffectOf(ctx);
   const pc = ohpPct(p);
   const items = itemRows(c);
-  const traces = ["Per item: dasar HPS item = volume × harga satuan dasar (direct dari ahspCalc; item tanpa analisa memakai direct compute() dari harga langsung/(1+OHP%)). Jejak komponen upah/bahan/alat per kode pada seksi kedua."];
+  const traces = ["Per item: dasar HPS item = volume × harga satuan dasar (direct dari ahspCalc; item tanpa analisa memakai direct compute() dari harga langsung/(1+OHP%)). Jejak komponen upah/bahan/alat per kode pada seksi kedua.", roundTrace(eff)];
   if (items.length === 0) {
     return doc(ctx, "13", "Kertas kerja HPS", "Perencanaan",
       "Kertas kerja dasar HPS per item: volume × harga satuan dasar (direct AHSP).",
       [heldSection("Kertas Kerja HPS", EMPTY_MSG)],
-      { blockers: [EMPTY_MSG], traces, terbilang: sum.bulat, signRole: signRoleOf(p) });
+      { blockers: [EMPTY_MSG, ...eff.blockers], traces, terbilang: eff.bulat, signRole: signRoleOf(p) });
   }
-  const blockers: string[] = [...errBlockers(c)];
+  const blockers: string[] = [...errBlockers(c), ...eff.blockers];
   const DASAR = 6;
   const rows: Cell[][] = [];
   let totalDasar = 0;
@@ -669,8 +737,8 @@ const kertasKerja: ReportBuilder = (ctx) => {
     padFoot("Dasar pengenaan pajak (DPP = A - X)", fsub(sum.dpp, DASAR, 1, 2), DASAR, 7),
     padFoot(`PPN ${sum.ppnRate}% x DPP`, fpct(sum.pajak, DASAR, 3, sum.ppnRate), DASAR, 7),
     padFoot("Total akhir", fadd(sum.totalAkhir, DASAR, 1, 4), DASAR, 7),
-    padFoot("Dibulatkan", fround(sum.bulat, DASAR, 5), DASAR, 7),
-    padFoot("Pembulatan (koreksi)", fsub(sum.pembulatan, DASAR, 6, 5), DASAR, 7),
+    padFoot("Dibulatkan", froundCell(eff, DASAR, 5), DASAR, 7),
+    padFoot("Pembulatan (koreksi)", fsub(eff.pembulatan, DASAR, 6, 5), DASAR, 7),
     padFoot(`Overhead & profit ${pc}% (selisih jumlah sebelum pajak - dasar)`, fsub(sum.a - totalDasar, DASAR, 1, 0), DASAR, 7),
   ];
   return doc(ctx, "13", "Kertas kerja HPS", "Perencanaan",
@@ -688,7 +756,7 @@ const kertasKerja: ReportBuilder = (ctx) => {
         rows: compRows,
       } satisfies Section] : []),
     ],
-    { blockers, traces, terbilang: sum.bulat, signRole: signRoleOf(p) });
+    { blockers, traces, terbilang: eff.bulat, signRole: signRoleOf(p) });
 };
 
 // ---------- 14 Rekap survei dan sumber harga ----------

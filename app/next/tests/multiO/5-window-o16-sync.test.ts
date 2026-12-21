@@ -654,3 +654,57 @@ test("regresi O9-10: entri jurnal setelah kerusakan tengah disimpan pending, buk
   assert.match(w2.status().lastError ?? "", /Jurnal rusak/);
   assert.equal(env.journal.current()?.pending?.length, 2, "dua entri setelah kerusakan dipertahankan");
 });
+
+test("regresi UAT03-JOURNAL: peringatan ekor robek tetap terlihat setelah welcome otoritas lama diterima berulang", () => {
+  const env = makeEnv();
+  const w1 = open(env, "w1");
+  w1.submit({ label: "a 2000", targets: [o16Target("item", "a")], command: { type: "item/set", payload: { id: "a", patch: { price: 2000 } } } });
+  assert.equal(w1.autosaveNow().ok, true);
+  w1.submit({ label: "a 2500", targets: [o16Target("item", "a")], command: { type: "item/set", payload: { id: "a", patch: { price: 2500 } } } });
+  const j = env.journal.current();
+  assert.ok(j && j.entries.length === 1);
+  env.journal.save({ ...j!, entries: [{ ...j!.entries[0], checksum: "deadbeef" }] });
+  advance(env, 20000);
+  const w2 = open(env, "w2");
+  assert.equal(w2.status().role, "authority");
+  assert.equal(w2.snapshot().revision, 1, "hanya prefiks sah yang diputar, tepat sekali");
+  assert.equal(itemPrice(w2, "a"), 2000);
+  assert.match(w2.status().lastError ?? "", /Jurnal rusak/);
+  assert.match(w2.status().lastError ?? "", /robek/);
+  assert.equal(env.journal.current()?.entries.length, 0, "ekor robek tidak ditambahkan kembali sebagai entri aktif");
+
+  // Welcome dari otoritas dengan epoch lebih tinggi (demosi sah) tetapi
+  // revisi lebih lama dari salinan lokal hasil pemulihan. Sebelum perbaikan,
+  // pesan "salinan lokal lebih maju" di jalur ini menimpa lastError sehingga
+  // peringatan ekor robek (yang tidak tersisa sebagai pending) hilang.
+  const welcomeLama: O16Message = { protocol: 1, kind: "welcome", projectId: "P-UJI", authorityId: "w1", epoch: 99, revision: 0, at: env.clock.t };
+  w2.receive(welcomeLama);
+  assert.equal(w2.snapshot().revision, 1, "salinan lokal yang lebih baru tidak ditimpa welcome lama");
+  assert.equal(itemPrice(w2, "a"), 2000);
+  assert.match(w2.status().lastError ?? "", /Jurnal rusak/);
+  assert.match(w2.status().lastError ?? "", /robek/);
+  assert.match(w2.status().lastError ?? "", /Salinan lokal \(revisi 1\) lebih maju dari otoritas w1 \(revisi 0\)/);
+  assert.equal(env.journal.current()?.entries.length, 0, "ekor robek tetap tidak menjadi entri aktif setelah welcome");
+
+  const helloSetelahWelcomePertama = env.hub.sentOf("hello").length;
+  w2.receive(welcomeLama);
+  env.hub.flush();
+  assert.equal(env.hub.sentOf("hello").length, helloSetelahWelcomePertama, "welcome sama yang diterima berulang tidak memicu hello baru");
+  assert.equal(w2.snapshot().revision, 1);
+  assert.equal(itemPrice(w2, "a"), 2000);
+  assert.match(w2.status().lastError ?? "", /Jurnal rusak/);
+  assert.match(w2.status().lastError ?? "", /Salinan lokal \(revisi 1\) lebih maju/);
+
+  // Pemulihan kedua lewat pengambilan alih lagi harus idempoten: revisi dan
+  // isi tidak berubah, ekor robek tidak muncul kembali sebagai entri aktif,
+  // dan kedua peringatan tetap terlihat.
+  advance(env, 20000);
+  w2.tick();
+  assert.equal(w2.status().role, "authority");
+  assert.equal(w2.snapshot().revision, 1);
+  assert.equal(itemPrice(w2, "a"), 2000);
+  assert.match(w2.status().lastError ?? "", /Jurnal rusak/);
+  assert.match(w2.status().lastError ?? "", /robek/);
+  assert.match(w2.status().lastError ?? "", /Salinan lokal \(revisi 1\) lebih maju/);
+  assert.equal(env.journal.current()?.entries.length, 0);
+});

@@ -19,10 +19,11 @@ import type { Project } from "@/domain/types";
 import {
   ahspRecap,
   allocationFactor,
+  assertExportable,
   resourceRecap,
+  scopedMultiWarnings,
   sheetsForScope,
   totalsOf,
-  validateMultiRefs,
   type SheetRef,
 } from "./multiO6model";
 
@@ -258,7 +259,7 @@ function buildDetail(ref: SheetRef, t: CanonicalTotals, name: string, rekapName:
 // ===================== REKAP =====================
 const quoteSheet = (name: string): string => name.replace(/'/g, "''");
 
-function buildRekap(p: Project, refs: SheetRef[], details: DetailBuilt[], totals: CanonicalTotals[], problemCount: number): { xml: string; grand: { dasar: number; ppn: number; total: number } } {
+function buildRekap(p: Project, refs: SheetRef[], details: DetailBuilt[], totals: CanonicalTotals[], problemCount: number): { xml: string; grand: { dasar: number; ppn: number; basis: number; pembulatan: number; total: number; totalResmi: number } } {
   const rows = new SheetRows();
   rows.add([TT("REKAP MULTI RAB", S_TITLE)]);
   rows.add([TT(`${p.info.name || p.id} \u00b7 ${refs.length} RAB \u00b7 ${problemCount ? `DRAF: ${problemCount} masalah data` : "tanpa masalah data"}`)]);
@@ -311,7 +312,7 @@ function buildRekap(p: Project, refs: SheetRef[], details: DetailBuilt[], totals
   rows.add([]);
   rows.add([TT(`Terbilang total resmi: ${terbilang(grandTotal)}`, S_WRAP)]);
   rows.add([TT("Angka per RAB dari mesin kanonis (computeCanonical); baris TOTAL menjumlah tiap sheet sekali. NONPPN adalah nilai pra-markup kanonis, DPP = Jumlah \u2212 NONPPN. Sebelum pembulatan = Jumlah + PPN; Pembulatan = selisih kanonis; Total resmi = Sebelum pembulatan + Pembulatan (tidak ada pembulatan per baris).", S_WRAP)]);
-  return { xml: worksheetXml(rows, [5, 40, 22, 15, 13, 15, 7, 14, 17, 13, 17, 13], 12, true), grand: { dasar: grandDasar, ppn: grandPpn, total: grandTotal } };
+  return { xml: worksheetXml(rows, [5, 40, 22, 15, 13, 15, 7, 14, 17, 13, 17, 13], 12, true), grand: { dasar: grandDasar, ppn: grandPpn, basis: grandBasis, pembulatan: grandPembulatan, total: grandTotal, totalResmi: grandTotal } };
 }
 
 // ===================== SUMBER DAYA =====================
@@ -387,7 +388,7 @@ function problemsOf(refs: SheetRef[]): ProblemRow[] {
 function buildProblemSheet(problems: ProblemRow[]): string {
   const rows = new SheetRows();
   rows.add([TT("MASALAH DATA", S_TITLE)]);
-  rows.add([TT("Galat/peringatan dari mesin hitung saat ekspor. Ekspor tetap dibuat sebagai DRAF; angka kosong tidak diisi nol diam-diam.")]);
+  rows.add([TT("Galat/peringatan hitung per baris dicatat di sini; ekspor tetap dibuat sebagai DRAF untuk masalah itu. Masalah penahan (RAB hilang dari pohon / total kanonis tidak tersedia) membatalkan ekspor sebelum berkas dibuat.")]);
   rows.add([]);
   rows.add([TH("RAB"), TH("Baris"), TH("Tingkat"), TH("Pesan")]);
   if (!problems.length) rows.add([null, null, null, TT("Tidak ada masalah data yang dilaporkan.", S_WRAP)]);
@@ -469,20 +470,28 @@ export interface MultiXlsxResult {
   sheetNames: string[];
   detailSheetNames: string[];
   warnings: string[];
-  grand: { dasar: number; ppn: number; total: number };
+  /** total/totalResmi = Σ bulat kanonis (total resmi); basis = Σ totalAkhir; pembulatan = Σ selisih. */
+  grand: { dasar: number; ppn: number; basis: number; pembulatan: number; total: number; totalResmi: number };
   problemCount: number;
 }
 
 const fileSafe = (s: string): string => String(s || "Proyek").replace(/[\\/:*?"<>|]/g, "-").replace(/\s+/g, " ").trim() || "Proyek";
 
 /**
- * Bangun buku kerja .xlsx untuk satu lingkup. Melempar Error beralasan bila
- * lingkup kosong atau ada RAB yang tidak dapat dihitung kanonis (tanpa angka palsu).
+ * Bangun buku kerja .xlsx untuk satu lingkup. Melempar Error beralasan −
+ * sebelum berkas apa pun dibuat − bila lingkup kosong, ada node RAB dalam
+ * lingkup yang sheet-nya hilang, atau ada RAB terpilih yang tidak dapat
+ * dihitung kanonis / ringkasannya tidak konsisten. Lembar di luar lingkup
+ * tidak menahan dan tidak ikut dilaporkan.
  */
 export function buildMultiXlsx(p: Project, scopeId = "semua"): MultiXlsxResult {
   const refs = sheetsForScope(p, scopeId);
+  // assertExportable lebih dulu: bila satu-satunya RAB dalam lingkup hilang
+  // dari pohon, refs kosong — penahannya harus menyebut lembar itu (intended
+  // node), bukan berhenti pada pesan lingkup kosong yang generik.
+  assertExportable(p, refs, scopeId);
   if (!refs.length) throw new Error(`Tidak ada RAB dalam lingkup "${scopeId || "semua"}" \u2014 ekspor dibatalkan.`);
-  const warnings = validateMultiRefs(p);
+  const warnings = scopedMultiWarnings(p, refs);
   const totals: CanonicalTotals[] = refs.map((ref) => {
     const t = totalsOf(ref.project);
     if (!t) throw new Error(`RAB "${ref.title}" tidak dapat dihitung kanonis (data tidak lengkap) \u2014 ekspor dibatalkan agar tidak ada angka palsu.`);

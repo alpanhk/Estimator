@@ -350,6 +350,36 @@ export interface WindowO12Sync {
   close(): void;
 }
 
+/**
+ * Handle O16 yang masih terpasang di realm jendela ini. Setiap jendela OS
+ * punya realm sendiri, jadi handle ini adalah milik jendela ini sendiri —
+ * bukan milik jendela anak/induk lain yang membuka proyek yang sama.
+ */
+const liveHandlesO12 = new Set<O16Handle>();
+
+/**
+ * True bila handle sinkron milik jendela ini untuk proyek tersebut masih
+ * punya pekerjaan yang belum aman ditutup: intent pending (belum ACK)
+ * atau intent terparkir karena kalah konflik/Stale. Konflik yang sudah
+ * selesai ditangani tercermin sebagai parked == 0, jadi riwayat konflik
+ * saja tidak mengunci jendela selamanya. Tanpa handle terpasang di realm
+ * ini hasilnya false: tidak mengarang bahaya untuk jendela lain.
+ */
+export function hasUnsafeSyncO12(projectId: string | null | undefined): boolean {
+  if (!projectId) return false;
+  for (const h of liveHandlesO12) {
+    if (h.projectId !== projectId) continue;
+    try {
+      const s = h.status();
+      if (s.pendingOutbox > 0 || s.parked > 0) return true;
+    } catch {
+      // Status yang gagal dibaca diperlakukan belum aman untuk proyek itu.
+      return true;
+    }
+  }
+  return false;
+}
+
 /** Buat handle O16 untuk satu jendela: cermin ke store, status UI, konflik utuh. */
 export function attachWindowO12Sync(o: WindowO12SyncOptions): WindowO12Sync {
   const handle = createWindowO16({
@@ -379,5 +409,12 @@ export function attachWindowO12Sync(o: WindowO12SyncOptions): WindowO12Sync {
     },
   });
   handle.start();
-  return { handle, close: () => handle.close() };
+  liveHandlesO12.add(handle);
+  return {
+    handle,
+    close: () => {
+      liveHandlesO12.delete(handle);
+      handle.close();
+    },
+  };
 }

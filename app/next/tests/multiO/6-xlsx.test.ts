@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ahspRecap, resourceRecap, sheetsForScope, totalsOf } from "@/domain/multiO6model";
+import { terbilang } from "@/core/format";
 import { buildMultiXlsx, safeSheetName } from "@/domain/multiO6xlsx";
 import type { Project } from "@/domain/types";
 import { AHSP_CODE, AHSP_RES, multiFixture } from "./6-fixture";
@@ -197,4 +198,82 @@ test("O6-X07 masalah rincian dicatat jujur di lembar MASALAH, bukan disembunyika
   assert.ok(xml.includes("ZZZ.99"), "kode AHSP yang hilang tercatat");
   assert.ok(xml.includes("D-I2"), "baris bermasalah tercatat");
   assert.ok(res.sheetNames.includes("MASALAH"));
+});
+
+/** Fixture dengan sheet R2 ("Arsitektur") dihapus: node-nya masih ada di pohon. */
+function multiTanpaSheetR2(): Project {
+  const p = multiFixture();
+  const m = p.multiRab!;
+  const { R2: _dibuang, ...sheets } = m.sheets;
+  void _dibuang;
+  return { ...p, multiRab: { ...m, sheets } };
+}
+
+/** Fixture dengan sheet R4 dihapus: satu-satunya RAB di Gedung Serbaguna (G2). */
+function multiTanpaSheetR4(): Project {
+  const p = multiFixture();
+  const m = p.multiRab!;
+  const { R4: _dibuang, ...sheets } = m.sheets;
+  void _dibuang;
+  return { ...p, multiRab: { ...m, sheets } };
+}
+
+test("O6-X09 lembar rusak dalam lingkup memblokir ekspor XLSX utuh; di luar lingkup tidak menahan", () => {
+  const broken = multiTanpaSheetR2();
+  assert.throws(() => buildMultiXlsx(broken, "semua"), /Arsitektur/, "pesan penahan menyebut lembar");
+  assert.throws(() => buildMultiXlsx(broken, "semua"), /R2/, "pesan penahan menyebut node");
+  assert.throws(() => buildMultiXlsx(broken, "gedung:G1"), /tanpa sheet/);
+  assert.equal(buildMultiXlsx(broken, "rab:R1").detailSheetNames.length, 1, "satu lembar baik tetap bisa diekspor");
+  assert.equal(buildMultiXlsx(broken, "gedung:G2").detailSheetNames.length, 1, "gedung lain tidak tertahan");
+});
+
+test("O6-X10 angka resmi XLSX: REKAP dan rincian memakai bulat kanonis, dasar+selisih terpisah, terbilang = bulat", () => {
+  const p = multiFixture();
+  const refs = sheetsForScope(p, "semua");
+  const res = buildMultiXlsx(p, "semua");
+  const files = unzipStored(res.bytes);
+  const each = refs.map((r) => totalsOf(r.project));
+  assert.ok(each.every((t) => t !== null));
+  const basis = each.reduce((s, t) => s + (t?.summary.totalAkhir ?? 0), 0);
+  const pembulatan = each.reduce((s, t) => s + (t?.summary.pembulatan ?? 0), 0);
+  const grand = each.reduce((s, t) => s + (t?.summary.bulat ?? 0), 0);
+  assert.ok(Math.abs(res.grand.basis - basis) < 1e-6);
+  assert.ok(Math.abs(res.grand.pembulatan - pembulatan) < 1e-6);
+  assert.ok(Math.abs(res.grand.total - grand) < 1e-6, "grand.total = total resmi (bulat)");
+  assert.ok(Math.abs(res.grand.totalResmi - grand) < 1e-6);
+
+  const rekap = sheetXmlOf(files, "REKAP");
+  const grandK = [...rekap.matchAll(/<c r="K\d+"[^>]*><f>SUM\(K\d+:K\d+\)<\/f><v>([^<]+)<\/v><\/c>/g)];
+  assert.equal(grandK.length, 1, "satu sel TOTAL RESMI di REKAP");
+  assert.ok(Math.abs(Number(grandK[0][1]) - grand) < 1e-6, "cache TOTAL RESMI = Σ bulat kanonis");
+  assert.ok(rekap.includes(terbilang(grand)), "terbilang REKAP mengikuti total resmi");
+
+  const t0 = totalsOf(refs[0].project);
+  assert.ok(t0);
+  const detail = sheetXmlOf(files, res.detailSheetNames[0]);
+  assert.ok(detail.includes("Total sebelum pembulatan"), "dasar sebelum pembulatan tampil terpisah");
+  assert.ok(detail.includes("Pembulatan (selisih)"), "selisih pembulatan tampil terpisah");
+  const resmi = [...detail.matchAll(/Total resmi setelah pembulatan \(Dibulatkan\)<\/t><\/is><\/c><c r="G\d+"[^>]*>(?:<f>[^<]*<\/f>)?<v>([^<]+)<\/v><\/c>/g)];
+  assert.equal(resmi.length, 1);
+  assert.ok(Math.abs(Number(resmi[0][1]) - t0.summary.bulat) < 1e-6, "footer rincian = bulat kanonis sheet");
+  assert.ok(detail.includes(terbilang(t0.summary.bulat)), "terbilang rincian = bulat sheet itu");
+});
+
+test("O6-X11 peringatan struktur XLSX hanya dari rantai lembar terpilih", () => {
+  const p = multiFixture();
+  const m = p.multiRab!;
+  const r2 = m.sheets.R2;
+  assert.ok(r2);
+  const beda: Project = { ...p, multiRab: { ...m, sheets: { ...m.sheets, R2: { ...r2, id: "P-BEDA" } } } };
+  const satu = buildMultiXlsx(beda, "rab:R1");
+  assert.ok(!satu.warnings.some((w) => w.includes("P-BEDA")), `luar lingkup tidak ikut: ${satu.warnings.join(" | ")}`);
+  const semua = buildMultiXlsx(beda, "semua");
+  assert.ok(semua.warnings.some((w) => w.includes("P-BEDA") && w.includes("R2")), "dalam lingkup tetap dilaporkan sebagai peringatan");
+});
+
+test("O6-X12 satu-satunya RAB dalam lingkup hilang: XLSX menolak menyebut lembar, bukan lingkup kosong generik", () => {
+  const broken = multiTanpaSheetR4();
+  assert.throws(() => buildMultiXlsx(broken, "rab:R4"), /R4/, "penahan menyebut node R4");
+  assert.throws(() => buildMultiXlsx(broken, "gedung:G2"), /tidak punya sheet/, "alasan penahan menyebut sheet hilang");
+  assert.equal(buildMultiXlsx(broken, "gedung:G1").detailSheetNames.length, 3, "gedung baik di luar lingkup tidak tertahan");
 });

@@ -20,6 +20,7 @@ import { apply, layoutStore, openPanel } from "@/state/layout";
 import { getProject, mutateMulti, openProject, projectStore, saveProjectDesktop, saveProjectNowLocked } from "@/state/project";
 import { getUi, pkey } from "@/state/ui";
 import { toast } from "@/state/app";
+import { hasUnsafeSyncO12 } from "@/state/windowO12sync";
 import { PANELS } from "@/registry/meta";
 import {
   bootstrapO12, detachPanelO12, pickMonitorO12, reattachPanelO12,
@@ -81,7 +82,13 @@ export interface WindowO12Ports {
   openPanel?(panelId: string): void;
   /** Pastikan jendela anak benar-benar MENAMPILKAN target (mis. buka panel RAB untuk sheet). */
   showTarget?(target: WindowO15Target): void;
-  /** True bila ada draf edit sel yang belum dikonfirmasi di jendela ini. */
+  /**
+   * True bila ada draf edit sel yang belum dikonfirmasi di jendela INI
+   * (pemilik sesi). Pada tiket tutup, nilai ini hanya melindungi pemilik
+   * tiket bila tiketnya untuk jendela ini sendiri; pada tiket jendela anak
+   * milik sesi ini, nilai ini adalah draf induk dan hanya menghalangi
+   * perpindahan sheet induk di handleClosed (bukan penutupan anak).
+   */
   hasActiveDraft?(): boolean;
   panelIds(): readonly string[];
   area?(): Area;
@@ -754,14 +761,37 @@ export function createWindowO12(ports: WindowO12Ports): WindowO12Session {
           // Status kotor yang gagal dibaca diperlakukan sebagai kotor: simpan dulu.
           perluSimpan = true;
         }
+        // Pemilik draf menentukan siapa yang tiket ini lindungi:
+        // - Tiket untuk jendela ini sendiri (anak yang sedang menutup):
+        //   draf di jendela ini belum aman -> tutup wajib dibatalkan dan
+        //   jendela tetap terbuka.
+        // - Tiket untuk jendela anak yang dibuka sesi ini (label ada di
+        //   records dan bukan label sendiri): hasActiveDraft() adalah draf
+        //   INDUK di jendela ini. Draf induk tidak boleh menghalangi
+        //   penutupan anak (anak tetap disimpan lalu dikonfirmasi di
+        //   bawah), dan tidak boleh hilang: ia hanya melarang penggantian
+        //   sheet aktif induk, yang dijaga handleClosed setelah tutup.
+        // Tanpa label sendiri, catatan records adalah satu-satunya tanda
+        // bahwa tiket ini milik jendela anak dari sesi ini.
+        const tiketSendiri = ports.selfLabel ? ports.selfLabel === ticket.label : !rec;
+        const drafJendelaTiketTidakAman = (): boolean => {
+          if (!tiketSendiri) return false;
+          try {
+            return ports.hasActiveDraft?.() ?? false;
+          } catch {
+            // Status draf yang gagal dibaca diperlakukan belum aman: lebih
+            // baik membatalkan tutup daripada mengonfirmasi lalu draf hilang.
+            return true;
+          }
+        };
         // "return" menutup jendela anak lewat jalur yang sama dengan "close":
-        // draf edit di jendela ini akan hilang bila tutup tetap dikonfirmasi.
-        const drafAktif = ports.hasActiveDraft?.() ?? false;
+        // draf edit di jendela pemilik tiket akan hilang bila tutup tetap
+        // dikonfirmasi.
         const step = await stepCloseO12(ticket, {
           flush: () => {
             // Draf edit sel hidup di UI, bukan proyek: flush proyek tidak
             // menyimpannya. Menutup jendela di bawah draf = draf hilang.
-            if (drafAktif) {
+            if (drafJendelaTiketTidakAman()) {
               return { ok: false, message: "Ada draf edit yang belum dikonfirmasi; simpan atau batalkan draf sebelum menutup jendela" };
             }
             // Tiket bisa milik jendela proyek lain setelah proyek aktif berganti:
@@ -774,7 +804,14 @@ export function createWindowO12(ports: WindowO12Ports): WindowO12Session {
             if (!perluSimpan) return { ok: true, message: "Tidak ada perubahan" };
             return ports.flush();
           },
-          confirm: () => undefined,
+          confirm: () => {
+            // Draf bisa muncul selama flush asinkron berjalan: periksa
+            // sekali lagi pada saat konfirmasi, bukan hanya potret sebelum
+            // simpan. stepCloseO12 membatalkan tiket bila port ini melempar.
+            if (drafJendelaTiketTidakAman()) {
+              throw new Error("Ada draf edit yang belum dikonfirmasi; simpan atau batalkan draf sebelum menutup jendela");
+            }
+          },
           cancel: async (reason) => {
             const cur = records.get(ticket.label);
             const c = await ports.bridge.cancelClose(projectId, ticket.label, ticket.token).catch((e: unknown) => ({
@@ -857,7 +894,12 @@ function produksiPorts(): WindowO12Ports {
       // Sheet ditampilkan lewat panel RAB; panel target sudah dibuka di bootstrap.
       if (target.kind === "sheet") openPanel("doc.rab");
     },
-    hasActiveDraft: () => getUi(pkey("edit"), null) !== null,
+    // Draf belum aman di jendela ini: edit sel UI yang belum dikonfirmasi,
+    // atau pekerjaan sinkron O16 jendela ini yang masih pending/terparkir
+    // (belum ACK / kalah konflik) untuk proyek aktifnya. Keduanya milik
+    // jendela ini, sehingga hanya menghalangi operasi jendela ini sendiri.
+    hasActiveDraft: () =>
+      getUi(pkey("edit"), null) !== null || hasUnsafeSyncO12(getProject()?.id ?? null),
     panelIds: () => PANELS.map((p) => p.id),
     area: areaDariDokumen,
     flush: async () => {

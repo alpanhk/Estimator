@@ -13,9 +13,9 @@
 import { Building2, Download, FileSpreadsheet, FileText } from "lucide-react";
 import { useMemo, useState } from "react";
 import { getInvoke } from "@/adapters/desktop";
-import { rp } from "@/core/format";
+import { rp, terbilang } from "@/core/format";
 import type { Project } from "@/domain/types";
-import { buildingGroups, scopeOptions, scopeSummary, sheetsForScope, totalsOf } from "@/domain/multiO6model";
+import { buildingGroups, exportBlockers, scopeOptions, scopeSummary, sheetsForScope, totalsOf } from "@/domain/multiO6model";
 import { buildMultiXlsx } from "@/domain/multiO6xlsx";
 import { buildBuildingPdfs, buildMultiPdf } from "./multiO6pdf";
 import { savePdfFile } from "./printPdf";
@@ -76,6 +76,17 @@ export function MultiEkspor({ p }: { p: Project }) {
   const refs = useMemo(() => sheetsForScope(p, scopeId), [p, scopeId]);
   const summary = useMemo(() => scopeSummary(refs), [refs]);
   const groups = useMemo(() => buildingGroups(p, scopeId), [p, scopeId]);
+  // Penahan hanya untuk lembar dalam lingkup pilihan ini; jalur langsung
+  // (buildMultiXlsx/buildMultiPdf/buildBuildingPdfs) menegakkannya lagi.
+  const blockers = useMemo(() => exportBlockers(p, refs, scopeId), [p, refs, scopeId]);
+  // Penahan per gedung untuk tombol PDF gedung itu sendiri: gedung lain yang
+  // rusak tidak menahan PDF gedung yang baik (selaras buildBuildingPdfs onlyId).
+  const groupBlockers = useMemo(
+    () => new Map(groups.map((g) => [g.id, exportBlockers(p, g.refs, scopeId, g.id)])),
+    [p, groups, scopeId],
+  );
+  const alasanPenahan = (list: typeof blockers): string =>
+    list.length ? `Ekspor dibatalkan: ${list.map((b) => `"${b.sheet}"${b.nodeId ? ` (${b.nodeId})` : ""}: ${b.reason}`).join("; ")}` : "";
   const isMulti = options.some((o) => o.level !== "semua");
   const [busy, setBusy] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>({ kind: "idle", text: "" });
@@ -128,7 +139,8 @@ export function MultiEkspor({ p }: { p: Project }) {
     });
 
   const kosong = refs.length === 0;
-  const reason = kosong ? "Tidak ada RAB pada lingkup ini" : busy ? "Sedang memproses\u2026" : "";
+  const tahan = alasanPenahan(blockers);
+  const reason = kosong ? "Tidak ada RAB pada lingkup ini" : tahan || (busy ? "Sedang memproses\u2026" : "");
   const dis = !!reason;
   const preview = refs.slice(0, 8);
 
@@ -159,10 +171,30 @@ export function MultiEkspor({ p }: { p: Project }) {
 
         <div className="kv" data-testid="multi-ekspor-ringkas" style={{ marginTop: 8 }}>
           <span>
-            <b>{summary.sheets} RAB</b> · {summary.gedung} gedung · {summary.lokasi} lokasi · Total Rp {rp(summary.total)}
+            <b>{summary.sheets} RAB</b> · {summary.gedung} gedung · {summary.lokasi} lokasi · Total resmi Rp {rp(summary.totalResmi)}
+            <span className="muted">
+              {" "}· sebelum pembulatan Rp {rp(summary.basis)} · pembulatan Rp {rp(summary.pembulatan)}
+            </span>
           </span>
           {summary.unavailable > 0 && <span className="muted"> · {summary.unavailable} RAB tidak dapat dihitung kanonis (tidak dikarang)</span>}
         </div>
+        <div className="muted" style={{ marginTop: 2 }}>
+          Terbilang total resmi: {terbilang(summary.totalResmi)}
+        </div>
+
+        {blockers.length > 0 && (
+          <div data-testid="multi-ekspor-penahan" role="alert" style={{ marginTop: 8 }}>
+            <b>Ekspor tertahan — masalah penahan pada lembar dalam lingkup ini:</b>
+            <ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>
+              {blockers.map((b, i) => (
+                <li key={`${b.nodeId ?? "__root__"}:${i}`}>
+                  <b>{b.sheet}</b>
+                  {b.nodeId ? ` (${b.nodeId})` : ""}: {b.reason}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <ul style={{ margin: "6px 0 10px", paddingLeft: 18 }}>
           {preview.map((r) => {
@@ -176,7 +208,12 @@ export function MultiEkspor({ p }: { p: Project }) {
                   {r.area ? `area ${r.area}` : ""}
                 </span>{" "}
                 {r.locked ? <span>[terkunci]</span> : null}{" "}
-                <span>{t ? `Rp ${rp(t.summary.totalAkhir)}` : "\u2014"}</span>
+                <span>{t ? `Rp ${rp(t.summary.bulat)}` : "\u2014"}</span>
+                {t ? (
+                  <span className="muted">
+                    {" "}(sebelum pembulatan Rp {rp(t.summary.totalAkhir)} · pembulatan Rp {rp(t.summary.pembulatan)})
+                  </span>
+                ) : null}
               </li>
             );
           })}
@@ -203,20 +240,24 @@ export function MultiEkspor({ p }: { p: Project }) {
         {isMulti && (
           <div data-testid="multi-ekspor-pdf-gedung" style={{ marginTop: 8 }}>
             <div className="sub-h">PDF terpisah per gedung</div>
-            {groups.map((g) => (
-              <button
-                key={g.id}
-                className="rep"
-                data-testid={`multi-ekspor-pdf-gedung-${g.id}`}
-                disabled={dis}
-                title={reason || `Simpan PDF khusus ${g.name}`}
-                onClick={() => void simpanPdfGedung(g.id)}
-                style={{ display: "block", marginBottom: 4 }}
-              >
-                <Building2 style={{ verticalAlign: "-3px", marginRight: 4 }} />
-                <b>{g.name}</b> <span>({g.refs.length} RAB)</span>
-              </button>
-            ))}
+            {groups.map((g) => {
+              const gb = groupBlockers.get(g.id) ?? [];
+              const greason = kosong ? reason : alasanPenahan(gb) || (busy ? "Sedang memproses\u2026" : "");
+              return (
+                <button
+                  key={g.id}
+                  className="rep"
+                  data-testid={`multi-ekspor-pdf-gedung-${g.id}`}
+                  disabled={!!greason}
+                  title={greason || `Simpan PDF khusus ${g.name}`}
+                  onClick={() => void simpanPdfGedung(g.id)}
+                  style={{ display: "block", marginBottom: 4 }}
+                >
+                  <Building2 style={{ verticalAlign: "-3px", marginRight: 4 }} />
+                  <b>{g.name}</b> <span>({g.refs.length} RAB)</span>
+                </button>
+              );
+            })}
           </div>
         )}
 

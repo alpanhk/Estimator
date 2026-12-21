@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   ahspRecap,
   buildingGroups,
+  exportBlockers,
   listSheetRefs,
   resourceRecap,
   scopeOptions,
@@ -142,4 +143,41 @@ test("O6-M09 proyek kosong/rusak tidak mengarang sheet", () => {
   assert.ok(validateMultiRefs(empty).some((s) => s.includes("HILANG")));
   const bad = { ...p, multiRab: { version: 1, activeId: "", nodes: "x", sheets: null } } as unknown as MultiO6Project;
   assert.equal(listSheetRefs(bad).length, 1, "multiRab rusak diabaikan sebagai proyek tunggal");
+});
+
+/** Fixture dengan sheet R2 ("Arsitektur") dihapus: node-nya masih ada di pohon. */
+function multiTanpaSheetR2(): MultiO6Project {
+  const p = multiFixture() as MultiO6Project;
+  const m = p.multiRab!;
+  const { R2: _dibuang, ...sheets } = m.sheets;
+  void _dibuang;
+  return { ...p, multiRab: { ...m, sheets } };
+}
+
+test("O6-M10 ringkasan resmi: basis = Σ totalAkhir, totalResmi = Σ bulat, selisih terpisah", () => {
+  const refs = sheetsForScope(multiFixture(), "semua");
+  const sum = scopeSummary(refs);
+  const each = refs.map((r) => totalsOf(r.project));
+  assert.ok(each.every((t) => t !== null), "semua sheet dapat dihitung kanonis");
+  const basis = each.reduce((s, t) => s + (t?.summary.totalAkhir ?? 0), 0);
+  const pembulatan = each.reduce((s, t) => s + (t?.summary.pembulatan ?? 0), 0);
+  const bulat = each.reduce((s, t) => s + (t?.summary.bulat ?? 0), 0);
+  assert.ok(Math.abs(sum.basis - basis) < 1e-6);
+  assert.ok(Math.abs(sum.total - basis) < 1e-6, "total lama tetap basis sebelum pembulatan (kontrak rekapO)");
+  assert.ok(Math.abs(sum.pembulatan - pembulatan) < 1e-6);
+  assert.ok(Math.abs(sum.bulat - bulat) < 1e-6);
+  assert.ok(Math.abs(sum.totalResmi - bulat) < 1e-6);
+  assert.ok(Math.abs(sum.totalResmi - (sum.basis + sum.pembulatan)) < 0.01, "resmi = basis + selisih pembulatan");
+});
+
+test("O6-M11 penahan ekspor hanya lembar dalam lingkup: RAB hilang menahan lingkupnya", () => {
+  const broken = multiTanpaSheetR2();
+  const semua = exportBlockers(broken, sheetsForScope(broken, "semua"), "semua");
+  assert.ok(
+    semua.some((b) => b.nodeId === "R2" && b.sheet === "Arsitektur" && /tanpa sheet/.test(b.reason)),
+    `penahan menyebut lembar R2: ${JSON.stringify(semua)}`,
+  );
+  assert.ok(exportBlockers(broken, sheetsForScope(broken, "gedung:G1"), "gedung:G1").some((b) => b.nodeId === "R2"));
+  assert.deepEqual(exportBlockers(broken, sheetsForScope(broken, "rab:R1"), "rab:R1"), [], "R1 baik tidak tertahan R2");
+  assert.deepEqual(exportBlockers(broken, sheetsForScope(broken, "gedung:G2"), "gedung:G2"), [], "gedung lain tidak tertahan");
 });

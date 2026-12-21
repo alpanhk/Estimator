@@ -7,6 +7,10 @@ import type { Project, WorkItem } from "@/domain/types";
 import { G1 } from "@/domain/reports/g1";
 import { cellVal, isFCell } from "@/domain/reports/contract";
 import type { ReportCtx } from "@/domain/reports/contract";
+import { emitReportXlsx } from "@/domain/reports/xlsxEmit";
+import { terbilang } from "@/core/format";
+import { cellMap, openXlsx, verifyFormulaCaches } from "./ref/readback";
+import { numAt, rowWithText } from "./ref/util";
 
 const approx = (a: number, b: number, eps = 1e-6) => assert.ok(Math.abs(a - b) <= eps * Math.max(1, Math.abs(b)), `${a} ≠ ${b}`);
 const ctxOf = (p: Project): ReportCtx => ({ p, c: compute(p), sum: summarize(p), week: 0 });
@@ -283,4 +287,166 @@ test("(b) item kosong: 01/12 blockers + heldSection, bukan templat kosong", () =
     const d = G1[id](ctx);
     assert.ok(d.blockers.length >= 1, `${id} blockers kosong pada proyek kosong`);
   }
+});
+
+// ---------- UAT03-ROUND: pembulatan resmi proyek pada nilai tersimpan + formula XLSX ----------
+// Batas bukti: uji ini mengeksekusi model builder (cache sel + terbilang) dan membaca
+// ulang XLSX dengan pembaca independen repo (tests/ref/readback: setiap formula
+// dihitung ulang dari sel sumbernya dan dibandingkan dengan cache <v>). Jalur
+// PDF/cetak tidak dieksekusi di sini: renderer laporan memakai ReportDoc yang sama
+// (cellVal untuk sel dan terbilang(doc.terbilang) di panels/laporan.tsx), sehingga
+// konsistensinya mengikuti nilai model yang diuji di sini — bukan bukti cetak tersendiri.
+const roundProject = (price: number, infoOver: Partial<Project["info"]>): Project => makeProject(
+  [it({ id: "r1", type: "item", level: 0, name: "Pekerjaan pembulatan uji", unit: "unit", qty: 1, price })],
+  { info: { ...makeProject([]).info, overhead: 0, profit: 0, ppn: 0, ...infoOver } },
+);
+type G1Doc = ReturnType<(typeof G1)["01"]>;
+const footNumOf = (d: G1Doc, label: string, col: number): number => cellVal(d.sections[0].foot!.find((r) => String(r[0]).includes(label))![col]) as number;
+const xlsxCellsOf = (d: G1Doc, p: Project) => cellMap(openXlsx(emitReportXlsx(d, p)).sheets[0]!.xml);
+const xlsxRecalcCellsOf = (d: G1Doc, p: Project) => {
+  const cells = xlsxCellsOf(d, p);
+  assert.deepEqual(verifyFormulaCaches(cells), [], "formula XLSX hitung ulang harus sama dengan cache tersimpan");
+  return cells;
+};
+
+test("UAT03-ROUND kelipatan 1000 terdekat: 568700->569000 dan 568236,75->568000 konsisten di 01/02/12, terbilang, dan XLSX", () => {
+  const cases: Array<[number, number, number]> = [
+    [568700, 569000, 300],
+    [568236.75, 568000, -236.75],
+  ];
+  for (const [total, bulat, pemb] of cases) {
+    const p = roundProject(total, { rounding: 1000, roundDown: false });
+    const ctx = ctxOf(p);
+    assert.equal(ctx.sum.totalAkhir, total);
+    const d01 = G1["01"](ctx);
+    assert.deepEqual(d01.blockers, []);
+    assert.equal(footNumOf(d01, "Total akhir", 5), total, "dasar sebelum pembulatan tampil terpisah");
+    assert.equal(footNumOf(d01, "Dibulatkan", 5), bulat);
+    assert.equal(footNumOf(d01, "Pembulatan (koreksi)", 5), pemb);
+    assert.equal(d01.terbilang, bulat);
+    const d02 = G1["02"](ctx);
+    assert.deepEqual(d02.blockers, []);
+    assert.equal(footNumOf(d02, "D. Total akhir", 2), total);
+    assert.equal(footNumOf(d02, "E. Dibulatkan", 2), bulat);
+    assert.equal(footNumOf(d02, "F. Pembulatan", 2), pemb);
+    assert.equal(d02.terbilang, bulat);
+    const d12 = G1["12"](ctx);
+    assert.deepEqual(d12.blockers, []);
+    assert.deepEqual(d12.sections[0].rows.map((r) => cellVal(r[1])), [total, 0, total, 0, total, bulat, pemb]);
+    assert.equal(d12.terbilang, bulat);
+    // XLSX: formula dihitung ulang independen dan harus mendarat persis di cache.
+    const c01 = xlsxRecalcCellsOf(d01, p);
+    const dib01 = rowWithText(c01, "Dibulatkan")!;
+    assert.equal(numAt(dib01, 5), bulat);
+    assert.ok(dib01.cells.get(5)!.f?.includes("/1000"), dib01.cells.get(5)!.f);
+    assert.ok(dib01.cells.get(5)!.f?.includes("0.5"), dib01.cells.get(5)!.f);
+    assert.equal(numAt(rowWithText(c01, "Total akhir"), 5), total);
+    assert.ok(rowWithText(c01, `Terbilang: ${terbilang(bulat)}`), "terbilang XLSX harus mengeja total resmi");
+    const c02 = xlsxRecalcCellsOf(d02, p);
+    assert.equal(numAt(rowWithText(c02, "E. Dibulatkan"), 2), bulat);
+    assert.equal(numAt(rowWithText(c02, "F. Pembulatan"), 2), pemb);
+    const c12 = xlsxRecalcCellsOf(d12, p);
+    assert.equal(numAt(rowWithText(c12, "Dibulatkan"), 1), bulat);
+  }
+});
+
+test("UAT03-ROUND kelipatan 1 terdekat: 568236,75->568237 tersimpan dan terhitung ulang di XLSX", () => {
+  const p = roundProject(568236.75, { rounding: 1, roundDown: false });
+  const d01 = G1["01"](ctxOf(p));
+  assert.deepEqual(d01.blockers, []);
+  assert.equal(footNumOf(d01, "Dibulatkan", 5), 568237);
+  assert.equal(footNumOf(d01, "Pembulatan (koreksi)", 5), 0.25);
+  assert.equal(d01.terbilang, 568237);
+  const cells = xlsxRecalcCellsOf(d01, p);
+  const dib = rowWithText(cells, "Dibulatkan")!;
+  assert.equal(numAt(dib, 5), 568237);
+  assert.ok(dib.cells.get(5)!.f?.includes("/1+"), dib.cells.get(5)!.f);
+});
+
+test("UAT03-ROUND setelan eksplisit lama dipertahankan: roundDown=true floor, tanpa arah tetap default paritas floor, roundDown=false saja terdekat 1000", () => {
+  const eksplisitFloor = G1["01"](ctxOf(roundProject(568700, { rounding: 1000, roundDown: true })));
+  assert.equal(footNumOf(eksplisitFloor, "Dibulatkan", 5), 568000);
+  assert.equal(footNumOf(eksplisitFloor, "Pembulatan (koreksi)", 5), -700);
+  assert.equal(eksplisitFloor.terbilang, 568000);
+  const pFloor = roundProject(568700, { rounding: 1000, roundDown: true });
+  const cellsFloor = xlsxRecalcCellsOf(G1["01"](ctxOf(pFloor)), pFloor);
+  assert.equal(numAt(rowWithText(cellsFloor, "Dibulatkan"), 5), 568000);
+
+  // Tanpa field pembulatan sama sekali: default paritas yang sama dengan nextRequest (1000, ke bawah).
+  const pDefault = roundProject(568700, {});
+  assert.equal(pDefault.info.rounding, undefined);
+  assert.equal(pDefault.info.roundDown, undefined);
+  const dDefault = G1["01"](ctxOf(pDefault));
+  assert.equal(footNumOf(dDefault, "Dibulatkan", 5), 568000);
+  assert.equal(dDefault.terbilang, 568000);
+
+  // Arah eksplisit terdekat tanpa kelipatan: kelipatan default paritas 1000.
+  const dNearest = G1["01"](ctxOf(roundProject(568700, { roundDown: false })));
+  assert.equal(footNumOf(dNearest, "Dibulatkan", 5), 569000);
+  assert.equal(dNearest.terbilang, 569000);
+});
+
+test("UAT03-ROUND mode tanpa pembulatan dipertahankan: rounding=0 -> bulat = dasar, selisih 0, formula XLSX identitas", () => {
+  for (const roundDown of [false, true]) {
+    const p = roundProject(568236.75, { rounding: 0, roundDown });
+    const d01 = G1["01"](ctxOf(p));
+    assert.deepEqual(d01.blockers, []);
+    assert.equal(footNumOf(d01, "Total akhir", 5), 568236.75);
+    assert.equal(footNumOf(d01, "Dibulatkan", 5), 568236.75);
+    assert.equal(footNumOf(d01, "Pembulatan (koreksi)", 5), 0);
+    assert.equal(d01.terbilang, 568236.75);
+    const cells = xlsxRecalcCellsOf(d01, p);
+    const dib = rowWithText(cells, "Dibulatkan")!;
+    assert.equal(numAt(dib, 5), 568236.75);
+    assert.match(dib.cells.get(5)!.f ?? "", /^[A-Z]+\d+$/, "formula tanpa pembulatan harus identitas ke sel dasar");
+  }
+});
+
+test("UAT03-ROUND kasus tepat di tengah dipertahankan: terdekat setengah menjauhi nol, floor ke bawah", () => {
+  const cases: Array<[number, Partial<Project["info"]>, number, number]> = [
+    [568500, { rounding: 1000, roundDown: false }, 569000, 500],
+    [568236.5, { rounding: 1, roundDown: false }, 568237, 0.5],
+    [100500, { rounding: 1000, roundDown: true }, 100000, -500],
+  ];
+  for (const [total, info, bulat, pemb] of cases) {
+    const p = roundProject(total, info);
+    const d01 = G1["01"](ctxOf(p));
+    assert.deepEqual(d01.blockers, []);
+    assert.equal(footNumOf(d01, "Dibulatkan", 5), bulat, `total ${total}`);
+    assert.equal(footNumOf(d01, "Pembulatan (koreksi)", 5), pemb, `total ${total}`);
+    assert.equal(d01.terbilang, bulat);
+  }
+  const pTie = roundProject(568500, { rounding: 1000, roundDown: false });
+  const cellsTie = xlsxRecalcCellsOf(G1["01"](ctxOf(pTie)), pTie);
+  assert.equal(numAt(rowWithText(cellsTie, "Dibulatkan"), 5), 569000);
+});
+
+test("UAT03-ROUND PPN dan dasar sebelum pembulatan tidak berubah: pembulatan hanya atas total akhir", () => {
+  const p = roundProject(51250, { ppn: 11, rounding: 1000, roundDown: false });
+  const ctx = ctxOf(p);
+  assert.equal(ctx.sum.a, 51250);
+  assert.equal(ctx.sum.dpp, 51250);
+  assert.equal(ctx.sum.pajak, 5637.5);
+  assert.equal(ctx.sum.totalAkhir, 56887.5);
+  const d01 = G1["01"](ctx);
+  assert.equal(footNumOf(d01, "Jumlah (sebelum pajak)", 5), 51250);
+  assert.equal(footNumOf(d01, "Dasar pengenaan pajak", 5), 51250);
+  assert.equal(footNumOf(d01, "PPN 11%", 5), 5637.5);
+  assert.equal(footNumOf(d01, "Total akhir", 5), 56887.5);
+  assert.equal(footNumOf(d01, "Dibulatkan", 5), 57000);
+  assert.equal(footNumOf(d01, "Pembulatan (koreksi)", 5), 112.5);
+  assert.equal(d01.terbilang, 57000);
+  const d12 = G1["12"](ctx);
+  assert.deepEqual(d12.sections[0].rows.map((r) => cellVal(r[1])), [51250, 0, 51250, 5637.5, 56887.5, 57000, 112.5]);
+  const cells = xlsxRecalcCellsOf(d01, p);
+  assert.equal(numAt(rowWithText(cells, "Dibulatkan"), 5), 57000);
+});
+
+test("UAT03-ROUND kelipatan tidak sah ditahan dengan blocker, bukan ditebak kelipatan baru", () => {
+  const p = roundProject(568700, { rounding: -5 });
+  const d01 = G1["01"](ctxOf(p));
+  assert.ok(d01.blockers.some((b) => b.includes("tidak sah")), d01.blockers.join(" | "));
+  assert.ok(d01.blockers.join(" ").includes("eksplisit"), d01.blockers.join(" | "));
+  const d12 = G1["12"](ctxOf(p));
+  assert.ok(d12.blockers.some((b) => b.includes("tidak sah")), d12.blockers.join(" | "));
 });

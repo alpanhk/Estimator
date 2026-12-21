@@ -11,11 +11,17 @@
 // - Nomor halaman daftar isi = halaman bookmark sebenarnya (dihitung iteratif
 //   sampai stabil, bukan ditebak).
 // - Angka RAB dari jalur kanonis per sheet (totalsOf); tidak dikarang.
+//   Total resmi = bulat kanonis; dasar (totalAkhir) dan selisih pembulatan
+//   ditampilkan terpisah, terbilang mengikuti bulat.
+// - Jalur langsung buildMultiPdf/buildBuildingPdfs menolak SELURUH ekspor
+//   (assertExportable) bila lembar dalam lingkup pilihan hilang/tidak dapat
+//   dihitung kanonis; lembar di luar lingkup tidak menahan.
 import { rp, terbilang } from "@/core/format";
 import { compute } from "@/domain/compute";
 import type { CanonicalTotals } from "@/domain/catalogProject";
 import {
   allocationFactor,
+  assertExportable,
   buildingGroups,
   multiOf,
   sheetsForScope,
@@ -521,6 +527,8 @@ function sheetBlocks(ref: SheetRef, t: CanonicalTotals | null): O6Block[] {
     });
     blocks.push({ kind: "notice", text: `Dasar sebelum pembulatan dan selisih ditampilkan terpisah; total resmi = dasar + selisih. Terbilang: ${terbilang(t.summary.bulat)}.` });
   } else {
+    // Hanya pertahanan lapis kedua: jalur ekspor resmi sudah menolak lembar
+    // tanpa total kanonis lewat assertExportable sebelum rendering.
     blocks.push({ kind: "notice", text: "Total kanonis tidak tersedia untuk RAB ini \u2014 angka tidak dikarang; rincian baris tetap ditampilkan." });
   }
   const c = compute(p);
@@ -647,6 +655,10 @@ const fileSafe = (s: string): string => String(s || "Proyek").replace(/[\\/:*?"<
  */
 export function buildMultiPdf(p: Project, scopeId = "semua", opts?: PaperOpts): MultiPdfResult {
   const refs = sheetsForScope(p, scopeId);
+  // assertExportable lebih dulu: bila satu-satunya RAB dalam lingkup hilang
+  // dari pohon, refs kosong — penahannya harus menyebut lembar itu (intended
+  // node), bukan berhenti pada pesan lingkup kosong yang generik.
+  assertExportable(p, refs, scopeId);
   if (!refs.length) throw new Error(`Tidak ada RAB dalam lingkup "${scopeId || "semua"}" \u2014 PDF dibatalkan.`);
   const groups = buildingGroups(p, scopeId);
   const title = `Multi RAB - ${p.info.name || p.id}`;
@@ -657,6 +669,25 @@ export function buildMultiPdf(p: Project, scopeId = "semua", opts?: PaperOpts): 
 /** Satu PDF per gedung/kelompok (berisi hanya RAB kelompok itu). onlyId = satu kelompok saja. */
 export function buildBuildingPdfs(p: Project, scopeId = "semua", onlyId?: string): BuildingPdf[] {
   const groups = buildingGroups(p, scopeId).filter((g) => !onlyId || g.id === onlyId);
+  // Validasi intended node SEMUA kelompok yang diminta SEBELUM satu pun PDF
+  // dirender. buildingGroups hanya memuat kelompok yang masih punya refs,
+  // sehingga kelompok yang satu-satunya RAB-nya hilang dari pohon tidak ada
+  // di `groups` — memvalidasi `groups` saja akan melewatkannya diam-diam dan
+  // mengembalikan daftar parsial/kosong. assertExportable memeriksa intended
+  // node lingkup (bukan hanya refs yang berhasil dimuat), jadi:
+  // - tanpa onlyId: validasi seluruh lingkup, termasuk kelompok kosong itu;
+  // - dengan onlyId: validasi kelompok itu dengan refs-nya (atau [] bila
+  //   kelompoknya kosong/tidak terdaftar di `groups`) dibatasi ke onlyGroupId
+  //   tersebut, sehingga node hilang di gedung yang diminta menahan dan
+  //   menyebut lembarnya, sedangkan gedung lain di luar onlyId tidak menahan.
+  // onlyId yang memang tidak dimaksudkan lingkup tidak menghasilkan penahan
+  // dan panggilan tetap mengembalikan daftar kosong (gedung tidak ditemukan).
+  if (onlyId) {
+    assertExportable(p, groups[0]?.refs ?? [], scopeId, onlyId);
+  } else {
+    assertExportable(p, sheetsForScope(p, scopeId), scopeId);
+    for (const g of groups) assertExportable(p, g.refs, scopeId, g.id);
+  }
   return groups.map((g) => {
     const title = `RAB ${g.name} - ${p.info.name || p.id}`;
     const r = renderDocument(sectionsFor(p, g.refs, [g]), title);

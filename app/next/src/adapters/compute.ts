@@ -71,17 +71,62 @@ export function engineModeLabel(mode: EngineMode = engineMode()): string {
 
 export const DESKTOP_COMPUTE_UNAVAILABLE = "Mesin Rust desktop (next_compute) belum tersedia";
 
+/** Masalah builder DTO (nextRequest): error = input volume tak sah yang membatalkan total final. */
+export type BuilderIssue = { id: string; sev: "error" | "warn" | "info"; code: string; msg: string };
+
 export type ComputeAdapterOutcome =
-  | { status: "ok"; mode: EngineMode; modeLabel: string; request: NextComputeRequest; response: NextComputeSuccess }
-  | { status: "rejected"; mode: EngineMode; modeLabel: string; request: NextComputeRequest; response: NextComputeFailure }
-  | { status: "unavailable"; mode: "desktop-rust"; modeLabel: string; message: string }
-  | { status: "error"; mode: EngineMode; modeLabel: string; message: string };
+  | { status: "ok"; mode: EngineMode; modeLabel: string; request: NextComputeRequest; response: NextComputeSuccess; builderIssues?: BuilderIssue[] }
+  | { status: "rejected"; mode: EngineMode; modeLabel: string; request: NextComputeRequest; response: NextComputeFailure; builderIssues?: BuilderIssue[] }
+  | { status: "unavailable"; mode: "desktop-rust"; modeLabel: string; message: string; builderIssues?: BuilderIssue[] }
+  | { status: "error"; mode: EngineMode; modeLabel: string; message: string; builderIssues?: BuilderIssue[] };
 
 export interface ComputeViaAdapterOptions extends BuildNextComputeRequestOptions {
   /** auto (default): desktop bila ada invoke, browser bila tidak. desktop/browser: paksa jalur itu. */
   mode?: "auto" | "desktop" | "browser";
   /** Override invoke (uji/unit); default jembatan Tauri dari adapters/desktop. */
   invoke?: <T = unknown>(cmd: string, args?: Record<string, unknown>) => Promise<T>;
+}
+
+/** BuilderIssue error (volume tak sah: rincian kosong/tidak sah, keluaran tabel tak lengkap) membatalkan total final; warn/info (riwayat manual, qty duplikat) tidak. */
+function blockingBuilderIssues(issues: readonly BuilderIssue[]): BuilderIssue[] {
+  return issues.filter((i) => i.sev === "error");
+}
+
+function builderIssuesField(issues: readonly BuilderIssue[]): { builderIssues?: BuilderIssue[] } {
+  return issues.length ? { builderIssues: [...issues] } : {};
+}
+
+/** Kegagalan terstruktur untuk builderIssues error: tanpa total apa pun. */
+function builderFailure(blocking: readonly BuilderIssue[]): NextComputeFailure {
+  return {
+    ok: false,
+    schemaVersion: NEXT_COMPUTE_SCHEMA_VERSION,
+    error: {
+      code: "volume-invalid",
+      message: blocking.map((i) => `${i.id ? `${i.id}: ` : ""}${i.msg}`).join("; "),
+    },
+  };
+}
+
+/**
+ * Gabungkan builderIssues ke respons sukses (global + per baris) TANPA
+ * memutasi respons asal — invoke desktop dapat memakai ulang obyek yang
+ * sama antar panggilan. Dipakai semua jalur agar masalah builder terlihat
+ * sama di browser dan desktop.
+ */
+function withBuilderIssues(res: NextComputeSuccess, issues: readonly BuilderIssue[]): NextComputeSuccess {
+  if (!issues.length) return res;
+  const byId = new Map<string, BuilderIssue[]>();
+  for (const bi of issues) {
+    const arr = byId.get(bi.id);
+    if (arr) arr.push(bi);
+    else byId.set(bi.id, [bi]);
+  }
+  const rows = res.rows.map((r) => {
+    const mine = byId.get(r.id);
+    return mine?.length ? { ...r, issues: [...mine, ...r.issues] } : r;
+  });
+  return { ...res, rows, issues: [...issues, ...res.issues] };
 }
 
 function errString(err: unknown): string {
@@ -108,16 +153,21 @@ export async function computeViaAdapter(
     const mode: EngineMode = "browser-ts";
     const res = computeCanonical(request);
     if (!res.ok) {
-      return { status: "rejected", mode, modeLabel: engineModeLabel(mode), request, response: res };
+      return { status: "rejected", mode, modeLabel: engineModeLabel(mode), request, response: res, ...builderIssuesField(builderIssues) };
     }
-    if (builderIssues.length) {
-      res.issues = [...builderIssues, ...res.issues];
-      for (const bi of builderIssues) {
-        const row = res.rows.find((r) => r.id === bi.id);
-        if (row) row.issues.push(bi);
-      }
+    const blocking = blockingBuilderIssues(builderIssues);
+    if (blocking.length) {
+      // Input volume tak sah: total atas rincian yang tersisa adalah total
+      // sebagian, bukan final — masalah ditunjukkan, draf tetap tersimpan.
+      return {
+        status: "rejected", mode, modeLabel: engineModeLabel(mode), request,
+        response: builderFailure(blocking), builderIssues: [...builderIssues],
+      };
     }
-    return { status: "ok", mode, modeLabel: engineModeLabel(mode), request, response: res };
+    return {
+      status: "ok", mode, modeLabel: engineModeLabel(mode), request,
+      response: withBuilderIssues(res, builderIssues), ...builderIssuesField(builderIssues),
+    };
   }
 
   const mode: EngineMode = "desktop-rust";
@@ -128,23 +178,46 @@ export async function computeViaAdapter(
       mode,
       modeLabel,
       message: `${DESKTOP_COMPUTE_UNAVAILABLE} pada runtime ini (tanpa Tauri invoke); perintah Rust next_compute dikerjakan sebagai lot terpisah (L21). Mode browser tetap dapat menghitung dengan mesin TS.`,
+      ...builderIssuesField(builderIssues),
     };
   }
   try {
     const res = await invoke<NextComputeSuccess | NextComputeFailure>("next_compute", { payload: request });
     if (res && typeof res === "object" && res.ok === true) {
-      return { status: "ok", mode, modeLabel, request, response: res as NextComputeSuccess };
+      const success = res as NextComputeSuccess;
+      const blocking = blockingBuilderIssues(builderIssues);
+      if (blocking.length) {
+        // Desktop tidak boleh menerbitkan total final dari DTO yang builder
+        // tandai tak sah — builderIssues wajib ikut terbawa, bukan diabaikan
+        // hanya karena invoke menjawab sukses.
+        return {
+          status: "rejected", mode, modeLabel, request,
+          response: builderFailure(blocking), builderIssues: [...builderIssues],
+        };
+      }
+      return {
+        status: "ok", mode, modeLabel, request,
+        response: withBuilderIssues(success, builderIssues), ...builderIssuesField(builderIssues),
+      };
     }
     if (res && typeof res === "object" && res.ok === false) {
-      return { status: "rejected", mode, modeLabel, request, response: res as NextComputeFailure };
+      return {
+        status: "rejected", mode, modeLabel, request,
+        response: res as NextComputeFailure, ...builderIssuesField(builderIssues),
+      };
     }
-    return { status: "error", mode, modeLabel, message: "Respons next_compute dari shell tidak dikenal (bukan sukses/gagal terstruktur)." };
+    return {
+      status: "error", mode, modeLabel,
+      message: "Respons next_compute dari shell tidak dikenal (bukan sukses/gagal terstruktur).",
+      ...builderIssuesField(builderIssues),
+    };
   } catch (e) {
     return {
       status: "unavailable",
       mode,
       modeLabel,
       message: `${DESKTOP_COMPUTE_UNAVAILABLE}: ${errString(e)}`,
+      ...builderIssuesField(builderIssues),
     };
   }
 }
@@ -153,10 +226,10 @@ export async function computeViaAdapter(
 export const versionedCompute = computeViaAdapter;
 
 export type VersionedSummaryOutcome =
-  | { status: "ok"; mode: EngineMode; modeLabel: string; summary: VersionedSummary; response: NextComputeSuccess }
-  | { status: "rejected"; mode: EngineMode; modeLabel: string; message: string; response: NextComputeFailure }
-  | { status: "unavailable"; mode: "desktop-rust"; modeLabel: string; message: string }
-  | { status: "error"; mode: EngineMode; modeLabel: string; message: string };
+  | { status: "ok"; mode: EngineMode; modeLabel: string; summary: VersionedSummary; response: NextComputeSuccess; builderIssues?: BuilderIssue[] }
+  | { status: "rejected"; mode: EngineMode; modeLabel: string; message: string; response: NextComputeFailure; builderIssues?: BuilderIssue[] }
+  | { status: "unavailable"; mode: "desktop-rust"; modeLabel: string; message: string; builderIssues?: BuilderIssue[] }
+  | { status: "error"; mode: EngineMode; modeLabel: string; message: string; builderIssues?: BuilderIssue[] };
 
 export type VersionedSummaryState =
   | { status: "loading"; mode: EngineMode; modeLabel: string }
@@ -172,16 +245,29 @@ export function summarizeVersionedSync(
   const { request, builderIssues } = buildNextComputeRequest(project, opts);
   const res = computeCanonical(request);
   if (!res.ok) {
-    return { status: "rejected", mode, modeLabel, message: `${res.error.code}: ${res.error.message}`, response: res };
+    return {
+      status: "rejected", mode, modeLabel,
+      message: `${res.error.code}: ${res.error.message}`, response: res,
+      ...builderIssuesField(builderIssues),
+    };
   }
-  if (builderIssues.length) {
-    res.issues = [...builderIssues, ...res.issues];
-    for (const bi of builderIssues) {
-      const row = res.rows.find((r) => r.id === bi.id);
-      if (row) row.issues.push(bi);
-    }
+  const blocking = blockingBuilderIssues(builderIssues);
+  if (blocking.length) {
+    // Ringkasan dari rincian tak sah yang dibuang builder adalah total
+    // sebagian — jangan terbitkan sebagai ringkasan final.
+    const failure = builderFailure(blocking);
+    return {
+      status: "rejected", mode, modeLabel,
+      message: `${failure.error.code}: ${failure.error.message}`,
+      response: failure, builderIssues: [...builderIssues],
+    };
   }
-  return { status: "ok", mode, modeLabel, summary: summaryFromComputeSuccess(project, res), response: res };
+  const merged = withBuilderIssues(res, builderIssues);
+  return {
+    status: "ok", mode, modeLabel,
+    summary: summaryFromComputeSuccess(project, merged), response: merged,
+    ...builderIssuesField(builderIssues),
+  };
 }
 
 /**
@@ -197,12 +283,14 @@ export async function summarizeViaVersioned(
     return {
       status: "ok", mode: out.mode, modeLabel: out.modeLabel,
       summary: summaryFromComputeSuccess(project, out.response), response: out.response,
+      ...builderIssuesField(out.builderIssues ?? []),
     };
   }
   if (out.status === "rejected") {
     return {
       status: "rejected", mode: out.mode, modeLabel: out.modeLabel,
       message: `${out.response.error.code}: ${out.response.error.message}`, response: out.response,
+      ...builderIssuesField(out.builderIssues ?? []),
     };
   }
   return out;
@@ -242,10 +330,10 @@ export function useVersionedSummary(project: Project | null | undefined): Versio
 // jumlah baris item kanonis = direct, lalu markup proyek sekali di rekap (K1).
 
 export type VersionedRowsOutcome =
-  | { status: "ok"; mode: EngineMode; modeLabel: string; response: NextComputeSuccess; byId: Map<string, NextComputeRow> }
-  | { status: "rejected"; mode: EngineMode; modeLabel: string; message: string; response: NextComputeFailure }
-  | { status: "unavailable"; mode: "desktop-rust"; modeLabel: string; message: string }
-  | { status: "error"; mode: EngineMode; modeLabel: string; message: string };
+  | { status: "ok"; mode: EngineMode; modeLabel: string; response: NextComputeSuccess; byId: Map<string, NextComputeRow>; builderIssues?: BuilderIssue[] }
+  | { status: "rejected"; mode: EngineMode; modeLabel: string; message: string; response: NextComputeFailure; builderIssues?: BuilderIssue[] }
+  | { status: "unavailable"; mode: "desktop-rust"; modeLabel: string; message: string; builderIssues?: BuilderIssue[] }
+  | { status: "error"; mode: EngineMode; modeLabel: string; message: string; builderIssues?: BuilderIssue[] };
 
 export type VersionedRowsState =
   | { status: "loading"; mode: EngineMode; modeLabel: string }
@@ -253,10 +341,18 @@ export type VersionedRowsState =
 
 function rowsOutcomeFromAdapter(out: ComputeAdapterOutcome): VersionedRowsOutcome {
   if (out.status === "ok") {
-    return { status: "ok", mode: out.mode, modeLabel: out.modeLabel, response: out.response, byId: new Map(out.response.rows.map((r) => [r.id, r])) };
+    return {
+      status: "ok", mode: out.mode, modeLabel: out.modeLabel, response: out.response,
+      byId: new Map(out.response.rows.map((r) => [r.id, r])),
+      ...builderIssuesField(out.builderIssues ?? []),
+    };
   }
   if (out.status === "rejected") {
-    return { status: "rejected", mode: out.mode, modeLabel: out.modeLabel, message: `${out.response.error.code}: ${out.response.error.message}`, response: out.response };
+    return {
+      status: "rejected", mode: out.mode, modeLabel: out.modeLabel,
+      message: `${out.response.error.code}: ${out.response.error.message}`, response: out.response,
+      ...builderIssuesField(out.builderIssues ?? []),
+    };
   }
   return out;
 }
@@ -282,16 +378,29 @@ export function versionedRowsSync(
   const { request, builderIssues } = buildNextComputeRequest(project, opts);
   const res = computeCanonical(request);
   if (!res.ok) {
-    return { status: "rejected", mode, modeLabel, message: `${res.error.code}: ${res.error.message}`, response: res };
+    return {
+      status: "rejected", mode, modeLabel,
+      message: `${res.error.code}: ${res.error.message}`, response: res,
+      ...builderIssuesField(builderIssues),
+    };
   }
-  if (builderIssues.length) {
-    res.issues = [...builderIssues, ...res.issues];
-    for (const bi of builderIssues) {
-      const row = res.rows.find((r) => r.id === bi.id);
-      if (row) row.issues.push(bi);
-    }
+  const blocking = blockingBuilderIssues(builderIssues);
+  if (blocking.length) {
+    // Baris atas rincian tak sah yang dibuang adalah tampilan sebagian —
+    // grid tidak boleh menampilkannya seolah total resmi lengkap.
+    const failure = builderFailure(blocking);
+    return {
+      status: "rejected", mode, modeLabel,
+      message: `${failure.error.code}: ${failure.error.message}`,
+      response: failure, builderIssues: [...builderIssues],
+    };
   }
-  return { status: "ok", mode, modeLabel, response: res, byId: new Map(res.rows.map((r) => [r.id, r])) };
+  const merged = withBuilderIssues(res, builderIssues);
+  return {
+    status: "ok", mode, modeLabel, response: merged,
+    byId: new Map(merged.rows.map((r) => [r.id, r])),
+    ...builderIssuesField(builderIssues),
+  };
 }
 
 /**
@@ -322,9 +431,9 @@ export function useVersionedRows(project: Project | null | undefined): Versioned
 }
 
 export type VersionedAnalysisOutcome =
-  | { status: "ok"; mode: "browser-ts"; modeLabel: string; code: string; perUnit: number; hsp: number; rate: number; missing: string[]; divisorZero: boolean; lines: { code: string; coef: number; divisor: number; unitPrice: number; amount: number }[] }
-  | { status: "missing"; mode: EngineMode; modeLabel: string; code: string }
-  | { status: "rejected"; mode: EngineMode; modeLabel: string; message: string }
+  | { status: "ok"; mode: "browser-ts"; modeLabel: string; code: string; perUnit: number; hsp: number; rate: number; missing: string[]; divisorZero: boolean; lines: { code: string; coef: number; divisor: number; unitPrice: number; amount: number }[]; builderIssues?: BuilderIssue[] }
+  | { status: "missing"; mode: EngineMode; modeLabel: string; code: string; builderIssues?: BuilderIssue[] }
+  | { status: "rejected"; mode: EngineMode; modeLabel: string; message: string; builderIssues?: BuilderIssue[] }
   | { status: "unavailable"; mode: "desktop-rust"; modeLabel: string; message: string };
 
 /**
@@ -346,10 +455,19 @@ export function versionedAnalysisSync(
   }
   const mode: EngineMode = "browser-ts";
   const modeLabel = engineModeLabel(mode);
-  const { request } = buildNextComputeRequest(project, opts);
+  const { request, builderIssues } = buildNextComputeRequest(project, opts);
   const v = validateNextComputeRequest(request);
-  if (!v.ok) return { status: "rejected", mode, modeLabel, message: `${v.code}: ${v.message}` };
+  if (!v.ok) {
+    return { status: "rejected", mode, modeLabel, message: `${v.code}: ${v.message}`, ...builderIssuesField(builderIssues) };
+  }
   const calc = canonicalAnalysisForCode(request, code);
-  if (!calc) return { status: "missing", mode, modeLabel, code };
-  return { status: "ok", mode, modeLabel, code, perUnit: calc.perUnit, hsp: calc.hsp, rate: calc.rate, missing: calc.missing, divisorZero: calc.divisorZero, lines: calc.lines };
+  if (!calc) return { status: "missing", mode, modeLabel, code, ...builderIssuesField(builderIssues) };
+  // Analisa per satuan tidak bergantung qty rincian, jadi builderIssues
+  // tidak memblokirnya — tetapi tetap dibawa agar tidak hilang diam-diam.
+  return {
+    status: "ok", mode, modeLabel, code,
+    perUnit: calc.perUnit, hsp: calc.hsp, rate: calc.rate,
+    missing: calc.missing, divisorZero: calc.divisorZero, lines: calc.lines,
+    ...builderIssuesField(builderIssues),
+  };
 }

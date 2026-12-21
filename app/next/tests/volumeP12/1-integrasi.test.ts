@@ -21,6 +21,10 @@ import { VolumeRefPanel } from "@/panels/volumeP4";
 import { VolumeP5Panel } from "@/panels/volumeP5";
 import { VolumeExportPanel } from "@/panels/volumeP8";
 import { VolumeValidationPanel } from "@/panels/volumeP9";
+import { buildNextComputeRequest } from "@/domain/nextRequest";
+import { canonicalTotalsForRevision } from "@/domain/catalogProject";
+import { computeViaAdapter, summarizeVersionedSync, summarizeViaVersioned } from "@/adapters/compute";
+import { sheetsForScope, scopeSummary } from "@/domain/multiO6model";
 
 const approx = (a: number, b: number, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps * Math.max(1, Math.abs(b)), `${a} ≠ ${b}`);
 
@@ -284,4 +288,121 @@ test("registry pusat memuat panel volume P4/P5/P8/P9", () => {
   assert.equal(PANEL_COMPONENTS["tool.volaudit"], VolumeValidationPanel);
   for (const id of ["tool.volp5", "tool.volref", "tool.volexport", "tool.volaudit"])
     assert.ok(PANELS.some((x) => x.id === id), `panel ${id} tidak terdaftar`);
+});
+
+// ---------- 10. UAT03-VOLUME: revisi kini, bukan cache; tak sah bukan final ----------
+
+/** Tabel aktif Volume = P × Ref(sumber); cache ref/output sengaja basi. */
+const proyekTabelRef = (sumberN = 9, cacheRef = 5): Project => proj([
+  item("WI-S", { price: 1000, vol: [{ id: "VR-S", ket: "sumber", kind: "n", n: sumberN }] }),
+  item("WI-T", {
+    price: 1000,
+    qty: 2,
+    vol: [{ id: "VR-M", ket: "manual lama", kind: "n", n: 2 }],
+    volTables: [{
+      id: "VT-R", name: "Ref", schema: 1,
+      columns: [
+        { id: "VC-P", name: "P", type: "number", unit: "m", role: "dimension" },
+        { id: "VC-REF", name: "Ref", type: "reference", ref: { kind: "row", id: "VR-S", itemId: "WI-S" } },
+        { id: "VC-OUT", name: "Volume", type: "formula", role: "output" },
+      ],
+      rows: [{
+        id: "VTR-R",
+        cells: {
+          "VC-P": { raw: "1", value: 1 },
+          "VC-REF": { value: cacheRef, refIds: ["VR-S"] },
+          "VC-OUT": { raw: "=VC-P*VC-REF", value: 999 },
+        },
+      }],
+      outputColumnId: "VC-OUT",
+    }],
+    activeVolTableId: "VT-R",
+  }),
+]);
+
+test("UAT03 compute: parameter sumber berubah tanpa F2 — tabel aktif 9, manual 2 riwayat", () => {
+  const p = proyekTabelRef(9, 5);
+  // Basi = 5 (cache ref), gabungan = 11, manual saja = 2. Yang sah: 9.
+  assert.equal(compute(p).byId.get("WI-T")?.volume, 9);
+  const totals = canonicalTotalsForRevision(p);
+  assert.equal(totals?.byId.get("WI-T")?.qty, 9, "jalur kanonis membaca tabel revisi yang sama");
+});
+
+test("UAT03 dimensi tabel: kosong wajib menahan total; nol eksplisit menghasilkan 0", () => {
+  const tKosong = tabelDinding();
+  delete tKosong.rows[1].cells["VC-P"];
+  const pKosong = proj([item("WI-1", { volTables: [tKosong], activeVolTableId: "VT-1" })]);
+  assert.ok(Number.isNaN(compute(pKosong).byId.get("WI-1")?.volume), "total sebagian 35 tidak diterbitkan");
+
+  const tNol = tabelDinding();
+  tNol.rows = [{
+    id: "VTR-Z",
+    cells: {
+      "VC-P": { raw: "0", value: 0 },
+      "VC-L": { raw: "3", value: 3 },
+      "VC-N": { value: 1 },
+      "VC-OUT": { raw: "=VC-P*VC-L*VC-N", value: 999 },
+    },
+  }];
+  const pNol = proj([item("WI-1", { volTables: [tNol], activeVolTableId: "VT-1" })]);
+  assert.equal(compute(pNol).byId.get("WI-1")?.volume, 0, "nol eksplisit bukan kosong");
+});
+
+/** Campuran baris valid (6) dan tak sah (dimensi L kosong). */
+const proyekCampur = (): Project => proj([item("WI-M", {
+  price: 1000,
+  vol: [
+    { id: "VR-OK", ket: "valid", kind: "pl", n: 1, p: 2, l: 3 },
+    { id: "VR-BAD", ket: "dimensi kurang", kind: "pl", n: 1, p: 2 },
+  ],
+})]);
+
+test("UAT03 campuran valid/tak valid: builder menandai error; total kanonis tidak diterbitkan", () => {
+  const p = proyekCampur();
+  const { builderIssues } = buildNextComputeRequest(p, { master: null });
+  assert.ok(
+    builderIssues.some((i) => i.sev === "error" && i.code === "volume-row-invalid" && /VR-BAD/.test(i.msg)),
+    JSON.stringify(builderIssues),
+  );
+  assert.equal(canonicalTotalsForRevision(p), null, "total parsial 6 tidak boleh tampil sebagai kanonis");
+  const sync = summarizeVersionedSync(p, { master: null });
+  assert.equal(sync.status, "rejected");
+  assert.ok(!("summary" in sync), "ringkasan parsial tidak diterbitkan");
+});
+
+test("UAT03 desktop: invoke sukses pun rejected bila builderIssues error (bukan total final)", async () => {
+  const p = proyekCampur();
+  const calls: string[] = [];
+  const canned = {
+    ok: true, schemaVersion: 1, masterId: "MOCK", factorAppliedInCompute: 1,
+    rows: [{ id: "WI-M", path: "1", type: "item", qty: 6, hsp: 1000, componentDirect: 6000, amount: 6000, lines: [], issues: [] }],
+    direct: 6000, componentDirect: 6000, markupAmount: 0, subtotal: 6000,
+    ppnExcluded: 0, taxBase: 6000, taxAmount: 0, totalBeforeRounding: 6000, roundingApplied: 0, total: 6000,
+    resourceNeeds: [], issues: [],
+  };
+  const invoke = async (cmd: string): Promise<unknown> => { calls.push(cmd); return canned; };
+  const out = await computeViaAdapter(p, { mode: "desktop", master: null, invoke: invoke as never });
+  assert.equal(out.status, "rejected", JSON.stringify(out.status));
+  assert.ok(out.builderIssues?.some((i) => i.sev === "error" && i.code === "volume-row-invalid"));
+  if (out.status === "rejected") {
+    assert.equal(out.response.ok, false);
+    assert.ok(!("total" in out.response), "respons sukses parsial tidak diteruskan sebagai final");
+  }
+  const sum = await summarizeViaVersioned(p, { mode: "desktop", master: null, invoke: invoke as never });
+  assert.equal(sum.status, "rejected");
+  assert.ok(!("summary" in sum), "ringkasan desktop parsial tidak diterbitkan");
+  assert.ok(calls.length >= 2 && calls.every((c) => c === "next_compute"), JSON.stringify(calls));
+});
+
+test("UAT03 gabungan Multi-RAB: sheet tak sah unavailable, tidak terhitung final", () => {
+  const root = proj([item("WI-A", { price: 1000, volTables: [tabelDinding()], activeVolTableId: "VT-1" })]);
+  const buruk = proj([item("WI-B", { price: 1000, vol: [{ id: "VR-BAD", ket: "x", kind: "pl", n: 1, p: 2 }] })]);
+  const multi: Project = {
+    ...root,
+    multiRab: { version: 1, activeId: "R1", nodes: [{ id: "R1", parentId: null, kind: "rab", name: "R1" }, { id: "R2", parentId: null, kind: "rab", name: "R2" }], sheets: { R2: buruk } },
+  };
+  const sum = scopeSummary(sheetsForScope(multi, "semua"));
+  assert.equal(sum.sheets, 2);
+  assert.equal(sum.unavailable, 1, "sheet dengan volume tak sah ditandai, bukan diam-diam menjadi total gabungan");
+  assert.equal(sum.counted, 1);
 });

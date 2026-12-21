@@ -163,7 +163,7 @@ function nodeOfKind(index: MultiIndex, id: string, kind: MultiO6NodeKind): Multi
 }
 
 function rootRef(p: Project): SheetRef {
-  return { node: null, project: p, path: [], gedung: null, lokasi: null, area: "", locked: false, title: p.info.name?.trim() || p.id, active: true };
+  return { node: null, project: p, path: [], gedung: null, lokasi: null, area: "", locked: false, title: p.info?.name?.trim() || p.id, active: true };
 }
 
 function refOf(p: Project, m: MultiO6Rab, index: MultiIndex, stored: Project, node: MultiO6Node): SheetRef {
@@ -177,7 +177,7 @@ function refOf(p: Project, m: MultiO6Rab, index: MultiIndex, stored: Project, no
     lokasi: nodeOfKind(index, node.id, "lokasi"),
     area: areaOf(p, node.id), // warisan area milik A1
     locked: lockedO(p, node.id), // warisan kunci milik A1
-    title: node.name?.trim() || project.info.name?.trim() || node.id,
+    title: node.name?.trim() || project.info?.name?.trim() || node.id,
     active: node.id === m.activeId,
   };
 }
@@ -281,14 +281,29 @@ export interface ScopeSummary {
   lokasi: number;
   dasar: number;
   ppn: number;
+  /**
+   * Nama lama: Σ totalAkhir kanonis (sebelum pembulatan, sesudah PPN).
+   * Sama dengan `basis` dan dengan `total` rekapO A4 — BUKAN total resmi
+   * bila proyek memakai pembulatan. Jangan dipakai sebagai angka final.
+   */
   total: number;
+  /** Σ totalAkhir kanonis per sheet: dasar sebelum pembulatan (sesudah PPN). */
+  basis: number;
+  /** Σ pembulatan kanonis per sheet (bulat − totalAkhir per sheet). */
+  pembulatan: number;
+  /** Σ bulat kanonis per sheet: total resmi setelah pembulatan. */
+  bulat: number;
+  /** Alias tegas dari `bulat` untuk tampilan dan ekspor. */
+  totalResmi: number;
 }
 
-/** Ringkasan satu lingkup: tiap sheet dijumlah TEPAT sekali. */
+/** Ringkasan satu lingkup: tiap sheet dijumlah TEPAT sekali. Pembulatan TIDAK dihitung ulang di sini. */
 export function scopeSummary(refs: readonly SheetRef[]): ScopeSummary {
   let dasar = 0;
   let ppn = 0;
-  let total = 0;
+  let basis = 0;
+  let pembulatan = 0;
+  let bulat = 0;
   let counted = 0;
   let unavailable = 0;
   const gedung = new Set<string>();
@@ -304,9 +319,11 @@ export function scopeSummary(refs: readonly SheetRef[]): ScopeSummary {
     counted += 1;
     dasar += t.summary.a;
     ppn += t.summary.pajak;
-    total += t.summary.totalAkhir;
+    basis += t.summary.totalAkhir;
+    pembulatan += t.summary.pembulatan;
+    bulat += t.summary.bulat;
   }
-  return { sheets: refs.length, counted, unavailable, gedung: gedung.size, lokasi: lokasi.size, dasar, ppn, total };
+  return { sheets: refs.length, counted, unavailable, gedung: gedung.size, lokasi: lokasi.size, dasar, ppn, total: basis, basis, pembulatan, bulat, totalResmi: bulat };
 }
 
 /** Total kanonis satu sheet (null = DTO tidak dapat dibangun/dihitung; jangan dikarang). */
@@ -468,4 +485,175 @@ export function buildingGroups(p: Project, scopeId = "semua"): BuildingGroup[] {
  */
 export function validateMultiRefs(p: Project): string[] {
   return validateMulti(p);
+}
+
+/**
+ * Peringatan struktur yang hanya menyangkut rantai node lembar terpilih
+ * (diri + leluhur). Pesan tentang node di luar lingkup tidak ikut dilaporkan
+ * sebagai peringatan lingkup ini; pesan global tanpa id terpilih hanya
+ * dipertahankan bila tidak ada node multi terpilih (proyek tunggal/root).
+ * Peringatan BUKAN penahan: penahan ekspor ada di exportBlockers().
+ */
+export function scopedMultiWarnings(p: Project, refs: readonly SheetRef[]): string[] {
+  const msgs = validateMultiRefs(p);
+  if (!msgs.length) return msgs;
+  const ids = new Set<string>();
+  for (const ref of refs) {
+    if (ref.node) ids.add(ref.node.id);
+    for (const n of ref.path) ids.add(n.id);
+    if (ref.gedung) ids.add(ref.gedung.id);
+    if (ref.lokasi) ids.add(ref.lokasi.id);
+  }
+  return msgs.filter((msg) => {
+    for (const id of ids) if (msg.includes(`"${id}"`)) return true;
+    return ids.size === 0;
+  });
+}
+
+export interface ExportBlocker {
+  /** Judul lembar penahan (nama node RAB, atau judul sheet terpilih). */
+  sheet: string;
+  nodeId: string | null;
+  reason: string;
+}
+
+const SUMMARY_FIELDS = ["a", "x", "dpp", "pajak", "totalAkhir", "pembulatan", "bulat", "ppnRate"] as const;
+
+function summaryProblems(t: CanonicalTotals): string[] {
+  const s = t.summary;
+  const bad = SUMMARY_FIELDS.filter((f) => !Number.isFinite(s[f]));
+  if (bad.length) return [`ringkasan kanonis tidak finite pada ${bad.join(", ")}`];
+  const out: string[] = [];
+  // Toleransi sen: selisih kanonis sejati persis nol; toleransi hanya untuk
+  // pembulatan sen floating-point, bukan untuk menoleransi rumus yang rusak.
+  const rel = (label: string, actual: number, expected: number): void => {
+    const tol = Math.max(0.05, Math.abs(expected) * 1e-9, Math.abs(actual) * 1e-9);
+    if (Math.abs(actual - expected) > tol) out.push(`${label} tidak konsisten: ${actual} != ${expected}`);
+  };
+  rel("DPP (Jumlah - NONPPN)", s.dpp, s.a - s.x);
+  rel("totalAkhir (Jumlah + PPN)", s.totalAkhir, s.a + s.pajak);
+  rel("bulat (totalAkhir + pembulatan)", s.bulat, s.totalAkhir + s.pembulatan);
+  return out;
+}
+
+/** Id diri + leluhur node pada indeks pohon (aman siklus). */
+function chainIds(index: MultiIndex, id: string): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  let cur: string | null = id;
+  while (cur && !seen.has(cur)) {
+    seen.add(cur);
+    out.push(cur);
+    cur = index.parentOf.get(cur) ?? null;
+  }
+  return out;
+}
+
+/** Id kelompok gedung sama dengan buildingGroups(): gedung, lalu `L:<lokasi>`, lalu ROOT. */
+function groupIdOfNode(index: MultiIndex, node: MultiO6Node): string {
+  const g = nodeOfKind(index, node.id, "gedung");
+  if (g) return g.id;
+  const l = nodeOfKind(index, node.id, "lokasi");
+  return l ? `L:${l.id}` : "ROOT";
+}
+
+/**
+ * Node RAB yang dimaksudkan oleh satu lingkup, dari pohon (bukan dari daftar
+ * sheet yang berhasil dimuat). Node yang sheet-nya hilang tetap terhitung di
+ * sini agar hilang-diam-diamnya terdeteksi sebagai penahan.
+ */
+function intendedRabNodes(p: Project, scopeId: string): MultiO6Node[] {
+  const m = multiOf(p);
+  if (!m) return [];
+  const index = indexMulti(m);
+  const ordered = treeOrder(m).filter((n) => n.kind === "rab");
+  const seen = new Set(ordered.map((n) => n.id));
+  const rabs = [...ordered];
+  for (const n of index.byId.values()) {
+    if (n.kind === "rab" && !seen.has(n.id)) {
+      seen.add(n.id);
+      rabs.push(n);
+    }
+  }
+  const id = String(scopeId ?? "").trim() || "semua";
+  if (id === "semua") return rabs;
+  const cut = id.indexOf(":");
+  const level = cut < 0 ? id : id.slice(0, cut);
+  const target = cut < 0 ? "" : id.slice(cut + 1);
+  if (level === "lokasi" || level === "gedung") return rabs.filter((n) => chainIds(index, n.id).includes(target));
+  if (level === "rab") return rabs.filter((n) => n.id === target);
+  if (level === "disiplin") return rabs.filter((n) => disciplineKey(n.name?.trim() || n.id) === disciplineKey(target));
+  return [];
+}
+
+/**
+ * Masalah PENAHAN ekspor, hanya untuk lembar dalam lingkup pilihan:
+ * - total kanonis sheet terpilih tidak tersedia / tidak finite / tidak
+ *   konsisten (bulat != totalAkhir + pembulatan, dst.);
+ * - node RAB yang dimaksudkan lingkup tidak punya sheet di pohon (listSheets
+ *   melewatkannya diam-diam) — inilah yang membuat ekspor parsial terlihat sah;
+ * - node yang sama muncul lebih dari sekali dalam lingkup (risiko hitung ganda).
+ *
+ * Masalah hitung per baris (compute().issues, mis. kode AHSP hilang yang masih
+ * bisa ditampilkan sebagai draf MASALAH) sengaja BUKAN penahan di sini —
+ * perilaku draf itu adalah kontrak lama XLSX yang dipertahankan.
+ * `onlyGroupId` membatasi node hilang ke satu kelompok gedung (PDF per gedung).
+ */
+export function exportBlockers(p: Project, refs: readonly SheetRef[], scopeId = "semua", onlyGroupId?: string): ExportBlocker[] {
+  const out: ExportBlocker[] = [];
+  for (const ref of refs) {
+    const t = totalsOf(ref.project);
+    if (!t) {
+      out.push({
+        sheet: ref.title,
+        nodeId: ref.node?.id ?? null,
+        reason: "total kanonis tidak tersedia — sheet tidak dapat dihitung kanonis dari snapshot proyeknya; ekspor dibatalkan agar tidak ada angka palsu",
+      });
+      continue;
+    }
+    for (const reason of summaryProblems(t)) out.push({ sheet: ref.title, nodeId: ref.node?.id ?? null, reason });
+  }
+
+  const counts = new Map<string, { ref: SheetRef; count: number }>();
+  for (const ref of refs) {
+    const key = ref.node?.id ?? "__root__";
+    const hit = counts.get(key);
+    if (hit) hit.count += 1;
+    else counts.set(key, { ref, count: 1 });
+  }
+  for (const { ref, count } of counts.values()) {
+    if (count > 1) {
+      out.push({
+        sheet: ref.title,
+        nodeId: ref.node?.id ?? null,
+        reason: `node yang sama muncul ${count} kali dalam lingkup pilihan — ekspor dibatalkan agar tidak dihitung/dicetak ganda`,
+      });
+    }
+  }
+
+  const m = multiOf(p);
+  if (m) {
+    const index = indexMulti(m);
+    const refIds = new Set(refs.map((r) => r.node?.id).filter((x): x is string => !!x));
+    const structural = validateMultiRefs(p);
+    for (const node of intendedRabNodes(p, scopeId)) {
+      if (refIds.has(node.id)) continue;
+      if (onlyGroupId !== undefined && groupIdOfNode(index, node) !== onlyGroupId) continue;
+      const vm = structural.find((msg) => msg.includes(`"${node.id}"`));
+      out.push({
+        sheet: node.name?.trim() || node.id,
+        nodeId: node.id,
+        reason: `node RAB "${node.id}" tidak punya sheet dalam pohon multi${vm ? ` (${vm})` : ""} — ekspor dibatalkan agar RAB dalam lingkup pilihan tidak hilang diam-diam`,
+      });
+    }
+  }
+  return out;
+}
+
+/** Lempar bila ada penahan; pesan menyebut lembar dan masalahnya. Tidak ada berkas parsial. */
+export function assertExportable(p: Project, refs: readonly SheetRef[], scopeId = "semua", onlyGroupId?: string): void {
+  const blockers = exportBlockers(p, refs, scopeId, onlyGroupId);
+  if (!blockers.length) return;
+  const detail = blockers.map((b) => `"${b.sheet}"${b.nodeId ? ` (${b.nodeId})` : " (root)"}: ${b.reason}`).join("; ");
+  throw new Error(`Ekspor dibatalkan \u2014 ${blockers.length} masalah penahan pada lembar dalam lingkup pilihan: ${detail}`);
 }

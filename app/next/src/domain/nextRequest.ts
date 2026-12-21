@@ -13,7 +13,7 @@ import type {
 } from "./n3canonical";
 import type { Ahsp, Project, Resource } from "./types";
 import { activeVolumeTable, tableOutputColumn, VOLUME_ISSUE_CODES } from "./volumeP1";
-import { evaluateTableA12, itemVolumeA12, resolveRowVolumeA12 } from "./volumeA12";
+import { activeTableEvaluationA12, itemVolumeA12, resolveRowVolumeA12 } from "./volumeA12";
 import { volSum, volRowCheck } from "./volume";
 
 /** Label mesin untuk jalur kanonis sisi server (endpoint audit). Bukan label desktop/browser. */
@@ -39,6 +39,42 @@ export interface MasterOverride {
 export interface BuildNextComputeRequestOptions {
   /** "builtin" = pustaka NEXT bawaan sebagai master; null = master kosong (fixture); objek = master DTO dari pemanggil. Default "builtin". */
   master?: "builtin" | null | MasterOverride;
+}
+
+export interface EffectiveRounding {
+  /** Kelipatan pembulatan total proyek; 0 = tanpa pembulatan. */
+  multiple: number;
+  /** true = ke bawah (floor ke kelipatan); false = terdekat (setengah menjauhi nol). */
+  roundDown: boolean;
+  /** Kelipatan berasal dari setelan eksplisit sumber (bukan default). */
+  multipleExplicit: boolean;
+  /** Arah berasal dari setelan eksplisit sumber (bukan default). */
+  roundDownExplicit: boolean;
+}
+
+/**
+ * Kebijakan pembulatan efektif — SATU tempat default paritas lama: kelipatan 1000
+ * dan arah ke bawah (`roundDown=true`) bila setelan proyek kosong (paritas dengan
+ * rekapO/UI dan kontrak N3-T06). Setelan eksplisit dipertahankan apa adanya:
+ * `roundDown=false` berarti pembulatan terdekat sesuai kelipatan yang dipilih
+ * proyek, `rounding=0` berarti tanpa pembulatan. Helper ini tidak memvalidasi
+ * dan tidak menebak kelipatan/arah baru — nilai tidak sah diteruskan apa adanya
+ * agar validator kanonis menolaknya; pemanggil tampilan (laporan) wajib
+ * menahan final melalui blocker bila nilainya tidak sah. Laporan G1 membaca
+ * kebijakan dari sini (langsung atau lewat DTO kanonis) dan menuliskannya pada
+ * sel pembulatan; emitter XLSX menerjemahkan sufiks sel itu menjadi formula
+ * hitung-ulang (bentuk lama tanpa sufiks memakai default yang sama dari proyek)
+ * agar hasil resmi, cache tersimpan, dan formula hitung-ulang satu sumber.
+ */
+export function effectiveRounding(
+  source: { rounding?: number | null; roundDown?: boolean | null } | null | undefined,
+): EffectiveRounding {
+  return {
+    multiple: source?.rounding ?? 1000,
+    roundDown: source?.roundDown ?? true,
+    multipleExplicit: source?.rounding !== undefined && source?.rounding !== null,
+    roundDownExplicit: source?.roundDown !== undefined && source?.roundDown !== null,
+  };
 }
 
 /** Harga beku snapshot proyek untuk satu sumber daya (L41/L95); undefined bila tak terpin. */
@@ -179,23 +215,30 @@ export function buildNextComputeRequest(
       readings,
     };
     if (useOutput && table && outCol) {
-      const ev = evaluateTableA12(table);
-      const qty = itemVolumeA12(it, volSum, project);
+      // Kelengkapan dan nilai dibaca dari OBJEK tabel revisi yang sama:
+      // membaca tabel asli (pra-revisi) untuk `complete` lalu mengambil qty
+      // revisi dapat menerbitkan total yang kelengkapannya tidak pernah
+      // diverifikasi pada revisi terkini (atau sebaliknya menolak yang sah).
+      const active = activeTableEvaluationA12(it, project, sheetId);
+      const ev = active?.ev;
+      const qty = itemVolumeA12(it, volSum, project, sheetId);
       // Satu sumber aktif: keluaran tabel. Nominal hanya diterbitkan bila lengkap
       // DAN nilainya terselesaikan; total sebagian/tak terselesaikan tidak pernah
       // dikirim sebagai angka yang tampak final. reason hanya menyertai nominal.
-      if (ev.output.complete && Number.isFinite(qty)) {
+      const filledRows = ev?.output.filled ?? 0;
+      const outputRows = ev?.output.rows ?? 0;
+      if (ev && ev.output.complete && Number.isFinite(qty)) {
         dto.overrideQty = qty;
         dto.reason = "next-table-output";
-      } else if (!ev.output.complete) {
+      } else if (!ev || !ev.output.complete) {
         builderIssues.push({
           id: it.id, sev: "error", code: "volume-table-output",
-          msg: `Keluaran tabel ${table.id}/${outCol.id} belum lengkap (${ev.output.filled}/${ev.output.rows} baris bernilai) — nominal ambigu tidak diterbitkan; qty manual tidak dipakai sebagai pengganti`,
+          msg: `Keluaran tabel ${table.id}/${outCol.id} belum lengkap (${filledRows}/${outputRows} baris bernilai) — nominal ambigu tidak diterbitkan; qty manual tidak dipakai sebagai pengganti`,
         });
       } else {
         builderIssues.push({
           id: it.id, sev: "error", code: "volume-table-output",
-          msg: `Nilai keluaran tabel ${table.id}/${outCol.id} tidak terselesaikan (${ev.output.filled}/${ev.output.rows} baris bernilai; periksa rujukan/siklus) — nominal ambigu tidak diterbitkan; qty manual tidak dipakai sebagai pengganti`,
+          msg: `Nilai keluaran tabel ${table.id}/${outCol.id} tidak terselesaikan (${filledRows}/${outputRows} baris bernilai; periksa rujukan/siklus) — nominal ambigu tidak diterbitkan; qty manual tidak dipakai sebagai pengganti`,
         });
       }
       // Riwayat tidak dihapus dari proyek, tetapi juga tidak ikut dihitung/dikirim.
@@ -218,12 +261,22 @@ export function buildNextComputeRequest(
         });
       }
     } else if (!vol && it.qty !== undefined && it.qty !== null) {
-      dto.overrideQty = it.qty;
-      dto.reason = "next-direct-qty";
+      if (Number.isFinite(it.qty)) {
+        dto.overrideQty = it.qty;
+        dto.reason = "next-direct-qty";
+      } else {
+        // Qty langsung tak berhingga bukan angka final: laporkan, jangan
+        // kirim nominal rusak ke mesin sebagai pengganti diam-diam.
+        builderIssues.push({
+          id: it.id, sev: "error", code: "volume-row-invalid",
+          msg: `qty langsung ${it.id} tidak sah (${String(it.qty)}) — tidak diterbitkan; perbaiki volume lalu hitung ulang`,
+        });
+      }
     }
     return dto;
   });
 
+  const effRounding = effectiveRounding(project.info);
   const request: NextComputeRequest = {
     schemaVersion: NEXT_COMPUTE_SCHEMA_VERSION,
     projectId: project.id,
@@ -249,8 +302,8 @@ export function buildNextComputeRequest(
       overhead: project.info.overhead || 0,
       profit: project.info.profit || 0,
       tax: project.info.ppn || 0,
-      rounding: project.info.rounding ?? 1000,
-      roundDown: project.info.roundDown ?? true,
+      rounding: effRounding.multiple,
+      roundDown: effRounding.roundDown,
       smkk: 0,
       items,
     },

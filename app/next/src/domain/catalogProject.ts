@@ -203,6 +203,10 @@ function projectFingerprint(p: Project): string {
     items: (p.items ?? []).map((it) => ({
       id: it.id, type: it.type, level: it.level, ahsp: it.ahsp ?? "", unit: it.unit ?? "",
       qty: it.qty ?? null, price: it.price ?? null, vol: it.vol ?? null,
+      // Tabel aktif ikut menentukan total preview: perubahan parameter/
+      // referensi tabel setelah preview harus terdeteksi basi, bukan hanya
+      // perubahan qty/rincian lama.
+      activeVolTableId: it.activeVolTableId ?? null, volTables: it.volTables ?? null,
     })),
     info: { overhead: p.info.overhead || 0, profit: p.info.profit || 0, priceBookId: p.info.priceBookId ?? "" },
     priceOv: p.priceOv ?? null,
@@ -597,7 +601,17 @@ export function previewApply(project: Project, selection: string[], decisions: P
     const candidate = buildCandidate(project, normalized, [], analysesToAdd, decidedAt, context.catalogVersion);
     const cc = compute(candidate);
     const badRow = [...affected].some((id) => (cc.byId.get(id)?.issues ?? []).some((i) => i.sev === "error"));
-    if (badRow) complete = false;
+    // Total "after" tidak boleh diterbitkan dari kandidat yang volumenya
+    // tak sah: builder DTO menandai rincian tak valid / keluaran tabel tak
+    // lengkap sebagai error, dan jalur legacy menghasilkan total tak hingga
+    // untuk volume semacam itu. Keduanya menahan changeset (draf tetap aman).
+    let candidateBuilderError = false;
+    try {
+      candidateBuilderError = buildNextComputeRequest(candidate).builderIssues.some((i) => i.sev === "error");
+    } catch {
+      candidateBuilderError = false;
+    }
+    if (badRow || !Number.isFinite(cc.total) || candidateBuilderError) complete = false;
     else {
       after = cc.total;
       // priceOv/pin bersifat proyek untuk sumber daya itu: baris lain yang memakai sumber
@@ -688,13 +702,17 @@ export interface CanonicalTotals {
   markupPct: number;
   request: NextComputeRequest;
   needs: { code: string; qty: number; unitPrice: number; amount: number }[];
+  /** Masalah builder DTO (non-error saja mencapai titik ini) — dibawa apa adanya, tidak dibuang. */
+  builderIssues?: { id: string; sev: "error" | "warn" | "info"; code: string; msg: string }[];
 }
 
 /**
  * U03: total kanonis dari SATU snapshot DTO pada revisi proyek ini — baris dan ringkasan
  * selalu berasal dari run yang sama (tidak ada komponen lintas revisi). Obyek proyek
  * bersifat immutable per transaksi, jadi snapshot lama tetap menghasilkan total lamanya.
- * Null bila DTO kanonis tidak dapat dibangun/dihitung (pemanggil fallback jujur).
+ * Null bila DTO kanonis tidak dapat dibangun/dihitung — termasuk bila builder
+ * melaporkan volume tak sah (error), karena total atas rincian yang tersisa
+ * adalah total sebagian, bukan kanonis (pemanggil fallback jujur).
  */
 const totalsCache = new WeakMap<Project, CanonicalTotals>();
 
@@ -704,7 +722,12 @@ export function canonicalTotalsForRevision(p: Project): CanonicalTotals | null {
   const hit = totalsCache.get(p);
   if (hit) return hit;
   try {
-    const { request } = buildNextComputeRequest(p);
+    const { request, builderIssues } = buildNextComputeRequest(p);
+    // Builder menandai volume tak sah (rincian kosong/tidak sah dibuang,
+    // keluaran tabel tak lengkap tidak diterbitkan) sebagai error: total
+    // atas subset yang tersisa adalah total sebagian dan tidak boleh tampil
+    // sebagai total kanonis/gabungan Multi-RAB. Null = tidak tersedia.
+    if (builderIssues.some((i) => i.sev === "error")) return null;
     const res = computeCanonical(request);
     if (!res.ok) return null;
     const result: CanonicalTotals = {
@@ -715,6 +738,7 @@ export function canonicalTotalsForRevision(p: Project): CanonicalTotals | null {
       markupPct: res.direct > 0 ? (res.markupAmount / res.direct) * 100 : (p.info.overhead || 0) + (p.info.profit || 0),
       request,
       needs: res.resourceNeeds.map((n) => ({ code: n.code, qty: n.qty, unitPrice: n.unitPrice, amount: n.amount })),
+      ...(builderIssues.length ? { builderIssues } : {}),
     };
     totalsCache.set(p, result);
     return result;

@@ -4,6 +4,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Project, ProjectInfo, WorkItem } from "@/domain/types";
+import { itemVolumeA12, resolveVolumeNode } from "@/domain/volumeA12";
+import { volSum } from "@/domain/volume";
 import {
   affectedBy,
   buildRefGraph,
@@ -269,4 +271,180 @@ test("putus ke manual: ref dihapus, nilai manual dipertahankan, kolom terkunci m
   const forced = detachRefsToManual(pLock, ["VR-1"], { force: true });
   assert.equal(forced.blocked.length, 0);
   assert.equal(forced.project.items[0].volTables?.[0].columns[0].ref, undefined);
+});
+
+// ---------- UAT03-VOLUME: tabel aktif dibaca dari revisi terkini ----------
+
+/** Tabel aktif: Volume = P × Ref(sumber). Cache sel sengaja basi. */
+function pTabelRef(sumberN: number, cacheRef: number): Project {
+  return proj([
+    { id: "WI-S", level: 0, type: "item", name: "Sumber", unit: "m²", vol: [{ id: "VR-S", ket: "sumber", kind: "n", n: sumberN }] },
+    {
+      id: "WI-T", level: 0, type: "item", name: "Tabel acuan", unit: "m²", qty: 2,
+      vol: [{ id: "VR-M", ket: "manual lama", kind: "n", n: 2 }],
+      volTables: [{
+        id: "VT-T", name: "T", schema: 1,
+        columns: [
+          { id: "VC-P", name: "P", type: "number", unit: "m", role: "dimension" },
+          { id: "VC-REF", name: "Ref", type: "reference", ref: { kind: "row", id: "VR-S", itemId: "WI-S" } },
+          { id: "VC-OUT", name: "Volume", type: "formula", role: "output" },
+        ],
+        rows: [{
+          id: "VTR-1",
+          cells: {
+            "VC-P": { raw: "1", value: 1 },
+            "VC-REF": { value: cacheRef, refIds: ["VR-S"] },
+            "VC-OUT": { raw: "=VC-P*VC-REF", value: 999 },
+          },
+        }],
+        outputColumnId: "VC-OUT",
+      }],
+      activeVolTableId: "VT-T",
+    },
+  ]);
+}
+
+test("UAT03 tabel aktif: referensi segar tanpa F2 — hasil 9 saja, manual 2 riwayat", () => {
+  // Sumber kini 9; cache sel referensi masih 5 dan cache keluaran 999.
+  // Hasil basi = 5, gabungan dengan manual = 11, manual saja = 2.
+  const p = pTabelRef(9, 5);
+  const it = p.items.find((i) => i.id === "WI-T")!;
+  assert.equal(itemVolumeA12(it, volSum, p), 9);
+  const sel = resolveVolumeNode(p, p.id, { itemId: "WI-T", rowId: "VTR-1", tableId: "VT-T", columnId: "VC-REF" });
+  assert.equal(sel, 9);
+});
+
+test("UAT03 tabel aktif: siklus pada referensi -> NaN, bukan cache/manual", () => {
+  const p = proj([
+    {
+      id: "WI-S", level: 0, type: "item", name: "Siklus", unit: "m²",
+      vol: [
+        { id: "VR-A", ket: "A", kind: "n", n: 1, ref: { kind: "row", id: "VR-B" } },
+        { id: "VR-B", ket: "B", kind: "n", n: 1, ref: { kind: "row", id: "VR-A" } },
+      ],
+    },
+    {
+      id: "WI-T", level: 0, type: "item", name: "Tabel siklik", unit: "m²", qty: 2,
+      volTables: [{
+        id: "VT-C", name: "TC", schema: 1,
+        columns: [{ id: "VC-REF", name: "Ref", type: "reference", ref: { kind: "row", id: "VR-A", itemId: "WI-S" } }],
+        rows: [{ id: "VTR-C", cells: { "VC-REF": { value: 77, refIds: ["VR-A"] } } }],
+        outputColumnId: "VC-REF",
+      }],
+      activeVolTableId: "VT-C",
+    },
+  ]);
+  const it = p.items.find((i) => i.id === "WI-T")!;
+  assert.ok(Number.isNaN(itemVolumeA12(it, volSum, p)));
+});
+
+test("UAT03 tabel aktif: target referensi hilang -> NaN, bukan fallback cache 7", () => {
+  const p = proj([{
+    id: "WI-T", level: 0, type: "item", name: "Tabel hilang", unit: "m²", qty: 2,
+    volTables: [{
+      id: "VT-H", name: "TH", schema: 1,
+      columns: [{ id: "VC-REF", name: "Ref", type: "reference" }],
+      rows: [{ id: "VTR-H", cells: { "VC-REF": { value: 7, refIds: ["TIDAK-ADA"] } } }],
+      outputColumnId: "VC-REF",
+    }],
+    activeVolTableId: "VT-H",
+  }]);
+  assert.ok(Number.isNaN(itemVolumeA12(p.items[0], volSum, p)));
+});
+
+test("UAT03 tabel aktif: referensi lintas sheet segar — 4 saja, cache 999 dan manual 2 diabaikan", () => {
+  const sheetB = proj([
+    { id: "WI-B", level: 0, type: "item", name: "Sheet B", unit: "m²", vol: [{ id: "VR-B", ket: "nilai B", kind: "n", n: 4 }] },
+  ]);
+  const wiA: WorkItem = {
+    id: "WI-A", level: 0, type: "item", name: "Sheet A", unit: "m²", qty: 2,
+    volTables: [{
+      id: "VT-A", name: "TA", schema: 1,
+      columns: [{ id: "VC-REF", name: "Ref", type: "reference", ref: { kind: "row", id: "VR-B", sheetId: "SHT-B" } }],
+      rows: [{ id: "VTR-A", cells: { "VC-REF": { value: 999, refIds: ["VR-B"] } } }],
+      outputColumnId: "VC-REF",
+    }],
+    activeVolTableId: "VT-A",
+  };
+  const p: Project = {
+    ...proj([wiA]),
+    multiRab: {
+      version: 1,
+      activeId: "SHT-A",
+      nodes: [
+        { id: "SHT-A", parentId: null, kind: "rab", name: "A" },
+        { id: "SHT-B", parentId: null, kind: "rab", name: "B" },
+      ],
+      sheets: { "SHT-B": sheetB },
+    },
+  };
+  assert.equal(itemVolumeA12(wiA, volSum, p, "SHT-A"), 4);
+});
+
+test("UAT03 dimensi tabel: kosong wajib -> NaN; nol eksplisit -> 0 sah", () => {
+  const mk = (pCell: { raw?: string; value?: number } | undefined): Project => proj([{
+    id: "WI-D", level: 0, type: "item", name: "Dimensi", unit: "m²",
+    volTables: [{
+      id: "VT-D", name: "TD", schema: 1,
+      columns: [
+        { id: "VC-P", name: "P", type: "number", unit: "m", role: "dimension" },
+        { id: "VC-L", name: "L", type: "number", unit: "m", role: "dimension" },
+        { id: "VC-OUT", name: "Volume", type: "formula", role: "output" },
+      ],
+      rows: [{
+        id: "VTR-D",
+        cells: {
+          ...(pCell ? { "VC-P": pCell } : {}),
+          "VC-L": { value: 3 },
+          "VC-OUT": { raw: "=VC-P*VC-L", value: 12 },
+        },
+      }],
+      outputColumnId: "VC-OUT",
+    }],
+    activeVolTableId: "VT-D",
+  }]);
+  const kosong = mk(undefined);
+  assert.ok(Number.isNaN(itemVolumeA12(kosong.items[0], volSum, kosong)), "dimensi kosong bukan 0 dan bukan total sebagian");
+  const nol = mk({ raw: "0", value: 0 });
+  assert.equal(itemVolumeA12(nol.items[0], volSum, nol), 0, "nol eksplisit sah menghasilkan 0");
+});
+
+// ---------- UAT04-REF: predikat pemblokir A12 tetap persis REF/REF_TARGET/REF_CYCLE ----------
+
+test("UAT04-REF revisi A12: refIds ambigu (VOL-REF) menahan hasil tabel, bukan cache 9", () => {
+  // Resolver P4 mempertahankan cache 9 pada uji "refIds sel ambigu" di atas,
+  // tetapi revisi A12 wajib membatalkan nilai ambigu itu dari total tabel aktif.
+  const p = proj([
+    { id: "DUP", level: 0, type: "item", name: "Pekerjaan DUP", unit: "m²" },
+    {
+      id: "WI-A", level: 0, type: "item", name: "Tabel", unit: "m²", qty: 2,
+      vol: [{ id: "DUP", ket: "Baris DUP", kind: "n", n: 2 }],
+      volTables: [{
+        id: "VT-A", name: "T", schema: 1,
+        columns: [{ id: "VC-REF", name: "Ref", type: "reference" }],
+        rows: [{ id: "VTR-A", cells: { "VC-REF": { value: 9, refIds: ["DUP"] } } }],
+        outputColumnId: "VC-REF",
+      }],
+      activeVolTableId: "VT-A",
+    },
+  ]);
+  assert.ok(Number.isNaN(itemVolumeA12(p.items[1], volSum, p)), "ambigu menahan hasil: bukan cache 9, bukan manual/qty 2, bukan 0");
+});
+
+test("UAT04-REF revisi A12: perbedaan satuan (REF_UNIT) tidak memblokir referensi sah", () => {
+  const p = proj([
+    { id: "WI-S", level: 0, type: "item", name: "Sumber", unit: "m²", vol: [{ id: "VR-S", ket: "sumber", kind: "n", n: 9 }] },
+    {
+      id: "WI-T", level: 0, type: "item", name: "Tabel beda satuan", unit: "m³", qty: 2,
+      vol: [{ id: "VR-M", ket: "manual lama", kind: "n", n: 2 }],
+      volTables: [{
+        id: "VT-U", name: "TU", schema: 1,
+        columns: [{ id: "VC-REF", name: "Ref", type: "reference", ref: { kind: "row", id: "VR-S", itemId: "WI-S" } }],
+        rows: [{ id: "VTR-U", cells: { "VC-REF": { value: 5, refIds: ["VR-S"] } } }],
+        outputColumnId: "VC-REF",
+      }],
+      activeVolTableId: "VT-U",
+    },
+  ]);
+  assert.equal(itemVolumeA12(p.items[1], volSum, p), 9, "hasil referensi segar 9 saja; peringatan satuan tidak membatalkan angka sah");
 });

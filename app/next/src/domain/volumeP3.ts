@@ -1308,7 +1308,13 @@ export function evaluateTableCell(cell: VolumeCell, column: VolumeColumn, ctx: F
   const out: VolumeCell = { ...(cell ?? {}) };
   if (!column || typeof column !== "object") return out;
   const raw = typeof out.raw === "string" ? out.raw : "";
-  if (!raw.trim()) return out; // kosong ≠ nol: nilai lama (bila ada) tidak ditimpa
+  if (!raw.trim()) {
+    // Kosong ≠ nol: nilai lama tanpa status galat dibiarkan (data lama berbasis
+    // value). Sel yang sudah ditandai galat tidak boleh mempropagasikan angka
+    // basi ke sel rumus lain lewat peta dasar evaluator tabel.
+    if (out.status === "error") out.value = null;
+    return out;
+  }
   switch (column.type) {
     case "text": {
       out.value = raw;
@@ -1320,6 +1326,8 @@ export function evaluateTableCell(cell: VolumeCell, column: VolumeColumn, ctx: F
       const v = raw.trim();
       if (column.options && !column.options.includes(v)) {
         out.status = "error";
+        // Nilai lama yang mungkin masih menempel bukan pilihan sekarang.
+        out.value = null;
         out.msg = `pilihan "${v}" tidak ada di daftar kolom`;
       } else {
         out.value = v;
@@ -1358,6 +1366,11 @@ export function evaluateTableCell(cell: VolumeCell, column: VolumeColumn, ctx: F
     }
     case "reference":
     case "bim":
+      // Tanpa konteks proyek evaluator tabel tidak dapat menyelesaikan ulang
+      // referensi; nilai tersimpan dipertahankan selama tidak berstatus galat.
+      // Sel galat (mis. revisi menandai target tak terselesaikan) tidak boleh
+      // menyumbang angka cache lama ke rumus turunan.
+      if (out.status === "error") out.value = null;
       return out;
     default:
       return out;
