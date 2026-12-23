@@ -1,0 +1,746 @@
+{
+ "app": "Titik Rancang Estimator NEXT",
+ "schema": 7,
+ "exportedAt": "2026-12-19T00:00:00.000Z",
+ "generator": "beta-fixture-generator (MC4 BETA_PLAN)",
+ "note": "Proyek SINTETIS untuk beta - bukan data pelanggan (skema 7)",
+ "project": {
+  "id": "BETA-S2-MULTI",
+  "info": {
+   "schema": 7,
+   "name": "[SINTETIS] ",
+   "lokasi": "Lokasi sintetis",
+   "tahun": 2026,
+   "pemilik": "SINTETIS - bukan data pelanggan",
+   "sumberHarga": "Data simulasi beta MC4 - bukan harga pasar",
+   "acuan": "Beta pack BETA_PLAN (MC4)",
+   "overhead": 5,
+   "profit": 10,
+   "ppn": 11,
+   "durasi": 28,
+   "minggu": 0,
+   "luas": 0,
+   "lantai": 2
+  },
+  "items": [
+   {
+    "id": "ASTR-G001",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN STRUKTUR GEDUNG A"
+   },
+   {
+    "id": "ASTR-G002",
+    "level": 1,
+    "type": "group",
+    "name": "Kolom K-A1 35×35"
+   },
+   {
+    "id": "ASTR-I003",
+    "level": 2,
+    "type": "item",
+    "name": "Beton kolom K-A1",
+    "unit": "m3",
+    "ahsp": "B.02",
+    "vol": [
+     {
+      "id": "ASTR-V01",
+      "ket": "16 kolom 35×35×4 m",
+      "kind": "plt",
+      "n": 16,
+      "p": 0.35,
+      "l": 0.35,
+      "t": 4
+     }
+    ]
+   },
+   {
+    "id": "ASTR-I004",
+    "level": 2,
+    "type": "item",
+    "name": "Bekisting kolom K-A1",
+    "unit": "m2",
+    "ahsp": "B.05",
+    "vol": [
+     {
+      "id": "ASTR-V02",
+      "ket": "Keliling 1,4 m × 4 m × 16",
+      "kind": "pl",
+      "n": 16,
+      "p": 1.4,
+      "l": 4
+     }
+    ]
+   },
+   {
+    "id": "ASTR-I005",
+    "level": 2,
+    "type": "item",
+    "name": "Pembesian kolom K-A1",
+    "unit": "kg",
+    "ahsp": "B.03",
+    "qty": 980
+   },
+   {
+    "id": "ASTR-G006",
+    "level": 1,
+    "type": "group",
+    "name": "Balok B-A1 30×50"
+   },
+   {
+    "id": "ASTR-I007",
+    "level": 2,
+    "type": "item",
+    "name": "Beton balok B-A1",
+    "unit": "m3",
+    "ahsp": "B.02",
+    "vol": [
+     {
+      "id": "ASTR-V03",
+      "ket": "10 balok 30×50×6 m",
+      "kind": "plt",
+      "n": 10,
+      "p": 0.3,
+      "l": 0.5,
+      "t": 6
+     }
+    ]
+   },
+   {
+    "id": "ASTR-I008",
+    "level": 2,
+    "type": "item",
+    "name": "Bekisting balok B-A1",
+    "unit": "m2",
+    "ahsp": "B.05",
+    "vol": [
+     {
+      "id": "ASTR-V04",
+      "ket": "10 balok keliling 1,3 m × 6 m",
+      "kind": "pl",
+      "n": 10,
+      "p": 1.3,
+      "l": 6
+     }
+    ]
+   },
+   {
+    "id": "ASTR-I009",
+    "level": 2,
+    "type": "item",
+    "name": "Pembesian balok B-A1",
+    "unit": "kg",
+    "ahsp": "B.03",
+    "qty": 760
+   },
+   {
+    "id": "ASTR-G010",
+    "level": 1,
+    "type": "group",
+    "name": "Pelat lantai L-A1 t=12 cm"
+   },
+   {
+    "id": "ASTR-I011",
+    "level": 2,
+    "type": "item",
+    "name": "Beton pelat L-A1",
+    "unit": "m3",
+    "ahsp": "B.02",
+    "vol": [
+     {
+      "id": "ASTR-V05",
+      "ket": "Pelat 20×12×0,12 m",
+      "kind": "plt",
+      "n": 1,
+      "p": 20,
+      "l": 12,
+      "t": 0.12
+     }
+    ]
+   },
+   {
+    "id": "ASTR-I012",
+    "level": 2,
+    "type": "item",
+    "name": "Bekisting pelat L-A1",
+    "unit": "m2",
+    "ahsp": "B.07",
+    "vol": [
+     {
+      "id": "ASTR-V06",
+      "ket": "Pelat 20×12 m",
+      "kind": "pl",
+      "n": 1,
+      "p": 20,
+      "l": 12
+     }
+    ]
+   },
+   {
+    "id": "ASTR-I013",
+    "level": 2,
+    "type": "item",
+    "name": "Pembesian pelat L-A1",
+    "unit": "kg",
+    "ahsp": "B.03",
+    "qty": 2880
+   }
+  ],
+  "notes": {},
+  "sched": {},
+  "prog": {},
+  "act": {},
+  "hasModel": false,
+  "multiRab": {
+   "version": 1,
+   "activeId": "R-A-STR",
+   "nodes": [
+    {
+     "id": "L-01",
+     "parentId": null,
+     "kind": "lokasi",
+     "name": "Lokasi Bandung",
+     "area": "3273"
+    },
+    {
+     "id": "L-02",
+     "parentId": null,
+     "kind": "lokasi",
+     "name": "Lokasi Surabaya",
+     "area": "3578"
+    },
+    {
+     "id": "G-A",
+     "parentId": "L-01",
+     "kind": "gedung",
+     "name": "Gedung A - Kantor"
+    },
+    {
+     "id": "G-B",
+     "parentId": "L-02",
+     "kind": "gedung",
+     "name": "Gedung B - Gudang"
+    },
+    {
+     "id": "R-A-STR",
+     "parentId": "G-A",
+     "kind": "rab",
+     "name": "Struktur"
+    },
+    {
+     "id": "R-A-ARS",
+     "parentId": "G-A",
+     "kind": "rab",
+     "name": "Arsitektur"
+    },
+    {
+     "id": "R-A-MEP",
+     "parentId": "G-A",
+     "kind": "rab",
+     "name": "MEP"
+    },
+    {
+     "id": "R-B-STR",
+     "parentId": "G-B",
+     "kind": "rab",
+     "name": "Struktur"
+    },
+    {
+     "id": "R-B-ARS",
+     "parentId": "G-B",
+     "kind": "rab",
+     "name": "Arsitektur"
+    },
+    {
+     "id": "R-B-MEP",
+     "parentId": "G-B",
+     "kind": "rab",
+     "name": "MEP"
+    }
+   ],
+   "sheets": {
+    "R-A-ARS": {
+     "id": "BETA-S2-MULTI",
+     "info": {
+      "schema": 7,
+      "name": "[SINTETIS] Multi gedung A+B - 6 RAB",
+      "lokasi": "Lokasi sintetis",
+      "tahun": 2026,
+      "pemilik": "SINTETIS - bukan data pelanggan",
+      "sumberHarga": "Data simulasi beta MC4 - bukan harga pasar",
+      "acuan": "Beta pack BETA_PLAN (MC4)",
+      "overhead": 5,
+      "profit": 10,
+      "ppn": 11,
+      "durasi": 28,
+      "minggu": 0,
+      "luas": 0,
+      "lantai": 2
+     },
+     "items": [
+      {
+       "id": "AARS-G001",
+       "level": 0,
+       "type": "group",
+       "name": "PEKERJAAN ARSITEKTUR GEDUNG A"
+      },
+      {
+       "id": "AARS-I002",
+       "level": 1,
+       "type": "item",
+       "name": "Pasangan dinding bata ringan",
+       "unit": "m2",
+       "ahsp": "D.01",
+       "vol": [
+        {
+         "id": "AARS-V01",
+         "ket": "2 lantai dinding 90×3,5",
+         "kind": "pl",
+         "n": 2,
+         "p": 90,
+         "l": 3.5
+        }
+       ]
+      },
+      {
+       "id": "AARS-I003",
+       "level": 1,
+       "type": "item",
+       "name": "Plesteran dinding",
+       "unit": "m2",
+       "ahsp": "D.02",
+       "vol": [
+        {
+         "id": "AARS-V02",
+         "ket": "Dua sisi",
+         "kind": "pl",
+         "n": 2,
+         "p": 180,
+         "l": 3.5
+        }
+       ]
+      },
+      {
+       "id": "AARS-I004",
+       "level": 1,
+       "type": "item",
+       "name": "Pasangan lantai keramik",
+       "unit": "m2",
+       "ahsp": "F.02",
+       "vol": [
+        {
+         "id": "AARS-V03",
+         "ket": "Lantai",
+         "kind": "pl",
+         "n": 1,
+         "p": 20,
+         "l": 12
+        }
+       ]
+      },
+      {
+       "id": "AARS-I005",
+       "level": 1,
+       "type": "item",
+       "name": "Pengecatan dinding interior",
+       "unit": "m2",
+       "ahsp": "C.01",
+       "vol": [
+        {
+         "id": "AARS-V04",
+         "ket": "Luas cat",
+         "kind": "p",
+         "n": 1,
+         "p": 630
+        }
+       ]
+      },
+      {
+       "id": "AARS-I006",
+       "level": 1,
+       "type": "item",
+       "name": "Plafon gypsum",
+       "unit": "m2",
+       "ahsp": "P.01",
+       "vol": [
+        {
+         "id": "AARS-V05",
+         "ket": "Plafon",
+         "kind": "pl",
+         "n": 1,
+         "p": 20,
+         "l": 12
+        }
+       ]
+      }
+     ],
+     "notes": {},
+     "sched": {},
+     "prog": {},
+     "act": {},
+     "hasModel": false
+    },
+    "R-A-MEP": {
+     "id": "BETA-S2-MULTI",
+     "info": {
+      "schema": 7,
+      "name": "[SINTETIS] Multi gedung A+B - 6 RAB",
+      "lokasi": "Lokasi sintetis",
+      "tahun": 2026,
+      "pemilik": "SINTETIS - bukan data pelanggan",
+      "sumberHarga": "Data simulasi beta MC4 - bukan harga pasar",
+      "acuan": "Beta pack BETA_PLAN (MC4)",
+      "overhead": 5,
+      "profit": 10,
+      "ppn": 11,
+      "durasi": 28,
+      "minggu": 0,
+      "luas": 0,
+      "lantai": 2
+     },
+     "items": [
+      {
+       "id": "AMEP-G001",
+       "level": 0,
+       "type": "group",
+       "name": "PEKERJAAN MEP GEDUNG A"
+      },
+      {
+       "id": "AMEP-I002",
+       "level": 1,
+       "type": "item",
+       "name": "Instalasi titik lampu",
+       "unit": "ttk",
+       "ahsp": "E.01",
+       "qty": 20
+      },
+      {
+       "id": "AMEP-I003",
+       "level": 1,
+       "type": "item",
+       "name": "Instalasi titik stop kontak",
+       "unit": "ttk",
+       "ahsp": "E.02",
+       "qty": 14
+      },
+      {
+       "id": "AMEP-I004",
+       "level": 1,
+       "type": "item",
+       "name": "Instalasi pipa air bersih",
+       "unit": "m'",
+       "ahsp": "M.01",
+       "vol": [
+        {
+         "id": "AMEP-V01",
+         "ket": "Panjang pipa",
+         "kind": "p",
+         "n": 1,
+         "p": 60
+        }
+       ]
+      },
+      {
+       "id": "AMEP-I005",
+       "level": 1,
+       "type": "item",
+       "name": "Pemasangan kloset duduk",
+       "unit": "unit",
+       "ahsp": "M.03",
+       "qty": 3
+      },
+      {
+       "id": "AMEP-I006",
+       "level": 1,
+       "type": "item",
+       "name": "Pemasangan AC split 1 PK",
+       "unit": "unit",
+       "ahsp": "H.01",
+       "qty": 2
+      }
+     ],
+     "notes": {},
+     "sched": {},
+     "prog": {},
+     "act": {},
+     "hasModel": false
+    },
+    "R-B-STR": {
+     "id": "BETA-S2-MULTI",
+     "info": {
+      "schema": 7,
+      "name": "[SINTETIS] Multi gedung A+B - 6 RAB",
+      "lokasi": "Lokasi sintetis",
+      "tahun": 2026,
+      "pemilik": "SINTETIS - bukan data pelanggan",
+      "sumberHarga": "Data simulasi beta MC4 - bukan harga pasar",
+      "acuan": "Beta pack BETA_PLAN (MC4)",
+      "overhead": 5,
+      "profit": 10,
+      "ppn": 11,
+      "durasi": 28,
+      "minggu": 0,
+      "luas": 0,
+      "lantai": 2
+     },
+     "items": [
+      {
+       "id": "BSTR-G001",
+       "level": 0,
+       "type": "group",
+       "name": "PEKERJAAN STRUKTUR GEDUNG B"
+      },
+      {
+       "id": "BSTR-I002",
+       "level": 1,
+       "type": "item",
+       "name": "Beton kolom gudang",
+       "unit": "m3",
+       "ahsp": "B.02",
+       "vol": [
+        {
+         "id": "BSTR-V01",
+         "ket": "8 kolom 30×30×5 m",
+         "kind": "plt",
+         "n": 8,
+         "p": 0.3,
+         "l": 0.3,
+         "t": 5
+        }
+       ]
+      },
+      {
+       "id": "BSTR-I003",
+       "level": 1,
+       "type": "item",
+       "name": "Bekisting kolom gudang",
+       "unit": "m2",
+       "ahsp": "B.05",
+       "vol": [
+        {
+         "id": "BSTR-V02",
+         "ket": "Keliling 1,2 m × 5 m × 8",
+         "kind": "pl",
+         "n": 8,
+         "p": 1.2,
+         "l": 5
+        }
+       ]
+      },
+      {
+       "id": "BSTR-I004",
+       "level": 1,
+       "type": "item",
+       "name": "Pembesian kolom gudang",
+       "unit": "kg",
+       "ahsp": "B.03",
+       "qty": 420
+      },
+      {
+       "id": "BSTR-I005",
+       "level": 1,
+       "type": "item",
+       "name": "Beton pelat gudang",
+       "unit": "m3",
+       "ahsp": "B.02",
+       "vol": [
+        {
+         "id": "BSTR-V03",
+         "ket": "Pelat 18×10×0,12 m",
+         "kind": "plt",
+         "n": 1,
+         "p": 18,
+         "l": 10,
+         "t": 0.12
+        }
+       ]
+      },
+      {
+       "id": "BSTR-I006",
+       "level": 1,
+       "type": "item",
+       "name": "Bekisting pelat gudang",
+       "unit": "m2",
+       "ahsp": "B.07",
+       "vol": [
+        {
+         "id": "BSTR-V04",
+         "ket": "Pelat 18×10 m",
+         "kind": "pl",
+         "n": 1,
+         "p": 18,
+         "l": 10
+        }
+       ]
+      }
+     ],
+     "notes": {},
+     "sched": {},
+     "prog": {},
+     "act": {},
+     "hasModel": false
+    },
+    "R-B-ARS": {
+     "id": "BETA-S2-MULTI",
+     "info": {
+      "schema": 7,
+      "name": "[SINTETIS] Multi gedung A+B - 6 RAB",
+      "lokasi": "Lokasi sintetis",
+      "tahun": 2026,
+      "pemilik": "SINTETIS - bukan data pelanggan",
+      "sumberHarga": "Data simulasi beta MC4 - bukan harga pasar",
+      "acuan": "Beta pack BETA_PLAN (MC4)",
+      "overhead": 5,
+      "profit": 10,
+      "ppn": 11,
+      "durasi": 28,
+      "minggu": 0,
+      "luas": 0,
+      "lantai": 2
+     },
+     "items": [
+      {
+       "id": "BARS-G001",
+       "level": 0,
+       "type": "group",
+       "name": "PEKERJAAN ARSITEKTUR GEDUNG B"
+      },
+      {
+       "id": "BARS-I002",
+       "level": 1,
+       "type": "item",
+       "name": "Pasangan dinding gudang",
+       "unit": "m2",
+       "ahsp": "D.01",
+       "vol": [
+        {
+         "id": "BARS-V01",
+         "ket": "Dinding 80×4",
+         "kind": "pl",
+         "n": 1,
+         "p": 80,
+         "l": 4
+        }
+       ]
+      },
+      {
+       "id": "BARS-I003",
+       "level": 1,
+       "type": "item",
+       "name": "Pengecatan dinding eksterior",
+       "unit": "m2",
+       "ahsp": "C.02",
+       "vol": [
+        {
+         "id": "BARS-V02",
+         "ket": "Luas cat",
+         "kind": "p",
+         "n": 1,
+         "p": 320
+        }
+       ]
+      },
+      {
+       "id": "BARS-I004",
+       "level": 1,
+       "type": "item",
+       "name": "Pasangan lantai keramik",
+       "unit": "m2",
+       "ahsp": "F.02",
+       "vol": [
+        {
+         "id": "BARS-V03",
+         "ket": "Lantai",
+         "kind": "pl",
+         "n": 1,
+         "p": 18,
+         "l": 10
+        }
+       ]
+      }
+     ],
+     "notes": {},
+     "sched": {},
+     "prog": {},
+     "act": {},
+     "hasModel": false
+    },
+    "R-B-MEP": {
+     "id": "BETA-S2-MULTI",
+     "info": {
+      "schema": 7,
+      "name": "[SINTETIS] Multi gedung A+B - 6 RAB",
+      "lokasi": "Lokasi sintetis",
+      "tahun": 2026,
+      "pemilik": "SINTETIS - bukan data pelanggan",
+      "sumberHarga": "Data simulasi beta MC4 - bukan harga pasar",
+      "acuan": "Beta pack BETA_PLAN (MC4)",
+      "overhead": 5,
+      "profit": 10,
+      "ppn": 11,
+      "durasi": 28,
+      "minggu": 0,
+      "luas": 0,
+      "lantai": 2
+     },
+     "items": [
+      {
+       "id": "BMEP-G001",
+       "level": 0,
+       "type": "group",
+       "name": "PEKERJAAN MEP GEDUNG B"
+      },
+      {
+       "id": "BMEP-I002",
+       "level": 1,
+       "type": "item",
+       "name": "Pemasangan lampu LED",
+       "unit": "unit",
+       "ahsp": "E.03",
+       "qty": 12
+      },
+      {
+       "id": "BMEP-I003",
+       "level": 1,
+       "type": "item",
+       "name": "Instalasi pipa air kotor",
+       "unit": "m'",
+       "ahsp": "M.02",
+       "vol": [
+        {
+         "id": "BMEP-V01",
+         "ket": "Panjang pipa",
+         "kind": "p",
+         "n": 1,
+         "p": 40
+        }
+       ]
+      },
+      {
+       "id": "BMEP-I004",
+       "level": 1,
+       "type": "item",
+       "name": "Instalasi pipa refrigerant",
+       "unit": "m'",
+       "ahsp": "H.02",
+       "vol": [
+        {
+         "id": "BMEP-V02",
+         "ket": "Panjang pipa",
+         "kind": "p",
+         "n": 1,
+         "p": 25
+        }
+       ]
+      }
+     ],
+     "notes": {},
+     "sched": {},
+     "prog": {},
+     "act": {},
+     "hasModel": false
+    }
+   }
+  }
+ }
+}

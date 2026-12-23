@@ -1,0 +1,96 @@
+name: CI sintetis
+
+# Pipeline sintetis cepat: tanpa aset privat, tanpa kredensial, tanpa browser.
+# Padanan lokal: scripts/run-ci.ps1 -Mode fast
+# Uji native Windows: .github/workflows/windows-native.yml
+# Gerbang rilis lengkap: RELEASE-CHECKLIST.md
+on:
+  push:
+    branches:
+      - main
+      - 'mc4/**'
+    paths-ignore:
+      - '**/*.md'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-sintetis-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: '26'
+
+jobs:
+  sintetis:
+    name: Sintetis (Ubuntu, Node 26)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: app/next/package-lock.json
+
+      - name: Pasang dependensi terkunci
+        working-directory: app/next
+        run: npm ci
+
+      - name: Typecheck
+        working-directory: app/next
+        run: npm run typecheck
+
+      - name: Lint
+        working-directory: app/next
+        run: npm run lint
+
+      - name: Tes domain
+        working-directory: app/next
+        run: npm run test:domain
+
+      - name: Tes lisensi (R2)
+        working-directory: app/next
+        run: npm run test:lisensi
+
+      - name: P9 (mode penerimaan)
+        run: node P9/run.mjs
+
+      - name: Bundel R2 (payload shell desktop)
+        working-directory: app/next
+        run: npm run bundle:r2
+
+      - name: Bundel desktop
+        working-directory: app/next
+        run: npm run bundle:desktop
+
+      - name: Hash artefak bundel
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            find app/studio/dist-desktop app/next/dist-desktop -type f -print0 \
+              | sort -z \
+              | xargs -0 sha256sum
+          } > bundle-sha256.txt
+          cat bundle-sha256.txt
+
+      - name: Simpan artefak bundel
+        uses: actions/upload-artifact@v4
+        with:
+          name: bundel-sintetis-${{ github.sha }}
+          path: |
+            bundle-sha256.txt
+            app/studio/dist-desktop
+            app/next/dist-desktop
+          if-no-files-found: error
+          retention-days: 14

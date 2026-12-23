@@ -1,0 +1,7506 @@
+{
+ "app": "Titik Rancang Estimator NEXT",
+ "schema": 6,
+ "exportedAt": "2026-12-19T00:00:00.000Z",
+ "generator": "beta-fixture-generator (MC4 BETA_PLAN)",
+ "note": "Proyek SINTETIS untuk beta - bukan data pelanggan (skema 6)",
+ "project": {
+  "id": "BETA-S4-PROYEK-BESAR",
+  "info": {
+   "schema": 6,
+   "name": "[SINTETIS] Proyek besar 750 pekerjaan",
+   "lokasi": "Sintetis - skala besar",
+   "tahun": 2026,
+   "pemilik": "SINTETIS - bukan data pelanggan",
+   "sumberHarga": "Data simulasi beta MC4 - bukan harga pasar",
+   "acuan": "Beta pack BETA_PLAN (MC4)",
+   "overhead": 5,
+   "profit": 10,
+   "ppn": 11,
+   "durasi": 180,
+   "minggu": 0,
+   "luas": 0,
+   "lantai": 5
+  },
+  "items": [
+   {
+    "id": "BIG-00001",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN BESAR 01"
+   },
+   {
+    "id": "BIG-00002",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 1 - bervolume",
+    "unit": "m3",
+    "price": 368791,
+    "vol": [
+     {
+      "id": "BIG-V0001",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 2,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00003",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 2",
+    "unit": "m2",
+    "qty": 2.75,
+    "price": 933966
+   },
+   {
+    "id": "BIG-00004",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 3",
+    "unit": "kg",
+    "qty": 6.25,
+    "price": 656461
+   },
+   {
+    "id": "BIG-00005",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 4",
+    "unit": "m'",
+    "qty": 2,
+    "price": 1107023
+   },
+   {
+    "id": "BIG-00006",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 5",
+    "unit": "m3",
+    "qty": 7.5,
+    "price": 277983
+   },
+   {
+    "id": "BIG-00007",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 6",
+    "unit": "m2",
+    "qty": 16.25,
+    "price": 258802
+   },
+   {
+    "id": "BIG-00008",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 7",
+    "unit": "kg",
+    "qty": 3,
+    "price": 505216
+   },
+   {
+    "id": "BIG-00009",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 8",
+    "unit": "m'",
+    "qty": 26.25,
+    "price": 2287799
+   },
+   {
+    "id": "BIG-00010",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 9",
+    "unit": "m3",
+    "qty": 22.75,
+    "price": 426901
+   },
+   {
+    "id": "BIG-00011",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 10",
+    "unit": "m2",
+    "qty": 15.75,
+    "price": 485729
+   },
+   {
+    "id": "BIG-00012",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 11 - bervolume",
+    "unit": "kg",
+    "price": 2151929,
+    "vol": [
+     {
+      "id": "BIG-V0011",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 3,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00013",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 12",
+    "unit": "m'",
+    "qty": 23.25,
+    "price": 1140412
+   },
+   {
+    "id": "BIG-00014",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 13",
+    "unit": "m3",
+    "qty": 29,
+    "price": 1146204
+   },
+   {
+    "id": "BIG-00015",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 14",
+    "unit": "m2",
+    "qty": 15.25,
+    "price": 1915994
+   },
+   {
+    "id": "BIG-00016",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 15",
+    "unit": "kg",
+    "qty": 3,
+    "price": 1940610
+   },
+   {
+    "id": "BIG-00017",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 16",
+    "unit": "m'",
+    "qty": 27.25,
+    "price": 348020
+   },
+   {
+    "id": "BIG-00018",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 17",
+    "unit": "m3",
+    "qty": 9,
+    "price": 1647553
+   },
+   {
+    "id": "BIG-00019",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 18",
+    "unit": "m2",
+    "qty": 6.75,
+    "price": 390840
+   },
+   {
+    "id": "BIG-00020",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 19",
+    "unit": "kg",
+    "qty": 25.25,
+    "price": 1923619
+   },
+   {
+    "id": "BIG-00021",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 20",
+    "unit": "m'",
+    "qty": 6.25,
+    "price": 2354868
+   },
+   {
+    "id": "BIG-00022",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 21 - bervolume",
+    "unit": "m3",
+    "price": 215804,
+    "vol": [
+     {
+      "id": "BIG-V0021",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 4,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00023",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 22",
+    "unit": "m2",
+    "qty": 22.25,
+    "price": 571182
+   },
+   {
+    "id": "BIG-00024",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 23",
+    "unit": "kg",
+    "qty": 20,
+    "price": 528855
+   },
+   {
+    "id": "BIG-00025",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 24",
+    "unit": "m'",
+    "qty": 24.25,
+    "price": 1720968
+   },
+   {
+    "id": "BIG-00026",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 25",
+    "unit": "m3",
+    "qty": 4.25,
+    "price": 551194
+   },
+   {
+    "id": "BIG-00027",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 26",
+    "unit": "m2",
+    "qty": 24.25,
+    "price": 567304
+   },
+   {
+    "id": "BIG-00028",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 27",
+    "unit": "kg",
+    "qty": 10.25,
+    "price": 1376940
+   },
+   {
+    "id": "BIG-00029",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 28",
+    "unit": "m'",
+    "qty": 24.75,
+    "price": 1626795
+   },
+   {
+    "id": "BIG-00030",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 29",
+    "unit": "m3",
+    "qty": 4.75,
+    "price": 261527
+   },
+   {
+    "id": "BIG-00031",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 30",
+    "unit": "m2",
+    "qty": 14.75,
+    "price": 718543
+   },
+   {
+    "id": "BIG-00032",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 31 - bervolume",
+    "unit": "kg",
+    "price": 1848408,
+    "vol": [
+     {
+      "id": "BIG-V0031",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 5,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00033",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 32",
+    "unit": "m'",
+    "qty": 11.75,
+    "price": 1727968
+   },
+   {
+    "id": "BIG-00034",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 33",
+    "unit": "m3",
+    "qty": 28.75,
+    "price": 2304363
+   },
+   {
+    "id": "BIG-00035",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 34",
+    "unit": "m2",
+    "qty": 6.5,
+    "price": 522972
+   },
+   {
+    "id": "BIG-00036",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 35",
+    "unit": "kg",
+    "qty": 15.5,
+    "price": 2200893
+   },
+   {
+    "id": "BIG-00037",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 36",
+    "unit": "m'",
+    "qty": 3.25,
+    "price": 559941
+   },
+   {
+    "id": "BIG-00038",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 37",
+    "unit": "m3",
+    "qty": 13.5,
+    "price": 1379208
+   },
+   {
+    "id": "BIG-00039",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 38",
+    "unit": "m2",
+    "qty": 29.5,
+    "price": 517097
+   },
+   {
+    "id": "BIG-00040",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 39",
+    "unit": "kg",
+    "qty": 20.25,
+    "price": 1636316
+   },
+   {
+    "id": "BIG-00041",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 40",
+    "unit": "m'",
+    "qty": 19.75,
+    "price": 492689
+   },
+   {
+    "id": "BIG-00042",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 41 - bervolume",
+    "unit": "m3",
+    "price": 469696,
+    "vol": [
+     {
+      "id": "BIG-V0041",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 6,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00043",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 42",
+    "unit": "m2",
+    "qty": 1.25,
+    "price": 1905535
+   },
+   {
+    "id": "BIG-00044",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 43",
+    "unit": "kg",
+    "qty": 5.5,
+    "price": 518073
+   },
+   {
+    "id": "BIG-00045",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 44",
+    "unit": "m'",
+    "qty": 26.5,
+    "price": 835397
+   },
+   {
+    "id": "BIG-00046",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 45",
+    "unit": "m3",
+    "qty": 22.25,
+    "price": 2335781
+   },
+   {
+    "id": "BIG-00047",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 46",
+    "unit": "m2",
+    "qty": 22.5,
+    "price": 1540710
+   },
+   {
+    "id": "BIG-00048",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 47",
+    "unit": "kg",
+    "qty": 13.75,
+    "price": 1538222
+   },
+   {
+    "id": "BIG-00049",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 48",
+    "unit": "m'",
+    "qty": 2.75,
+    "price": 691146
+   },
+   {
+    "id": "BIG-00050",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 49",
+    "unit": "m3",
+    "qty": 18.75,
+    "price": 2355921
+   },
+   {
+    "id": "BIG-00051",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 50",
+    "unit": "m2",
+    "qty": 25,
+    "price": 1452531
+   },
+   {
+    "id": "BIG-00052",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 51 - bervolume",
+    "unit": "kg",
+    "price": 234670,
+    "vol": [
+     {
+      "id": "BIG-V0051",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 7,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00053",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 52",
+    "unit": "m'",
+    "qty": 19.75,
+    "price": 1961599
+   },
+   {
+    "id": "BIG-00054",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 53",
+    "unit": "m3",
+    "qty": 4,
+    "price": 1919269
+   },
+   {
+    "id": "BIG-00055",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 54",
+    "unit": "m2",
+    "qty": 28,
+    "price": 1728089
+   },
+   {
+    "id": "BIG-00056",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 55",
+    "unit": "kg",
+    "qty": 4.25,
+    "price": 858361
+   },
+   {
+    "id": "BIG-00057",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 56",
+    "unit": "m'",
+    "qty": 0.75,
+    "price": 501693
+   },
+   {
+    "id": "BIG-00058",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 57",
+    "unit": "m3",
+    "qty": 19.5,
+    "price": 1567858
+   },
+   {
+    "id": "BIG-00059",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 58",
+    "unit": "m2",
+    "qty": 12.5,
+    "price": 741339
+   },
+   {
+    "id": "BIG-00060",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 59",
+    "unit": "kg",
+    "qty": 18.75,
+    "price": 2390465
+   },
+   {
+    "id": "BIG-00061",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 60",
+    "unit": "m'",
+    "qty": 27,
+    "price": 1424324
+   },
+   {
+    "id": "BIG-00062",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 61 - bervolume",
+    "unit": "m3",
+    "price": 288791,
+    "vol": [
+     {
+      "id": "BIG-V0061",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 8,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00063",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 62",
+    "unit": "m2",
+    "qty": 18.25,
+    "price": 332789
+   },
+   {
+    "id": "BIG-00064",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 63",
+    "unit": "kg",
+    "qty": 9.75,
+    "price": 309563
+   },
+   {
+    "id": "BIG-00065",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 64",
+    "unit": "m'",
+    "qty": 26.75,
+    "price": 955034
+   },
+   {
+    "id": "BIG-00066",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 65",
+    "unit": "m3",
+    "qty": 18.75,
+    "price": 956424
+   },
+   {
+    "id": "BIG-00067",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 66",
+    "unit": "m2",
+    "qty": 5.75,
+    "price": 1539185
+   },
+   {
+    "id": "BIG-00068",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 67",
+    "unit": "kg",
+    "qty": 24.25,
+    "price": 1708835
+   },
+   {
+    "id": "BIG-00069",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 68",
+    "unit": "m'",
+    "qty": 10.5,
+    "price": 2036696
+   },
+   {
+    "id": "BIG-00070",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 69",
+    "unit": "m3",
+    "qty": 6.5,
+    "price": 324560
+   },
+   {
+    "id": "BIG-00071",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 70",
+    "unit": "m2",
+    "qty": 2.5,
+    "price": 473203
+   },
+   {
+    "id": "BIG-00072",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 71 - bervolume",
+    "unit": "kg",
+    "price": 963251,
+    "vol": [
+     {
+      "id": "BIG-V0071",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 9,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00073",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 72",
+    "unit": "m'",
+    "qty": 17.75,
+    "price": 1284210
+   },
+   {
+    "id": "BIG-00074",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 73",
+    "unit": "m3",
+    "qty": 27.75,
+    "price": 1968628
+   },
+   {
+    "id": "BIG-00075",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 74",
+    "unit": "m2",
+    "qty": 13.75,
+    "price": 1153134
+   },
+   {
+    "id": "BIG-00076",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 75",
+    "unit": "kg",
+    "qty": 28.25,
+    "price": 2346751
+   },
+   {
+    "id": "BIG-00077",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 76",
+    "unit": "m'",
+    "qty": 11.25,
+    "price": 89181
+   },
+   {
+    "id": "BIG-00078",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 77",
+    "unit": "m3",
+    "qty": 2.75,
+    "price": 1777881
+   },
+   {
+    "id": "BIG-00079",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 78",
+    "unit": "m2",
+    "qty": 7,
+    "price": 2082572
+   },
+   {
+    "id": "BIG-00080",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 79",
+    "unit": "kg",
+    "qty": 18.25,
+    "price": 799442
+   },
+   {
+    "id": "BIG-00081",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 80",
+    "unit": "m'",
+    "qty": 22.75,
+    "price": 1474612
+   },
+   {
+    "id": "BIG-00082",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 81 - bervolume",
+    "unit": "m3",
+    "price": 1197574,
+    "vol": [
+     {
+      "id": "BIG-V0081",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 10,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00083",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 82",
+    "unit": "m2",
+    "qty": 21.75,
+    "price": 2180101
+   },
+   {
+    "id": "BIG-00084",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 83",
+    "unit": "kg",
+    "qty": 14.75,
+    "price": 2444777
+   },
+   {
+    "id": "BIG-00085",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 84",
+    "unit": "m'",
+    "qty": 6.75,
+    "price": 2299589
+   },
+   {
+    "id": "BIG-00086",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 85",
+    "unit": "m3",
+    "qty": 2.75,
+    "price": 221155
+   },
+   {
+    "id": "BIG-00087",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 86",
+    "unit": "m2",
+    "qty": 23.25,
+    "price": 2058980
+   },
+   {
+    "id": "BIG-00088",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 87",
+    "unit": "kg",
+    "qty": 10,
+    "price": 856747
+   },
+   {
+    "id": "BIG-00089",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 88",
+    "unit": "m'",
+    "qty": 3.5,
+    "price": 2413971
+   },
+   {
+    "id": "BIG-00090",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 89",
+    "unit": "m3",
+    "qty": 19.75,
+    "price": 1332456
+   },
+   {
+    "id": "BIG-00091",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 90",
+    "unit": "m2",
+    "qty": 0.5,
+    "price": 656839
+   },
+   {
+    "id": "BIG-00092",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 91 - bervolume",
+    "unit": "kg",
+    "price": 277070,
+    "vol": [
+     {
+      "id": "BIG-V0091",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 2,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00093",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 92",
+    "unit": "m'",
+    "qty": 12,
+    "price": 1963074
+   },
+   {
+    "id": "BIG-00094",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 93",
+    "unit": "m3",
+    "qty": 4.5,
+    "price": 397876
+   },
+   {
+    "id": "BIG-00095",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 94",
+    "unit": "m2",
+    "qty": 18.5,
+    "price": 1615354
+   },
+   {
+    "id": "BIG-00096",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN BESAR 02"
+   },
+   {
+    "id": "BIG-00097",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 95",
+    "unit": "kg",
+    "qty": 13.75,
+    "price": 1782372
+   },
+   {
+    "id": "BIG-00098",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 96",
+    "unit": "m'",
+    "qty": 22.5,
+    "price": 1242362
+   },
+   {
+    "id": "BIG-00099",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 97",
+    "unit": "m3",
+    "qty": 28.5,
+    "price": 508568
+   },
+   {
+    "id": "BIG-00100",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 98",
+    "unit": "m2",
+    "qty": 6,
+    "price": 609947
+   },
+   {
+    "id": "BIG-00101",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 99",
+    "unit": "kg",
+    "qty": 9.75,
+    "price": 401381
+   },
+   {
+    "id": "BIG-00102",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 100",
+    "unit": "m'",
+    "qty": 27.75,
+    "price": 702133
+   },
+   {
+    "id": "BIG-00103",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 101 - bervolume",
+    "unit": "m3",
+    "price": 772630,
+    "vol": [
+     {
+      "id": "BIG-V0101",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 3,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00104",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 102",
+    "unit": "m2",
+    "qty": 4.75,
+    "price": 1629465
+   },
+   {
+    "id": "BIG-00105",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 103",
+    "unit": "kg",
+    "qty": 26.25,
+    "price": 382113
+   },
+   {
+    "id": "BIG-00106",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 104",
+    "unit": "m'",
+    "qty": 13.5,
+    "price": 1102205
+   },
+   {
+    "id": "BIG-00107",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 105",
+    "unit": "m3",
+    "qty": 27.5,
+    "price": 857291
+   },
+   {
+    "id": "BIG-00108",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 106",
+    "unit": "m2",
+    "qty": 8,
+    "price": 2205870
+   },
+   {
+    "id": "BIG-00109",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 107",
+    "unit": "kg",
+    "qty": 18.5,
+    "price": 609057
+   },
+   {
+    "id": "BIG-00110",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 108",
+    "unit": "m'",
+    "qty": 19.75,
+    "price": 1416607
+   },
+   {
+    "id": "BIG-00111",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 109",
+    "unit": "m3",
+    "qty": 4.75,
+    "price": 2081099
+   },
+   {
+    "id": "BIG-00112",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 110",
+    "unit": "m2",
+    "qty": 17.5,
+    "price": 393927
+   },
+   {
+    "id": "BIG-00113",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 111 - bervolume",
+    "unit": "kg",
+    "price": 570364,
+    "vol": [
+     {
+      "id": "BIG-V0111",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 4,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00114",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 112",
+    "unit": "m'",
+    "qty": 29.75,
+    "price": 1688264
+   },
+   {
+    "id": "BIG-00115",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 113",
+    "unit": "m3",
+    "qty": 28,
+    "price": 256106
+   },
+   {
+    "id": "BIG-00116",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 114",
+    "unit": "m2",
+    "qty": 20.75,
+    "price": 1900892
+   },
+   {
+    "id": "BIG-00117",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 115",
+    "unit": "kg",
+    "qty": 29,
+    "price": 475035
+   },
+   {
+    "id": "BIG-00118",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 116",
+    "unit": "m'",
+    "qty": 19.25,
+    "price": 1233683
+   },
+   {
+    "id": "BIG-00119",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 117",
+    "unit": "m3",
+    "qty": 8.75,
+    "price": 1480058
+   },
+   {
+    "id": "BIG-00120",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 118",
+    "unit": "m2",
+    "qty": 6.5,
+    "price": 966199
+   },
+   {
+    "id": "BIG-00121",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 119",
+    "unit": "kg",
+    "qty": 15.25,
+    "price": 320109
+   },
+   {
+    "id": "BIG-00122",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 120",
+    "unit": "m'",
+    "qty": 14.75,
+    "price": 1797644
+   },
+   {
+    "id": "BIG-00123",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 121 - bervolume",
+    "unit": "m3",
+    "price": 878582,
+    "vol": [
+     {
+      "id": "BIG-V0121",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 5,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00124",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 122",
+    "unit": "m2",
+    "qty": 21.25,
+    "price": 2191146
+   },
+   {
+    "id": "BIG-00125",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 123",
+    "unit": "kg",
+    "qty": 23.75,
+    "price": 307849
+   },
+   {
+    "id": "BIG-00126",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 124",
+    "unit": "m'",
+    "qty": 11.5,
+    "price": 1257887
+   },
+   {
+    "id": "BIG-00127",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 125",
+    "unit": "m3",
+    "qty": 15.25,
+    "price": 1097375
+   },
+   {
+    "id": "BIG-00128",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 126",
+    "unit": "m2",
+    "qty": 23.5,
+    "price": 1718583
+   },
+   {
+    "id": "BIG-00129",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 127",
+    "unit": "kg",
+    "qty": 8,
+    "price": 212929
+   },
+   {
+    "id": "BIG-00130",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 128",
+    "unit": "m'",
+    "qty": 20.5,
+    "price": 1879797
+   },
+   {
+    "id": "BIG-00131",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 129",
+    "unit": "m3",
+    "qty": 17.5,
+    "price": 944387
+   },
+   {
+    "id": "BIG-00132",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 130",
+    "unit": "m2",
+    "qty": 19,
+    "price": 2162604
+   },
+   {
+    "id": "BIG-00133",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 131 - bervolume",
+    "unit": "kg",
+    "price": 99625,
+    "vol": [
+     {
+      "id": "BIG-V0131",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 6,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00134",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 132",
+    "unit": "m'",
+    "qty": 5.25,
+    "price": 1921094
+   },
+   {
+    "id": "BIG-00135",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 133",
+    "unit": "m3",
+    "qty": 27.5,
+    "price": 2182013
+   },
+   {
+    "id": "BIG-00136",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 134",
+    "unit": "m2",
+    "qty": 23,
+    "price": 1288226
+   },
+   {
+    "id": "BIG-00137",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 135",
+    "unit": "kg",
+    "qty": 1,
+    "price": 2388997
+   },
+   {
+    "id": "BIG-00138",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 136",
+    "unit": "m'",
+    "qty": 7.5,
+    "price": 1786518
+   },
+   {
+    "id": "BIG-00139",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 137",
+    "unit": "m3",
+    "qty": 11.75,
+    "price": 869279
+   },
+   {
+    "id": "BIG-00140",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 138",
+    "unit": "m2",
+    "qty": 5.25,
+    "price": 2441085
+   },
+   {
+    "id": "BIG-00141",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 139",
+    "unit": "kg",
+    "qty": 14.75,
+    "price": 876083
+   },
+   {
+    "id": "BIG-00142",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 140",
+    "unit": "m'",
+    "qty": 12.5,
+    "price": 732519
+   },
+   {
+    "id": "BIG-00143",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 141 - bervolume",
+    "unit": "m3",
+    "price": 1654028,
+    "vol": [
+     {
+      "id": "BIG-V0141",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 7,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00144",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 142",
+    "unit": "m2",
+    "qty": 21,
+    "price": 1127117
+   },
+   {
+    "id": "BIG-00145",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 143",
+    "unit": "kg",
+    "qty": 9.25,
+    "price": 2297081
+   },
+   {
+    "id": "BIG-00146",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 144",
+    "unit": "m'",
+    "qty": 3.5,
+    "price": 921944
+   },
+   {
+    "id": "BIG-00147",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 145",
+    "unit": "m3",
+    "qty": 7,
+    "price": 2215111
+   },
+   {
+    "id": "BIG-00148",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 146",
+    "unit": "m2",
+    "qty": 23,
+    "price": 542250
+   },
+   {
+    "id": "BIG-00149",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 147",
+    "unit": "kg",
+    "qty": 18,
+    "price": 1246538
+   },
+   {
+    "id": "BIG-00150",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 148",
+    "unit": "m'",
+    "qty": 27,
+    "price": 2028723
+   },
+   {
+    "id": "BIG-00151",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 149",
+    "unit": "m3",
+    "qty": 27.75,
+    "price": 654570
+   },
+   {
+    "id": "BIG-00152",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 150",
+    "unit": "m2",
+    "qty": 13.75,
+    "price": 852089
+   },
+   {
+    "id": "BIG-00153",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 151 - bervolume",
+    "unit": "kg",
+    "price": 2044540,
+    "vol": [
+     {
+      "id": "BIG-V0151",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 8,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00154",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 152",
+    "unit": "m'",
+    "qty": 23.75,
+    "price": 792557
+   },
+   {
+    "id": "BIG-00155",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 153",
+    "unit": "m3",
+    "qty": 23.5,
+    "price": 1839830
+   },
+   {
+    "id": "BIG-00156",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 154",
+    "unit": "m2",
+    "qty": 25,
+    "price": 621605
+   },
+   {
+    "id": "BIG-00157",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 155",
+    "unit": "kg",
+    "qty": 8,
+    "price": 1153896
+   },
+   {
+    "id": "BIG-00158",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 156",
+    "unit": "m'",
+    "qty": 4.5,
+    "price": 323608
+   },
+   {
+    "id": "BIG-00159",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 157",
+    "unit": "m3",
+    "qty": 10.25,
+    "price": 1095882
+   },
+   {
+    "id": "BIG-00160",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 158",
+    "unit": "m2",
+    "qty": 18.5,
+    "price": 794820
+   },
+   {
+    "id": "BIG-00161",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 159",
+    "unit": "kg",
+    "qty": 2.5,
+    "price": 2147329
+   },
+   {
+    "id": "BIG-00162",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 160",
+    "unit": "m'",
+    "qty": 19.5,
+    "price": 357183
+   },
+   {
+    "id": "BIG-00163",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 161 - bervolume",
+    "unit": "m3",
+    "price": 447476,
+    "vol": [
+     {
+      "id": "BIG-V0161",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 9,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00164",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 162",
+    "unit": "m2",
+    "qty": 5,
+    "price": 1624498
+   },
+   {
+    "id": "BIG-00165",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 163",
+    "unit": "kg",
+    "qty": 5.5,
+    "price": 824660
+   },
+   {
+    "id": "BIG-00166",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 164",
+    "unit": "m'",
+    "qty": 22.25,
+    "price": 2058424
+   },
+   {
+    "id": "BIG-00167",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 165",
+    "unit": "m3",
+    "qty": 6.5,
+    "price": 2211303
+   },
+   {
+    "id": "BIG-00168",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 166",
+    "unit": "m2",
+    "qty": 22.25,
+    "price": 2151831
+   },
+   {
+    "id": "BIG-00169",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 167",
+    "unit": "kg",
+    "qty": 19.75,
+    "price": 479997
+   },
+   {
+    "id": "BIG-00170",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 168",
+    "unit": "m'",
+    "qty": 8.25,
+    "price": 976992
+   },
+   {
+    "id": "BIG-00171",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 169",
+    "unit": "m3",
+    "qty": 2,
+    "price": 1538184
+   },
+   {
+    "id": "BIG-00172",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 170",
+    "unit": "m2",
+    "qty": 5,
+    "price": 2236123
+   },
+   {
+    "id": "BIG-00173",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 171 - bervolume",
+    "unit": "kg",
+    "price": 2118924,
+    "vol": [
+     {
+      "id": "BIG-V0171",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 10,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00174",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 172",
+    "unit": "m'",
+    "qty": 17.25,
+    "price": 1751760
+   },
+   {
+    "id": "BIG-00175",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 173",
+    "unit": "m3",
+    "qty": 4.25,
+    "price": 1905262
+   },
+   {
+    "id": "BIG-00176",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 174",
+    "unit": "m2",
+    "qty": 20.75,
+    "price": 2334486
+   },
+   {
+    "id": "BIG-00177",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 175",
+    "unit": "kg",
+    "qty": 15.5,
+    "price": 825687
+   },
+   {
+    "id": "BIG-00178",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 176",
+    "unit": "m'",
+    "qty": 21.75,
+    "price": 1765497
+   },
+   {
+    "id": "BIG-00179",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 177",
+    "unit": "m3",
+    "qty": 27.5,
+    "price": 758183
+   },
+   {
+    "id": "BIG-00180",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 178",
+    "unit": "m2",
+    "qty": 7,
+    "price": 1031517
+   },
+   {
+    "id": "BIG-00181",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 179",
+    "unit": "kg",
+    "qty": 22.5,
+    "price": 280379
+   },
+   {
+    "id": "BIG-00182",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 180",
+    "unit": "m'",
+    "qty": 6.75,
+    "price": 1349553
+   },
+   {
+    "id": "BIG-00183",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 181 - bervolume",
+    "unit": "m3",
+    "price": 503286,
+    "vol": [
+     {
+      "id": "BIG-V0181",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 2,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00184",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 182",
+    "unit": "m2",
+    "qty": 28,
+    "price": 2318994
+   },
+   {
+    "id": "BIG-00185",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 183",
+    "unit": "kg",
+    "qty": 3.25,
+    "price": 2226132
+   },
+   {
+    "id": "BIG-00186",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 184",
+    "unit": "m'",
+    "qty": 27.5,
+    "price": 2138553
+   },
+   {
+    "id": "BIG-00187",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 185",
+    "unit": "m3",
+    "qty": 10,
+    "price": 1649792
+   },
+   {
+    "id": "BIG-00188",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 186",
+    "unit": "m2",
+    "qty": 30,
+    "price": 1425559
+   },
+   {
+    "id": "BIG-00189",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 187",
+    "unit": "kg",
+    "qty": 14.5,
+    "price": 2086305
+   },
+   {
+    "id": "BIG-00190",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 188",
+    "unit": "m'",
+    "qty": 7.5,
+    "price": 775081
+   },
+   {
+    "id": "BIG-00191",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN BESAR 03"
+   },
+   {
+    "id": "BIG-00192",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 189",
+    "unit": "m3",
+    "qty": 27.25,
+    "price": 2101992
+   },
+   {
+    "id": "BIG-00193",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 190",
+    "unit": "m2",
+    "qty": 26,
+    "price": 1996407
+   },
+   {
+    "id": "BIG-00194",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 191 - bervolume",
+    "unit": "kg",
+    "price": 331665,
+    "vol": [
+     {
+      "id": "BIG-V0191",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 3,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00195",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 192",
+    "unit": "m'",
+    "qty": 25.75,
+    "price": 1964364
+   },
+   {
+    "id": "BIG-00196",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 193",
+    "unit": "m3",
+    "qty": 19.25,
+    "price": 201429
+   },
+   {
+    "id": "BIG-00197",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 194",
+    "unit": "m2",
+    "qty": 21,
+    "price": 2222974
+   },
+   {
+    "id": "BIG-00198",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 195",
+    "unit": "kg",
+    "qty": 7.25,
+    "price": 797580
+   },
+   {
+    "id": "BIG-00199",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 196",
+    "unit": "m'",
+    "qty": 14,
+    "price": 478966
+   },
+   {
+    "id": "BIG-00200",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 197",
+    "unit": "m3",
+    "qty": 24.75,
+    "price": 1519093
+   },
+   {
+    "id": "BIG-00201",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 198",
+    "unit": "m2",
+    "qty": 4.25,
+    "price": 322622
+   },
+   {
+    "id": "BIG-00202",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 199",
+    "unit": "kg",
+    "qty": 4,
+    "price": 751207
+   },
+   {
+    "id": "BIG-00203",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 200",
+    "unit": "m'",
+    "qty": 1,
+    "price": 1713472
+   },
+   {
+    "id": "BIG-00204",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 201 - bervolume",
+    "unit": "m3",
+    "price": 597602,
+    "vol": [
+     {
+      "id": "BIG-V0201",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 4,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00205",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 202",
+    "unit": "m2",
+    "qty": 14,
+    "price": 168329
+   },
+   {
+    "id": "BIG-00206",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 203",
+    "unit": "kg",
+    "qty": 8.25,
+    "price": 1508674
+   },
+   {
+    "id": "BIG-00207",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 204",
+    "unit": "m'",
+    "qty": 9.25,
+    "price": 1589175
+   },
+   {
+    "id": "BIG-00208",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 205",
+    "unit": "m3",
+    "qty": 16.75,
+    "price": 2443395
+   },
+   {
+    "id": "BIG-00209",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 206",
+    "unit": "m2",
+    "qty": 28.25,
+    "price": 268377
+   },
+   {
+    "id": "BIG-00210",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 207",
+    "unit": "kg",
+    "qty": 24.25,
+    "price": 1202275
+   },
+   {
+    "id": "BIG-00211",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 208",
+    "unit": "m'",
+    "qty": 19.5,
+    "price": 208765
+   },
+   {
+    "id": "BIG-00212",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 209",
+    "unit": "m3",
+    "qty": 22.75,
+    "price": 2168915
+   },
+   {
+    "id": "BIG-00213",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 210",
+    "unit": "m2",
+    "qty": 18.75,
+    "price": 2096037
+   },
+   {
+    "id": "BIG-00214",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 211 - bervolume",
+    "unit": "kg",
+    "price": 897651,
+    "vol": [
+     {
+      "id": "BIG-V0211",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 5,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00215",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 212",
+    "unit": "m'",
+    "qty": 3.75,
+    "price": 1261018
+   },
+   {
+    "id": "BIG-00216",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 213",
+    "unit": "m3",
+    "qty": 13.75,
+    "price": 1984799
+   },
+   {
+    "id": "BIG-00217",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 214",
+    "unit": "m2",
+    "qty": 10,
+    "price": 1769257
+   },
+   {
+    "id": "BIG-00218",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 215",
+    "unit": "kg",
+    "qty": 9,
+    "price": 60982
+   },
+   {
+    "id": "BIG-00219",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 216",
+    "unit": "m'",
+    "qty": 30,
+    "price": 1975477
+   },
+   {
+    "id": "BIG-00220",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 217",
+    "unit": "m3",
+    "qty": 7.5,
+    "price": 742064
+   },
+   {
+    "id": "BIG-00221",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 218",
+    "unit": "m2",
+    "qty": 1.25,
+    "price": 1080353
+   },
+   {
+    "id": "BIG-00222",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 219",
+    "unit": "kg",
+    "qty": 25.75,
+    "price": 576169
+   },
+   {
+    "id": "BIG-00223",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 220",
+    "unit": "m'",
+    "qty": 14.25,
+    "price": 2427148
+   },
+   {
+    "id": "BIG-00224",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 221 - bervolume",
+    "unit": "m3",
+    "price": 1624297,
+    "vol": [
+     {
+      "id": "BIG-V0221",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 6,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00225",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 222",
+    "unit": "m2",
+    "qty": 16.25,
+    "price": 1875689
+   },
+   {
+    "id": "BIG-00226",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 223",
+    "unit": "kg",
+    "qty": 8.5,
+    "price": 112030
+   },
+   {
+    "id": "BIG-00227",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 224",
+    "unit": "m'",
+    "qty": 23,
+    "price": 591182
+   },
+   {
+    "id": "BIG-00228",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 225",
+    "unit": "m3",
+    "qty": 18.5,
+    "price": 1989839
+   },
+   {
+    "id": "BIG-00229",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 226",
+    "unit": "m2",
+    "qty": 12,
+    "price": 585375
+   },
+   {
+    "id": "BIG-00230",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 227",
+    "unit": "kg",
+    "qty": 28.25,
+    "price": 1239479
+   },
+   {
+    "id": "BIG-00231",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 228",
+    "unit": "m'",
+    "qty": 14,
+    "price": 1947564
+   },
+   {
+    "id": "BIG-00232",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 229",
+    "unit": "m3",
+    "qty": 1.25,
+    "price": 1363977
+   },
+   {
+    "id": "BIG-00233",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 230",
+    "unit": "m2",
+    "qty": 8.5,
+    "price": 2102944
+   },
+   {
+    "id": "BIG-00234",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 231 - bervolume",
+    "unit": "kg",
+    "price": 298719,
+    "vol": [
+     {
+      "id": "BIG-V0231",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 7,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00235",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 232",
+    "unit": "m'",
+    "qty": 9,
+    "price": 435800
+   },
+   {
+    "id": "BIG-00236",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 233",
+    "unit": "m3",
+    "qty": 3.25,
+    "price": 1181126
+   },
+   {
+    "id": "BIG-00237",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 234",
+    "unit": "m2",
+    "qty": 16,
+    "price": 215046
+   },
+   {
+    "id": "BIG-00238",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 235",
+    "unit": "kg",
+    "qty": 0.75,
+    "price": 1616426
+   },
+   {
+    "id": "BIG-00239",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 236",
+    "unit": "m'",
+    "qty": 1.5,
+    "price": 359606
+   },
+   {
+    "id": "BIG-00240",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 237",
+    "unit": "m3",
+    "qty": 20,
+    "price": 1077021
+   },
+   {
+    "id": "BIG-00241",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 238",
+    "unit": "m2",
+    "qty": 2.75,
+    "price": 1381136
+   },
+   {
+    "id": "BIG-00242",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 239",
+    "unit": "kg",
+    "qty": 19.25,
+    "price": 1872941
+   },
+   {
+    "id": "BIG-00243",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 240",
+    "unit": "m'",
+    "qty": 29,
+    "price": 2441594
+   },
+   {
+    "id": "BIG-00244",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 241 - bervolume",
+    "unit": "m3",
+    "price": 1330902,
+    "vol": [
+     {
+      "id": "BIG-V0241",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 8,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00245",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 242",
+    "unit": "m2",
+    "qty": 22,
+    "price": 663154
+   },
+   {
+    "id": "BIG-00246",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 243",
+    "unit": "kg",
+    "qty": 8.25,
+    "price": 2219450
+   },
+   {
+    "id": "BIG-00247",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 244",
+    "unit": "m'",
+    "qty": 10,
+    "price": 2027960
+   },
+   {
+    "id": "BIG-00248",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 245",
+    "unit": "m3",
+    "qty": 29.75,
+    "price": 1857703
+   },
+   {
+    "id": "BIG-00249",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 246",
+    "unit": "m2",
+    "qty": 18.25,
+    "price": 1005224
+   },
+   {
+    "id": "BIG-00250",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 247",
+    "unit": "kg",
+    "qty": 1,
+    "price": 145181
+   },
+   {
+    "id": "BIG-00251",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 248",
+    "unit": "m'",
+    "qty": 13.5,
+    "price": 1843171
+   },
+   {
+    "id": "BIG-00252",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 249",
+    "unit": "m3",
+    "qty": 11,
+    "price": 150238
+   },
+   {
+    "id": "BIG-00253",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 250",
+    "unit": "m2",
+    "qty": 2,
+    "price": 1463329
+   },
+   {
+    "id": "BIG-00254",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 251 - bervolume",
+    "unit": "kg",
+    "price": 1894583,
+    "vol": [
+     {
+      "id": "BIG-V0251",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 9,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00255",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 252",
+    "unit": "m'",
+    "qty": 27,
+    "price": 894654
+   },
+   {
+    "id": "BIG-00256",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 253",
+    "unit": "m3",
+    "qty": 14.25,
+    "price": 171391
+   },
+   {
+    "id": "BIG-00257",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 254",
+    "unit": "m2",
+    "qty": 26.5,
+    "price": 2385010
+   },
+   {
+    "id": "BIG-00258",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 255",
+    "unit": "kg",
+    "qty": 17,
+    "price": 234519
+   },
+   {
+    "id": "BIG-00259",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 256",
+    "unit": "m'",
+    "qty": 2.25,
+    "price": 327482
+   },
+   {
+    "id": "BIG-00260",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 257",
+    "unit": "m3",
+    "qty": 0.5,
+    "price": 996301
+   },
+   {
+    "id": "BIG-00261",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 258",
+    "unit": "m2",
+    "qty": 20.5,
+    "price": 1139044
+   },
+   {
+    "id": "BIG-00262",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 259",
+    "unit": "kg",
+    "qty": 23,
+    "price": 1571451
+   },
+   {
+    "id": "BIG-00263",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 260",
+    "unit": "m'",
+    "qty": 3.75,
+    "price": 2229062
+   },
+   {
+    "id": "BIG-00264",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 261 - bervolume",
+    "unit": "m3",
+    "price": 1204549,
+    "vol": [
+     {
+      "id": "BIG-V0261",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 10,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00265",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 262",
+    "unit": "m2",
+    "qty": 22,
+    "price": 2395140
+   },
+   {
+    "id": "BIG-00266",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 263",
+    "unit": "kg",
+    "qty": 14.25,
+    "price": 1618628
+   },
+   {
+    "id": "BIG-00267",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 264",
+    "unit": "m'",
+    "qty": 2.75,
+    "price": 1383821
+   },
+   {
+    "id": "BIG-00268",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 265",
+    "unit": "m3",
+    "qty": 4.75,
+    "price": 2222349
+   },
+   {
+    "id": "BIG-00269",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 266",
+    "unit": "m2",
+    "qty": 3.25,
+    "price": 2153618
+   },
+   {
+    "id": "BIG-00270",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 267",
+    "unit": "kg",
+    "qty": 19.5,
+    "price": 813275
+   },
+   {
+    "id": "BIG-00271",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 268",
+    "unit": "m'",
+    "qty": 14.25,
+    "price": 1177898
+   },
+   {
+    "id": "BIG-00272",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 269",
+    "unit": "m3",
+    "qty": 25.25,
+    "price": 1014733
+   },
+   {
+    "id": "BIG-00273",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 270",
+    "unit": "m2",
+    "qty": 30.5,
+    "price": 725104
+   },
+   {
+    "id": "BIG-00274",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 271 - bervolume",
+    "unit": "kg",
+    "price": 1883776,
+    "vol": [
+     {
+      "id": "BIG-V0271",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 2,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00275",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 272",
+    "unit": "m'",
+    "qty": 30.25,
+    "price": 853827
+   },
+   {
+    "id": "BIG-00276",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 273",
+    "unit": "m3",
+    "qty": 8.5,
+    "price": 927736
+   },
+   {
+    "id": "BIG-00277",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 274",
+    "unit": "m2",
+    "qty": 18,
+    "price": 1460213
+   },
+   {
+    "id": "BIG-00278",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 275",
+    "unit": "kg",
+    "qty": 18.25,
+    "price": 1566868
+   },
+   {
+    "id": "BIG-00279",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 276",
+    "unit": "m'",
+    "qty": 25,
+    "price": 2115224
+   },
+   {
+    "id": "BIG-00280",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 277",
+    "unit": "m3",
+    "qty": 5.5,
+    "price": 2280591
+   },
+   {
+    "id": "BIG-00281",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 278",
+    "unit": "m2",
+    "qty": 28.25,
+    "price": 2429236
+   },
+   {
+    "id": "BIG-00282",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 279",
+    "unit": "kg",
+    "qty": 24.25,
+    "price": 474823
+   },
+   {
+    "id": "BIG-00283",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 280",
+    "unit": "m'",
+    "qty": 27.25,
+    "price": 1481480
+   },
+   {
+    "id": "BIG-00284",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 281 - bervolume",
+    "unit": "m3",
+    "price": 1507909,
+    "vol": [
+     {
+      "id": "BIG-V0281",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 3,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00285",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 282",
+    "unit": "m2",
+    "qty": 13,
+    "price": 251832
+   },
+   {
+    "id": "BIG-00286",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN BESAR 04"
+   },
+   {
+    "id": "BIG-00287",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 283",
+    "unit": "kg",
+    "qty": 29.75,
+    "price": 2312639
+   },
+   {
+    "id": "BIG-00288",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 284",
+    "unit": "m'",
+    "qty": 24.25,
+    "price": 1992443
+   },
+   {
+    "id": "BIG-00289",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 285",
+    "unit": "m3",
+    "qty": 6.5,
+    "price": 1251869
+   },
+   {
+    "id": "BIG-00290",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 286",
+    "unit": "m2",
+    "qty": 12.5,
+    "price": 1276712
+   },
+   {
+    "id": "BIG-00291",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 287",
+    "unit": "kg",
+    "qty": 19.75,
+    "price": 2445225
+   },
+   {
+    "id": "BIG-00292",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 288",
+    "unit": "m'",
+    "qty": 22.5,
+    "price": 1063108
+   },
+   {
+    "id": "BIG-00293",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 289",
+    "unit": "m3",
+    "qty": 22.25,
+    "price": 204407
+   },
+   {
+    "id": "BIG-00294",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 290",
+    "unit": "m2",
+    "qty": 6,
+    "price": 1711327
+   },
+   {
+    "id": "BIG-00295",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 291 - bervolume",
+    "unit": "kg",
+    "price": 1814589,
+    "vol": [
+     {
+      "id": "BIG-V0291",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 4,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00296",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 292",
+    "unit": "m'",
+    "qty": 1,
+    "price": 88303
+   },
+   {
+    "id": "BIG-00297",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 293",
+    "unit": "m3",
+    "qty": 23.75,
+    "price": 1099403
+   },
+   {
+    "id": "BIG-00298",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 294",
+    "unit": "m2",
+    "qty": 9.5,
+    "price": 1501554
+   },
+   {
+    "id": "BIG-00299",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 295",
+    "unit": "kg",
+    "qty": 10.5,
+    "price": 607028
+   },
+   {
+    "id": "BIG-00300",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 296",
+    "unit": "m'",
+    "qty": 20.5,
+    "price": 2197379
+   },
+   {
+    "id": "BIG-00301",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 297",
+    "unit": "m3",
+    "qty": 23,
+    "price": 854866
+   },
+   {
+    "id": "BIG-00302",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 298",
+    "unit": "m2",
+    "qty": 4.5,
+    "price": 1561389
+   },
+   {
+    "id": "BIG-00303",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 299",
+    "unit": "kg",
+    "qty": 21,
+    "price": 470313
+   },
+   {
+    "id": "BIG-00304",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 300",
+    "unit": "m'",
+    "qty": 15,
+    "price": 558895
+   },
+   {
+    "id": "BIG-00305",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 301 - bervolume",
+    "unit": "m3",
+    "price": 1265124,
+    "vol": [
+     {
+      "id": "BIG-V0301",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 5,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00306",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 302",
+    "unit": "m2",
+    "qty": 25.25,
+    "price": 1152627
+   },
+   {
+    "id": "BIG-00307",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 303",
+    "unit": "kg",
+    "qty": 29,
+    "price": 880876
+   },
+   {
+    "id": "BIG-00308",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 304",
+    "unit": "m'",
+    "qty": 11,
+    "price": 435306
+   },
+   {
+    "id": "BIG-00309",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 305",
+    "unit": "m3",
+    "qty": 23.25,
+    "price": 1843013
+   },
+   {
+    "id": "BIG-00310",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 306",
+    "unit": "m2",
+    "qty": 15,
+    "price": 214555
+   },
+   {
+    "id": "BIG-00311",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 307",
+    "unit": "kg",
+    "qty": 11.5,
+    "price": 1661000
+   },
+   {
+    "id": "BIG-00312",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 308",
+    "unit": "m'",
+    "qty": 26,
+    "price": 587654
+   },
+   {
+    "id": "BIG-00313",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 309",
+    "unit": "m3",
+    "qty": 14.5,
+    "price": 1212058
+   },
+   {
+    "id": "BIG-00314",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 310",
+    "unit": "m2",
+    "qty": 23.5,
+    "price": 1843638
+   },
+   {
+    "id": "BIG-00315",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 311 - bervolume",
+    "unit": "kg",
+    "price": 2046004,
+    "vol": [
+     {
+      "id": "BIG-V0311",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 6,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00316",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 312",
+    "unit": "m'",
+    "qty": 8,
+    "price": 1230247
+   },
+   {
+    "id": "BIG-00317",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 313",
+    "unit": "m3",
+    "qty": 25,
+    "price": 2248670
+   },
+   {
+    "id": "BIG-00318",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 314",
+    "unit": "m2",
+    "qty": 21.5,
+    "price": 523206
+   },
+   {
+    "id": "BIG-00319",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 315",
+    "unit": "kg",
+    "qty": 25.5,
+    "price": 1101432
+   },
+   {
+    "id": "BIG-00320",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 316",
+    "unit": "m'",
+    "qty": 22.5,
+    "price": 135358
+   },
+   {
+    "id": "BIG-00321",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 317",
+    "unit": "m3",
+    "qty": 5.25,
+    "price": 1774323
+   },
+   {
+    "id": "BIG-00322",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 318",
+    "unit": "m2",
+    "qty": 26.25,
+    "price": 1703141
+   },
+   {
+    "id": "BIG-00323",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 319",
+    "unit": "kg",
+    "qty": 4,
+    "price": 1890241
+   },
+   {
+    "id": "BIG-00324",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 320",
+    "unit": "m'",
+    "qty": 30,
+    "price": 887903
+   },
+   {
+    "id": "BIG-00325",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 321 - bervolume",
+    "unit": "m3",
+    "price": 797752,
+    "vol": [
+     {
+      "id": "BIG-V0321",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 7,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00326",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 322",
+    "unit": "m2",
+    "qty": 26,
+    "price": 729566
+   },
+   {
+    "id": "BIG-00327",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 323",
+    "unit": "kg",
+    "qty": 29,
+    "price": 189987
+   },
+   {
+    "id": "BIG-00328",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 324",
+    "unit": "m'",
+    "qty": 2,
+    "price": 2090132
+   },
+   {
+    "id": "BIG-00329",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 325",
+    "unit": "m3",
+    "qty": 6,
+    "price": 1707132
+   },
+   {
+    "id": "BIG-00330",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 326",
+    "unit": "m2",
+    "qty": 2.75,
+    "price": 324531
+   },
+   {
+    "id": "BIG-00331",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 327",
+    "unit": "kg",
+    "qty": 4.25,
+    "price": 960012
+   },
+   {
+    "id": "BIG-00332",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 328",
+    "unit": "m'",
+    "qty": 17.75,
+    "price": 1116317
+   },
+   {
+    "id": "BIG-00333",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 329",
+    "unit": "m3",
+    "qty": 27,
+    "price": 2012270
+   },
+   {
+    "id": "BIG-00334",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 330",
+    "unit": "m2",
+    "qty": 27,
+    "price": 1815702
+   },
+   {
+    "id": "BIG-00335",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 331 - bervolume",
+    "unit": "kg",
+    "price": 158634,
+    "vol": [
+     {
+      "id": "BIG-V0331",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 8,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00336",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 332",
+    "unit": "m'",
+    "qty": 9.5,
+    "price": 417439
+   },
+   {
+    "id": "BIG-00337",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 333",
+    "unit": "m3",
+    "qty": 4.25,
+    "price": 1436790
+   },
+   {
+    "id": "BIG-00338",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 334",
+    "unit": "m2",
+    "qty": 28.5,
+    "price": 1316047
+   },
+   {
+    "id": "BIG-00339",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 335",
+    "unit": "kg",
+    "qty": 18.25,
+    "price": 1510333
+   },
+   {
+    "id": "BIG-00340",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 336",
+    "unit": "m'",
+    "qty": 26,
+    "price": 1975877
+   },
+   {
+    "id": "BIG-00341",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 337",
+    "unit": "m3",
+    "qty": 1.25,
+    "price": 760325
+   },
+   {
+    "id": "BIG-00342",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 338",
+    "unit": "m2",
+    "qty": 29.25,
+    "price": 453526
+   },
+   {
+    "id": "BIG-00343",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 339",
+    "unit": "kg",
+    "qty": 6.25,
+    "price": 1022938
+   },
+   {
+    "id": "BIG-00344",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 340",
+    "unit": "m'",
+    "qty": 27.75,
+    "price": 1910092
+   },
+   {
+    "id": "BIG-00345",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 341 - bervolume",
+    "unit": "m3",
+    "price": 2010698,
+    "vol": [
+     {
+      "id": "BIG-V0341",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 9,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00346",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 342",
+    "unit": "m2",
+    "qty": 24.75,
+    "price": 450775
+   },
+   {
+    "id": "BIG-00347",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 343",
+    "unit": "kg",
+    "qty": 23.75,
+    "price": 1654815
+   },
+   {
+    "id": "BIG-00348",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 344",
+    "unit": "m'",
+    "qty": 20.25,
+    "price": 2029317
+   },
+   {
+    "id": "BIG-00349",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 345",
+    "unit": "m3",
+    "qty": 3.25,
+    "price": 406115
+   },
+   {
+    "id": "BIG-00350",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 346",
+    "unit": "m2",
+    "qty": 23.5,
+    "price": 1154794
+   },
+   {
+    "id": "BIG-00351",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 347",
+    "unit": "kg",
+    "qty": 1,
+    "price": 532056
+   },
+   {
+    "id": "BIG-00352",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 348",
+    "unit": "m'",
+    "qty": 16.25,
+    "price": 2338244
+   },
+   {
+    "id": "BIG-00353",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 349",
+    "unit": "m3",
+    "qty": 25.5,
+    "price": 1647349
+   },
+   {
+    "id": "BIG-00354",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 350",
+    "unit": "m2",
+    "qty": 8.5,
+    "price": 216639
+   },
+   {
+    "id": "BIG-00355",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 351 - bervolume",
+    "unit": "kg",
+    "price": 1515663,
+    "vol": [
+     {
+      "id": "BIG-V0351",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 10,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00356",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 352",
+    "unit": "m'",
+    "qty": 8.25,
+    "price": 891711
+   },
+   {
+    "id": "BIG-00357",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 353",
+    "unit": "m3",
+    "qty": 1,
+    "price": 2159930
+   },
+   {
+    "id": "BIG-00358",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 354",
+    "unit": "m2",
+    "qty": 25.25,
+    "price": 2021105
+   },
+   {
+    "id": "BIG-00359",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 355",
+    "unit": "kg",
+    "qty": 16.75,
+    "price": 318739
+   },
+   {
+    "id": "BIG-00360",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 356",
+    "unit": "m'",
+    "qty": 10,
+    "price": 999391
+   },
+   {
+    "id": "BIG-00361",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 357",
+    "unit": "m3",
+    "qty": 28.5,
+    "price": 1886330
+   },
+   {
+    "id": "BIG-00362",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 358",
+    "unit": "m2",
+    "qty": 11.5,
+    "price": 366413
+   },
+   {
+    "id": "BIG-00363",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 359",
+    "unit": "kg",
+    "qty": 14.25,
+    "price": 2173674
+   },
+   {
+    "id": "BIG-00364",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 360",
+    "unit": "m'",
+    "qty": 18,
+    "price": 1780479
+   },
+   {
+    "id": "BIG-00365",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 361 - bervolume",
+    "unit": "m3",
+    "price": 1628154,
+    "vol": [
+     {
+      "id": "BIG-V0361",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 2,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00366",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 362",
+    "unit": "m2",
+    "qty": 24.5,
+    "price": 2093901
+   },
+   {
+    "id": "BIG-00367",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 363",
+    "unit": "kg",
+    "qty": 14.75,
+    "price": 2449333
+   },
+   {
+    "id": "BIG-00368",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 364",
+    "unit": "m'",
+    "qty": 10.25,
+    "price": 868376
+   },
+   {
+    "id": "BIG-00369",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 365",
+    "unit": "m3",
+    "qty": 7.5,
+    "price": 1738323
+   },
+   {
+    "id": "BIG-00370",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 366",
+    "unit": "m2",
+    "qty": 29,
+    "price": 467710
+   },
+   {
+    "id": "BIG-00371",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 367",
+    "unit": "kg",
+    "qty": 2.75,
+    "price": 2218242
+   },
+   {
+    "id": "BIG-00372",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 368",
+    "unit": "m'",
+    "qty": 17.75,
+    "price": 2065383
+   },
+   {
+    "id": "BIG-00373",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 369",
+    "unit": "m3",
+    "qty": 3.25,
+    "price": 2163266
+   },
+   {
+    "id": "BIG-00374",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 370",
+    "unit": "m2",
+    "qty": 24.25,
+    "price": 1504469
+   },
+   {
+    "id": "BIG-00375",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 371 - bervolume",
+    "unit": "kg",
+    "price": 1173777,
+    "vol": [
+     {
+      "id": "BIG-V0371",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 3,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00376",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 372",
+    "unit": "m'",
+    "qty": 22.5,
+    "price": 1547384
+   },
+   {
+    "id": "BIG-00377",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 373",
+    "unit": "m3",
+    "qty": 11.25,
+    "price": 1435103
+   },
+   {
+    "id": "BIG-00378",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 374",
+    "unit": "m2",
+    "qty": 30,
+    "price": 2452988
+   },
+   {
+    "id": "BIG-00379",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 375",
+    "unit": "kg",
+    "qty": 8.25,
+    "price": 1497352
+   },
+   {
+    "id": "BIG-00380",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 376",
+    "unit": "m'",
+    "qty": 15.75,
+    "price": 618532
+   },
+   {
+    "id": "BIG-00381",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN BESAR 05"
+   },
+   {
+    "id": "BIG-00382",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 377",
+    "unit": "m3",
+    "qty": 13.5,
+    "price": 1813837
+   },
+   {
+    "id": "BIG-00383",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 378",
+    "unit": "m2",
+    "qty": 22,
+    "price": 1623940
+   },
+   {
+    "id": "BIG-00384",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 379",
+    "unit": "kg",
+    "qty": 6.5,
+    "price": 1075604
+   },
+   {
+    "id": "BIG-00385",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 380",
+    "unit": "m'",
+    "qty": 6.75,
+    "price": 1815943
+   },
+   {
+    "id": "BIG-00386",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 381 - bervolume",
+    "unit": "m3",
+    "price": 1379538,
+    "vol": [
+     {
+      "id": "BIG-V0381",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 4,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00387",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 382",
+    "unit": "m2",
+    "qty": 26.75,
+    "price": 1169551
+   },
+   {
+    "id": "BIG-00388",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 383",
+    "unit": "kg",
+    "qty": 23,
+    "price": 67583
+   },
+   {
+    "id": "BIG-00389",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 384",
+    "unit": "m'",
+    "qty": 8.5,
+    "price": 364376
+   },
+   {
+    "id": "BIG-00390",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 385",
+    "unit": "m3",
+    "qty": 19.75,
+    "price": 1874533
+   },
+   {
+    "id": "BIG-00391",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 386",
+    "unit": "m2",
+    "qty": 16.25,
+    "price": 413288
+   },
+   {
+    "id": "BIG-00392",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 387",
+    "unit": "kg",
+    "qty": 21,
+    "price": 1621939
+   },
+   {
+    "id": "BIG-00393",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 388",
+    "unit": "m'",
+    "qty": 6.25,
+    "price": 2180926
+   },
+   {
+    "id": "BIG-00394",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 389",
+    "unit": "m3",
+    "qty": 18.25,
+    "price": 1095591
+   },
+   {
+    "id": "BIG-00395",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 390",
+    "unit": "m2",
+    "qty": 22.5,
+    "price": 1329544
+   },
+   {
+    "id": "BIG-00396",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 391 - bervolume",
+    "unit": "kg",
+    "price": 1944109,
+    "vol": [
+     {
+      "id": "BIG-V0391",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 5,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00397",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 392",
+    "unit": "m'",
+    "qty": 21.25,
+    "price": 1229708
+   },
+   {
+    "id": "BIG-00398",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 393",
+    "unit": "m3",
+    "qty": 25.75,
+    "price": 1036113
+   },
+   {
+    "id": "BIG-00399",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 394",
+    "unit": "m2",
+    "qty": 18.75,
+    "price": 2173330
+   },
+   {
+    "id": "BIG-00400",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 395",
+    "unit": "kg",
+    "qty": 17,
+    "price": 913503
+   },
+   {
+    "id": "BIG-00401",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 396",
+    "unit": "m'",
+    "qty": 7.75,
+    "price": 226549
+   },
+   {
+    "id": "BIG-00402",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 397",
+    "unit": "m3",
+    "qty": 12.5,
+    "price": 578318
+   },
+   {
+    "id": "BIG-00403",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 398",
+    "unit": "m2",
+    "qty": 23.25,
+    "price": 859957
+   },
+   {
+    "id": "BIG-00404",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 399",
+    "unit": "kg",
+    "qty": 3.25,
+    "price": 2050696
+   },
+   {
+    "id": "BIG-00405",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 400",
+    "unit": "m'",
+    "qty": 26.5,
+    "price": 293668
+   },
+   {
+    "id": "BIG-00406",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 401 - bervolume",
+    "unit": "m3",
+    "price": 1535430,
+    "vol": [
+     {
+      "id": "BIG-V0401",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 6,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00407",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 402",
+    "unit": "m2",
+    "qty": 1.25,
+    "price": 894728
+   },
+   {
+    "id": "BIG-00408",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 403",
+    "unit": "kg",
+    "qty": 20.25,
+    "price": 1834611
+   },
+   {
+    "id": "BIG-00409",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 404",
+    "unit": "m'",
+    "qty": 9.75,
+    "price": 364372
+   },
+   {
+    "id": "BIG-00410",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 405",
+    "unit": "m3",
+    "qty": 2.75,
+    "price": 1643868
+   },
+   {
+    "id": "BIG-00411",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 406",
+    "unit": "m2",
+    "qty": 15.5,
+    "price": 652623
+   },
+   {
+    "id": "BIG-00412",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 407",
+    "unit": "kg",
+    "qty": 10.75,
+    "price": 1969707
+   },
+   {
+    "id": "BIG-00413",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 408",
+    "unit": "m'",
+    "qty": 14,
+    "price": 1537737
+   },
+   {
+    "id": "BIG-00414",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 409",
+    "unit": "m3",
+    "qty": 28.5,
+    "price": 905431
+   },
+   {
+    "id": "BIG-00415",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 410",
+    "unit": "m2",
+    "qty": 27,
+    "price": 2007988
+   },
+   {
+    "id": "BIG-00416",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 411 - bervolume",
+    "unit": "kg",
+    "price": 1403169,
+    "vol": [
+     {
+      "id": "BIG-V0411",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 7,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00417",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 412",
+    "unit": "m'",
+    "qty": 3,
+    "price": 1983299
+   },
+   {
+    "id": "BIG-00418",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 413",
+    "unit": "m3",
+    "qty": 17.75,
+    "price": 2079486
+   },
+   {
+    "id": "BIG-00419",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 414",
+    "unit": "m2",
+    "qty": 5.75,
+    "price": 2314220
+   },
+   {
+    "id": "BIG-00420",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 415",
+    "unit": "kg",
+    "qty": 10,
+    "price": 1692095
+   },
+   {
+    "id": "BIG-00421",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 416",
+    "unit": "m'",
+    "qty": 30,
+    "price": 1595741
+   },
+   {
+    "id": "BIG-00422",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 417",
+    "unit": "m3",
+    "qty": 21.5,
+    "price": 525157
+   },
+   {
+    "id": "BIG-00423",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 418",
+    "unit": "m2",
+    "qty": 19,
+    "price": 933458
+   },
+   {
+    "id": "BIG-00424",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 419",
+    "unit": "kg",
+    "qty": 3.75,
+    "price": 1720680
+   },
+   {
+    "id": "BIG-00425",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 420",
+    "unit": "m'",
+    "qty": 9,
+    "price": 1999579
+   },
+   {
+    "id": "BIG-00426",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 421 - bervolume",
+    "unit": "m3",
+    "price": 1793509,
+    "vol": [
+     {
+      "id": "BIG-V0421",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 8,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00427",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 422",
+    "unit": "m2",
+    "qty": 0.5,
+    "price": 1116269
+   },
+   {
+    "id": "BIG-00428",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 423",
+    "unit": "kg",
+    "qty": 17.25,
+    "price": 967408
+   },
+   {
+    "id": "BIG-00429",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 424",
+    "unit": "m'",
+    "qty": 6,
+    "price": 1903849
+   },
+   {
+    "id": "BIG-00430",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 425",
+    "unit": "m3",
+    "qty": 26,
+    "price": 2169741
+   },
+   {
+    "id": "BIG-00431",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 426",
+    "unit": "m2",
+    "qty": 9,
+    "price": 2431332
+   },
+   {
+    "id": "BIG-00432",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 427",
+    "unit": "kg",
+    "qty": 22.25,
+    "price": 1722238
+   },
+   {
+    "id": "BIG-00433",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 428",
+    "unit": "m'",
+    "qty": 29.5,
+    "price": 2206801
+   },
+   {
+    "id": "BIG-00434",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 429",
+    "unit": "m3",
+    "qty": 8,
+    "price": 1765368
+   },
+   {
+    "id": "BIG-00435",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 430",
+    "unit": "m2",
+    "qty": 15.25,
+    "price": 545134
+   },
+   {
+    "id": "BIG-00436",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 431 - bervolume",
+    "unit": "kg",
+    "price": 653790,
+    "vol": [
+     {
+      "id": "BIG-V0431",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 9,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00437",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 432",
+    "unit": "m'",
+    "qty": 9.5,
+    "price": 1650575
+   },
+   {
+    "id": "BIG-00438",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 433",
+    "unit": "m3",
+    "qty": 0.5,
+    "price": 2160411
+   },
+   {
+    "id": "BIG-00439",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 434",
+    "unit": "m2",
+    "qty": 28.75,
+    "price": 1551646
+   },
+   {
+    "id": "BIG-00440",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 435",
+    "unit": "kg",
+    "qty": 23.25,
+    "price": 926533
+   },
+   {
+    "id": "BIG-00441",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 436",
+    "unit": "m'",
+    "qty": 26.75,
+    "price": 2225901
+   },
+   {
+    "id": "BIG-00442",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 437",
+    "unit": "m3",
+    "qty": 4.5,
+    "price": 595587
+   },
+   {
+    "id": "BIG-00443",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 438",
+    "unit": "m2",
+    "qty": 24,
+    "price": 452023
+   },
+   {
+    "id": "BIG-00444",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 439",
+    "unit": "kg",
+    "qty": 24,
+    "price": 1667975
+   },
+   {
+    "id": "BIG-00445",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 440",
+    "unit": "m'",
+    "qty": 11.75,
+    "price": 326775
+   },
+   {
+    "id": "BIG-00446",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 441 - bervolume",
+    "unit": "m3",
+    "price": 2314491,
+    "vol": [
+     {
+      "id": "BIG-V0441",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 10,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00447",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 442",
+    "unit": "m2",
+    "qty": 27,
+    "price": 584281
+   },
+   {
+    "id": "BIG-00448",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 443",
+    "unit": "kg",
+    "qty": 15.5,
+    "price": 785847
+   },
+   {
+    "id": "BIG-00449",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 444",
+    "unit": "m'",
+    "qty": 21.75,
+    "price": 2055158
+   },
+   {
+    "id": "BIG-00450",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 445",
+    "unit": "m3",
+    "qty": 27,
+    "price": 655786
+   },
+   {
+    "id": "BIG-00451",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 446",
+    "unit": "m2",
+    "qty": 28.5,
+    "price": 2002990
+   },
+   {
+    "id": "BIG-00452",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 447",
+    "unit": "kg",
+    "qty": 2.5,
+    "price": 1535293
+   },
+   {
+    "id": "BIG-00453",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 448",
+    "unit": "m'",
+    "qty": 18.25,
+    "price": 275651
+   },
+   {
+    "id": "BIG-00454",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 449",
+    "unit": "m3",
+    "qty": 11,
+    "price": 1695394
+   },
+   {
+    "id": "BIG-00455",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 450",
+    "unit": "m2",
+    "qty": 30.25,
+    "price": 2008960
+   },
+   {
+    "id": "BIG-00456",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 451 - bervolume",
+    "unit": "kg",
+    "price": 1236056,
+    "vol": [
+     {
+      "id": "BIG-V0451",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 2,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00457",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 452",
+    "unit": "m'",
+    "qty": 14,
+    "price": 2220194
+   },
+   {
+    "id": "BIG-00458",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 453",
+    "unit": "m3",
+    "qty": 4.25,
+    "price": 2238677
+   },
+   {
+    "id": "BIG-00459",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 454",
+    "unit": "m2",
+    "qty": 7.5,
+    "price": 628930
+   },
+   {
+    "id": "BIG-00460",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 455",
+    "unit": "kg",
+    "qty": 26.25,
+    "price": 539667
+   },
+   {
+    "id": "BIG-00461",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 456",
+    "unit": "m'",
+    "qty": 18,
+    "price": 2042746
+   },
+   {
+    "id": "BIG-00462",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 457",
+    "unit": "m3",
+    "qty": 22.75,
+    "price": 362630
+   },
+   {
+    "id": "BIG-00463",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 458",
+    "unit": "m2",
+    "qty": 2.25,
+    "price": 1445252
+   },
+   {
+    "id": "BIG-00464",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 459",
+    "unit": "kg",
+    "qty": 24.25,
+    "price": 2046632
+   },
+   {
+    "id": "BIG-00465",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 460",
+    "unit": "m'",
+    "qty": 21.25,
+    "price": 1523976
+   },
+   {
+    "id": "BIG-00466",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 461 - bervolume",
+    "unit": "m3",
+    "price": 108066,
+    "vol": [
+     {
+      "id": "BIG-V0461",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 3,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00467",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 462",
+    "unit": "m2",
+    "qty": 16.5,
+    "price": 575583
+   },
+   {
+    "id": "BIG-00468",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 463",
+    "unit": "kg",
+    "qty": 24.5,
+    "price": 673616
+   },
+   {
+    "id": "BIG-00469",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 464",
+    "unit": "m'",
+    "qty": 21.75,
+    "price": 2125949
+   },
+   {
+    "id": "BIG-00470",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 465",
+    "unit": "m3",
+    "qty": 5,
+    "price": 721803
+   },
+   {
+    "id": "BIG-00471",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 466",
+    "unit": "m2",
+    "qty": 2.75,
+    "price": 2202568
+   },
+   {
+    "id": "BIG-00472",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 467",
+    "unit": "kg",
+    "qty": 25.5,
+    "price": 1770637
+   },
+   {
+    "id": "BIG-00473",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 468",
+    "unit": "m'",
+    "qty": 28.25,
+    "price": 1996813
+   },
+   {
+    "id": "BIG-00474",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 469",
+    "unit": "m3",
+    "qty": 6.75,
+    "price": 1648853
+   },
+   {
+    "id": "BIG-00475",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 470",
+    "unit": "m2",
+    "qty": 16.75,
+    "price": 653532
+   },
+   {
+    "id": "BIG-00476",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN BESAR 06"
+   },
+   {
+    "id": "BIG-00477",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 471 - bervolume",
+    "unit": "kg",
+    "price": 2188249,
+    "vol": [
+     {
+      "id": "BIG-V0471",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 4,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00478",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 472",
+    "unit": "m'",
+    "qty": 13.5,
+    "price": 325491
+   },
+   {
+    "id": "BIG-00479",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 473",
+    "unit": "m3",
+    "qty": 1,
+    "price": 1674609
+   },
+   {
+    "id": "BIG-00480",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 474",
+    "unit": "m2",
+    "qty": 17,
+    "price": 1030164
+   },
+   {
+    "id": "BIG-00481",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 475",
+    "unit": "kg",
+    "qty": 6.75,
+    "price": 1494730
+   },
+   {
+    "id": "BIG-00482",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 476",
+    "unit": "m'",
+    "qty": 27,
+    "price": 1846361
+   },
+   {
+    "id": "BIG-00483",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 477",
+    "unit": "m3",
+    "qty": 12.25,
+    "price": 1817032
+   },
+   {
+    "id": "BIG-00484",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 478",
+    "unit": "m2",
+    "qty": 5,
+    "price": 1588205
+   },
+   {
+    "id": "BIG-00485",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 479",
+    "unit": "kg",
+    "qty": 25.25,
+    "price": 143270
+   },
+   {
+    "id": "BIG-00486",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 480",
+    "unit": "m'",
+    "qty": 17.5,
+    "price": 2293949
+   },
+   {
+    "id": "BIG-00487",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 481 - bervolume",
+    "unit": "m3",
+    "price": 2368838,
+    "vol": [
+     {
+      "id": "BIG-V0481",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 5,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00488",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 482",
+    "unit": "m2",
+    "qty": 25.25,
+    "price": 267138
+   },
+   {
+    "id": "BIG-00489",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 483",
+    "unit": "kg",
+    "qty": 29.75,
+    "price": 1389161
+   },
+   {
+    "id": "BIG-00490",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 484",
+    "unit": "m'",
+    "qty": 25,
+    "price": 407615
+   },
+   {
+    "id": "BIG-00491",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 485",
+    "unit": "m3",
+    "qty": 11.5,
+    "price": 1289689
+   },
+   {
+    "id": "BIG-00492",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 486",
+    "unit": "m2",
+    "qty": 22.75,
+    "price": 1369872
+   },
+   {
+    "id": "BIG-00493",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 487",
+    "unit": "kg",
+    "qty": 23,
+    "price": 156980
+   },
+   {
+    "id": "BIG-00494",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 488",
+    "unit": "m'",
+    "qty": 19.75,
+    "price": 486241
+   },
+   {
+    "id": "BIG-00495",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 489",
+    "unit": "m3",
+    "qty": 22.5,
+    "price": 1148376
+   },
+   {
+    "id": "BIG-00496",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 490",
+    "unit": "m2",
+    "qty": 12.5,
+    "price": 792433
+   },
+   {
+    "id": "BIG-00497",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 491 - bervolume",
+    "unit": "kg",
+    "price": 2057777,
+    "vol": [
+     {
+      "id": "BIG-V0491",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 6,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00498",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 492",
+    "unit": "m'",
+    "qty": 25.25,
+    "price": 692918
+   },
+   {
+    "id": "BIG-00499",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 493",
+    "unit": "m3",
+    "qty": 21.75,
+    "price": 615007
+   },
+   {
+    "id": "BIG-00500",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 494",
+    "unit": "m2",
+    "qty": 15.5,
+    "price": 203649
+   },
+   {
+    "id": "BIG-00501",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 495",
+    "unit": "kg",
+    "qty": 4.5,
+    "price": 556268
+   },
+   {
+    "id": "BIG-00502",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 496",
+    "unit": "m'",
+    "qty": 6,
+    "price": 709632
+   },
+   {
+    "id": "BIG-00503",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 497",
+    "unit": "m3",
+    "qty": 21.75,
+    "price": 1703199
+   },
+   {
+    "id": "BIG-00504",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 498",
+    "unit": "m2",
+    "qty": 7,
+    "price": 2174837
+   },
+   {
+    "id": "BIG-00505",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 499",
+    "unit": "kg",
+    "qty": 22.75,
+    "price": 1088016
+   },
+   {
+    "id": "BIG-00506",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 500",
+    "unit": "m'",
+    "qty": 6.5,
+    "price": 2341954
+   },
+   {
+    "id": "BIG-00507",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 501 - bervolume",
+    "unit": "m3",
+    "price": 1562260,
+    "vol": [
+     {
+      "id": "BIG-V0501",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 7,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00508",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 502",
+    "unit": "m2",
+    "qty": 21.75,
+    "price": 659493
+   },
+   {
+    "id": "BIG-00509",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 503",
+    "unit": "kg",
+    "qty": 1.75,
+    "price": 926622
+   },
+   {
+    "id": "BIG-00510",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 504",
+    "unit": "m'",
+    "qty": 1,
+    "price": 673727
+   },
+   {
+    "id": "BIG-00511",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 505",
+    "unit": "m3",
+    "qty": 1.75,
+    "price": 2419380
+   },
+   {
+    "id": "BIG-00512",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 506",
+    "unit": "m2",
+    "qty": 30.25,
+    "price": 422979
+   },
+   {
+    "id": "BIG-00513",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 507",
+    "unit": "kg",
+    "qty": 3,
+    "price": 1600912
+   },
+   {
+    "id": "BIG-00514",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 508",
+    "unit": "m'",
+    "qty": 20.25,
+    "price": 1771753
+   },
+   {
+    "id": "BIG-00515",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 509",
+    "unit": "m3",
+    "qty": 26.25,
+    "price": 1271816
+   },
+   {
+    "id": "BIG-00516",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 510",
+    "unit": "m2",
+    "qty": 3.25,
+    "price": 622208
+   },
+   {
+    "id": "BIG-00517",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 511 - bervolume",
+    "unit": "kg",
+    "price": 1062121,
+    "vol": [
+     {
+      "id": "BIG-V0511",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 8,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00518",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 512",
+    "unit": "m'",
+    "qty": 19,
+    "price": 2140478
+   },
+   {
+    "id": "BIG-00519",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 513",
+    "unit": "m3",
+    "qty": 9.25,
+    "price": 129084
+   },
+   {
+    "id": "BIG-00520",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 514",
+    "unit": "m2",
+    "qty": 16.25,
+    "price": 135334
+   },
+   {
+    "id": "BIG-00521",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 515",
+    "unit": "kg",
+    "qty": 4.5,
+    "price": 1601089
+   },
+   {
+    "id": "BIG-00522",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 516",
+    "unit": "m'",
+    "qty": 22.5,
+    "price": 1926686
+   },
+   {
+    "id": "BIG-00523",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 517",
+    "unit": "m3",
+    "qty": 8,
+    "price": 805139
+   },
+   {
+    "id": "BIG-00524",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 518",
+    "unit": "m2",
+    "qty": 3.75,
+    "price": 641439
+   },
+   {
+    "id": "BIG-00525",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 519",
+    "unit": "kg",
+    "qty": 4.25,
+    "price": 2315439
+   },
+   {
+    "id": "BIG-00526",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 520",
+    "unit": "m'",
+    "qty": 12.5,
+    "price": 1474179
+   },
+   {
+    "id": "BIG-00527",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 521 - bervolume",
+    "unit": "m3",
+    "price": 1060571,
+    "vol": [
+     {
+      "id": "BIG-V0521",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 9,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00528",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 522",
+    "unit": "m2",
+    "qty": 1.25,
+    "price": 250219
+   },
+   {
+    "id": "BIG-00529",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 523",
+    "unit": "kg",
+    "qty": 1.5,
+    "price": 126769
+   },
+   {
+    "id": "BIG-00530",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 524",
+    "unit": "m'",
+    "qty": 2.5,
+    "price": 428471
+   },
+   {
+    "id": "BIG-00531",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 525",
+    "unit": "m3",
+    "qty": 25,
+    "price": 1694784
+   },
+   {
+    "id": "BIG-00532",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 526",
+    "unit": "m2",
+    "qty": 8.75,
+    "price": 1681675
+   },
+   {
+    "id": "BIG-00533",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 527",
+    "unit": "kg",
+    "qty": 9.75,
+    "price": 1747841
+   },
+   {
+    "id": "BIG-00534",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 528",
+    "unit": "m'",
+    "qty": 1.75,
+    "price": 1791469
+   },
+   {
+    "id": "BIG-00535",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 529",
+    "unit": "m3",
+    "qty": 29.25,
+    "price": 588193
+   },
+   {
+    "id": "BIG-00536",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 530",
+    "unit": "m2",
+    "qty": 12.25,
+    "price": 1395796
+   },
+   {
+    "id": "BIG-00537",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 531 - bervolume",
+    "unit": "kg",
+    "price": 999766,
+    "vol": [
+     {
+      "id": "BIG-V0531",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 10,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00538",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 532",
+    "unit": "m'",
+    "qty": 20.75,
+    "price": 1726166
+   },
+   {
+    "id": "BIG-00539",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 533",
+    "unit": "m3",
+    "qty": 13.5,
+    "price": 94402
+   },
+   {
+    "id": "BIG-00540",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 534",
+    "unit": "m2",
+    "qty": 14.75,
+    "price": 472251
+   },
+   {
+    "id": "BIG-00541",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 535",
+    "unit": "kg",
+    "qty": 19.5,
+    "price": 679190
+   },
+   {
+    "id": "BIG-00542",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 536",
+    "unit": "m'",
+    "qty": 23.5,
+    "price": 1111328
+   },
+   {
+    "id": "BIG-00543",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 537",
+    "unit": "m3",
+    "qty": 2.75,
+    "price": 1382397
+   },
+   {
+    "id": "BIG-00544",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 538",
+    "unit": "m2",
+    "qty": 17,
+    "price": 1240071
+   },
+   {
+    "id": "BIG-00545",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 539",
+    "unit": "kg",
+    "qty": 2.5,
+    "price": 2175487
+   },
+   {
+    "id": "BIG-00546",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 540",
+    "unit": "m'",
+    "qty": 10.5,
+    "price": 446177
+   },
+   {
+    "id": "BIG-00547",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 541 - bervolume",
+    "unit": "m3",
+    "price": 128735,
+    "vol": [
+     {
+      "id": "BIG-V0541",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 2,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00548",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 542",
+    "unit": "m2",
+    "qty": 7.75,
+    "price": 1657343
+   },
+   {
+    "id": "BIG-00549",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 543",
+    "unit": "kg",
+    "qty": 27.75,
+    "price": 1237940
+   },
+   {
+    "id": "BIG-00550",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 544",
+    "unit": "m'",
+    "qty": 21.25,
+    "price": 2105083
+   },
+   {
+    "id": "BIG-00551",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 545",
+    "unit": "m3",
+    "qty": 4.75,
+    "price": 359724
+   },
+   {
+    "id": "BIG-00552",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 546",
+    "unit": "m2",
+    "qty": 23.25,
+    "price": 1840893
+   },
+   {
+    "id": "BIG-00553",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 547",
+    "unit": "kg",
+    "qty": 0.5,
+    "price": 1892933
+   },
+   {
+    "id": "BIG-00554",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 548",
+    "unit": "m'",
+    "qty": 25.5,
+    "price": 742251
+   },
+   {
+    "id": "BIG-00555",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 549",
+    "unit": "m3",
+    "qty": 18.25,
+    "price": 843621
+   },
+   {
+    "id": "BIG-00556",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 550",
+    "unit": "m2",
+    "qty": 4.75,
+    "price": 1145973
+   },
+   {
+    "id": "BIG-00557",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 551 - bervolume",
+    "unit": "kg",
+    "price": 511138,
+    "vol": [
+     {
+      "id": "BIG-V0551",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 3,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00558",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 552",
+    "unit": "m'",
+    "qty": 4.25,
+    "price": 246404
+   },
+   {
+    "id": "BIG-00559",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 553",
+    "unit": "m3",
+    "qty": 5,
+    "price": 2032809
+   },
+   {
+    "id": "BIG-00560",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 554",
+    "unit": "m2",
+    "qty": 28,
+    "price": 195953
+   },
+   {
+    "id": "BIG-00561",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 555",
+    "unit": "kg",
+    "qty": 1.75,
+    "price": 2424701
+   },
+   {
+    "id": "BIG-00562",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 556",
+    "unit": "m'",
+    "qty": 10,
+    "price": 2045478
+   },
+   {
+    "id": "BIG-00563",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 557",
+    "unit": "m3",
+    "qty": 18.25,
+    "price": 2355992
+   },
+   {
+    "id": "BIG-00564",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 558",
+    "unit": "m2",
+    "qty": 30.5,
+    "price": 662005
+   },
+   {
+    "id": "BIG-00565",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 559",
+    "unit": "kg",
+    "qty": 8.75,
+    "price": 1494428
+   },
+   {
+    "id": "BIG-00566",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 560",
+    "unit": "m'",
+    "qty": 27,
+    "price": 761303
+   },
+   {
+    "id": "BIG-00567",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 561 - bervolume",
+    "unit": "m3",
+    "price": 660378,
+    "vol": [
+     {
+      "id": "BIG-V0561",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 4,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00568",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 562",
+    "unit": "m2",
+    "qty": 27.5,
+    "price": 392790
+   },
+   {
+    "id": "BIG-00569",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 563",
+    "unit": "kg",
+    "qty": 22.25,
+    "price": 1826978
+   },
+   {
+    "id": "BIG-00570",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 564",
+    "unit": "m'",
+    "qty": 18.5,
+    "price": 1614294
+   },
+   {
+    "id": "BIG-00571",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN BESAR 07"
+   },
+   {
+    "id": "BIG-00572",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 565",
+    "unit": "m3",
+    "qty": 6.5,
+    "price": 2403872
+   },
+   {
+    "id": "BIG-00573",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 566",
+    "unit": "m2",
+    "qty": 9,
+    "price": 694148
+   },
+   {
+    "id": "BIG-00574",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 567",
+    "unit": "kg",
+    "qty": 4.5,
+    "price": 2442045
+   },
+   {
+    "id": "BIG-00575",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 568",
+    "unit": "m'",
+    "qty": 18,
+    "price": 1978137
+   },
+   {
+    "id": "BIG-00576",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 569",
+    "unit": "m3",
+    "qty": 15,
+    "price": 797255
+   },
+   {
+    "id": "BIG-00577",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 570",
+    "unit": "m2",
+    "qty": 25.25,
+    "price": 1758784
+   },
+   {
+    "id": "BIG-00578",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 571 - bervolume",
+    "unit": "kg",
+    "price": 89548,
+    "vol": [
+     {
+      "id": "BIG-V0571",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 5,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00579",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 572",
+    "unit": "m'",
+    "qty": 14.5,
+    "price": 1884478
+   },
+   {
+    "id": "BIG-00580",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 573",
+    "unit": "m3",
+    "qty": 26.75,
+    "price": 96380
+   },
+   {
+    "id": "BIG-00581",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 574",
+    "unit": "m2",
+    "qty": 11.75,
+    "price": 645954
+   },
+   {
+    "id": "BIG-00582",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 575",
+    "unit": "kg",
+    "qty": 4.75,
+    "price": 616819
+   },
+   {
+    "id": "BIG-00583",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 576",
+    "unit": "m'",
+    "qty": 0.5,
+    "price": 277608
+   },
+   {
+    "id": "BIG-00584",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 577",
+    "unit": "m3",
+    "qty": 21.25,
+    "price": 1844354
+   },
+   {
+    "id": "BIG-00585",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 578",
+    "unit": "m2",
+    "qty": 13.25,
+    "price": 1411158
+   },
+   {
+    "id": "BIG-00586",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 579",
+    "unit": "kg",
+    "qty": 17.25,
+    "price": 485787
+   },
+   {
+    "id": "BIG-00587",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 580",
+    "unit": "m'",
+    "qty": 29.5,
+    "price": 1019152
+   },
+   {
+    "id": "BIG-00588",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 581 - bervolume",
+    "unit": "m3",
+    "price": 2063728,
+    "vol": [
+     {
+      "id": "BIG-V0581",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 6,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00589",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 582",
+    "unit": "m2",
+    "qty": 27.75,
+    "price": 1385820
+   },
+   {
+    "id": "BIG-00590",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 583",
+    "unit": "kg",
+    "qty": 4.75,
+    "price": 840172
+   },
+   {
+    "id": "BIG-00591",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 584",
+    "unit": "m'",
+    "qty": 10.25,
+    "price": 2242759
+   },
+   {
+    "id": "BIG-00592",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 585",
+    "unit": "m3",
+    "qty": 8,
+    "price": 1798684
+   },
+   {
+    "id": "BIG-00593",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 586",
+    "unit": "m2",
+    "qty": 9.5,
+    "price": 1606980
+   },
+   {
+    "id": "BIG-00594",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 587",
+    "unit": "kg",
+    "qty": 19,
+    "price": 1322666
+   },
+   {
+    "id": "BIG-00595",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 588",
+    "unit": "m'",
+    "qty": 23.75,
+    "price": 258783
+   },
+   {
+    "id": "BIG-00596",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 589",
+    "unit": "m3",
+    "qty": 27.75,
+    "price": 2207223
+   },
+   {
+    "id": "BIG-00597",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 590",
+    "unit": "m2",
+    "qty": 1.75,
+    "price": 596983
+   },
+   {
+    "id": "BIG-00598",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 591 - bervolume",
+    "unit": "kg",
+    "price": 2442123,
+    "vol": [
+     {
+      "id": "BIG-V0591",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 7,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00599",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 592",
+    "unit": "m'",
+    "qty": 16.25,
+    "price": 808979
+   },
+   {
+    "id": "BIG-00600",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 593",
+    "unit": "m3",
+    "qty": 28,
+    "price": 1003350
+   },
+   {
+    "id": "BIG-00601",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 594",
+    "unit": "m2",
+    "qty": 8.5,
+    "price": 293163
+   },
+   {
+    "id": "BIG-00602",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 595",
+    "unit": "kg",
+    "qty": 23.25,
+    "price": 2090748
+   },
+   {
+    "id": "BIG-00603",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 596",
+    "unit": "m'",
+    "qty": 14.5,
+    "price": 1671181
+   },
+   {
+    "id": "BIG-00604",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 597",
+    "unit": "m3",
+    "qty": 7.25,
+    "price": 2249264
+   },
+   {
+    "id": "BIG-00605",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 598",
+    "unit": "m2",
+    "qty": 25.5,
+    "price": 127530
+   },
+   {
+    "id": "BIG-00606",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 599",
+    "unit": "kg",
+    "qty": 17.25,
+    "price": 611281
+   },
+   {
+    "id": "BIG-00607",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 600",
+    "unit": "m'",
+    "qty": 19,
+    "price": 1813999
+   },
+   {
+    "id": "BIG-00608",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 601 - bervolume",
+    "unit": "m3",
+    "price": 1097546,
+    "vol": [
+     {
+      "id": "BIG-V0601",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 8,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00609",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 602",
+    "unit": "m2",
+    "qty": 20.75,
+    "price": 856461
+   },
+   {
+    "id": "BIG-00610",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 603",
+    "unit": "kg",
+    "qty": 7.25,
+    "price": 2414190
+   },
+   {
+    "id": "BIG-00611",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 604",
+    "unit": "m'",
+    "qty": 26,
+    "price": 1101499
+   },
+   {
+    "id": "BIG-00612",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 605",
+    "unit": "m3",
+    "qty": 5.75,
+    "price": 1083345
+   },
+   {
+    "id": "BIG-00613",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 606",
+    "unit": "m2",
+    "qty": 15.25,
+    "price": 1340385
+   },
+   {
+    "id": "BIG-00614",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 607",
+    "unit": "kg",
+    "qty": 6,
+    "price": 2144852
+   },
+   {
+    "id": "BIG-00615",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 608",
+    "unit": "m'",
+    "qty": 0.75,
+    "price": 147896
+   },
+   {
+    "id": "BIG-00616",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 609",
+    "unit": "m3",
+    "qty": 11,
+    "price": 1566565
+   },
+   {
+    "id": "BIG-00617",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 610",
+    "unit": "m2",
+    "qty": 21.25,
+    "price": 273473
+   },
+   {
+    "id": "BIG-00618",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 611 - bervolume",
+    "unit": "kg",
+    "price": 1000746,
+    "vol": [
+     {
+      "id": "BIG-V0611",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 9,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00619",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 612",
+    "unit": "m'",
+    "qty": 8,
+    "price": 322235
+   },
+   {
+    "id": "BIG-00620",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 613",
+    "unit": "m3",
+    "qty": 4.5,
+    "price": 924054
+   },
+   {
+    "id": "BIG-00621",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 614",
+    "unit": "m2",
+    "qty": 22.25,
+    "price": 463322
+   },
+   {
+    "id": "BIG-00622",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 615",
+    "unit": "kg",
+    "qty": 24.25,
+    "price": 398634
+   },
+   {
+    "id": "BIG-00623",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 616",
+    "unit": "m'",
+    "qty": 24,
+    "price": 1503088
+   },
+   {
+    "id": "BIG-00624",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 617",
+    "unit": "m3",
+    "qty": 25,
+    "price": 1091790
+   },
+   {
+    "id": "BIG-00625",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 618",
+    "unit": "m2",
+    "qty": 19.5,
+    "price": 1260643
+   },
+   {
+    "id": "BIG-00626",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 619",
+    "unit": "kg",
+    "qty": 24.75,
+    "price": 1791758
+   },
+   {
+    "id": "BIG-00627",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 620",
+    "unit": "m'",
+    "qty": 26.25,
+    "price": 2383231
+   },
+   {
+    "id": "BIG-00628",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 621 - bervolume",
+    "unit": "m3",
+    "price": 1457071,
+    "vol": [
+     {
+      "id": "BIG-V0621",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 10,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00629",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 622",
+    "unit": "m2",
+    "qty": 1.5,
+    "price": 738953
+   },
+   {
+    "id": "BIG-00630",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 623",
+    "unit": "kg",
+    "qty": 19,
+    "price": 637019
+   },
+   {
+    "id": "BIG-00631",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 624",
+    "unit": "m'",
+    "qty": 2.5,
+    "price": 924339
+   },
+   {
+    "id": "BIG-00632",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 625",
+    "unit": "m3",
+    "qty": 13.25,
+    "price": 1300700
+   },
+   {
+    "id": "BIG-00633",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 626",
+    "unit": "m2",
+    "qty": 9,
+    "price": 424257
+   },
+   {
+    "id": "BIG-00634",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 627",
+    "unit": "kg",
+    "qty": 17,
+    "price": 912168
+   },
+   {
+    "id": "BIG-00635",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 628",
+    "unit": "m'",
+    "qty": 1,
+    "price": 2161671
+   },
+   {
+    "id": "BIG-00636",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 629",
+    "unit": "m3",
+    "qty": 14,
+    "price": 1189172
+   },
+   {
+    "id": "BIG-00637",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 630",
+    "unit": "m2",
+    "qty": 2.25,
+    "price": 574738
+   },
+   {
+    "id": "BIG-00638",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 631 - bervolume",
+    "unit": "kg",
+    "price": 2182993,
+    "vol": [
+     {
+      "id": "BIG-V0631",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 2,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00639",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 632",
+    "unit": "m'",
+    "qty": 8.25,
+    "price": 2158756
+   },
+   {
+    "id": "BIG-00640",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 633",
+    "unit": "m3",
+    "qty": 30,
+    "price": 916866
+   },
+   {
+    "id": "BIG-00641",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 634",
+    "unit": "m2",
+    "qty": 6.25,
+    "price": 410446
+   },
+   {
+    "id": "BIG-00642",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 635",
+    "unit": "kg",
+    "qty": 15.5,
+    "price": 2420507
+   },
+   {
+    "id": "BIG-00643",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 636",
+    "unit": "m'",
+    "qty": 16.75,
+    "price": 912084
+   },
+   {
+    "id": "BIG-00644",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 637",
+    "unit": "m3",
+    "qty": 28,
+    "price": 1198225
+   },
+   {
+    "id": "BIG-00645",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 638",
+    "unit": "m2",
+    "qty": 25.5,
+    "price": 892980
+   },
+   {
+    "id": "BIG-00646",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 639",
+    "unit": "kg",
+    "qty": 3.5,
+    "price": 2168135
+   },
+   {
+    "id": "BIG-00647",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 640",
+    "unit": "m'",
+    "qty": 12.75,
+    "price": 1005790
+   },
+   {
+    "id": "BIG-00648",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 641 - bervolume",
+    "unit": "m3",
+    "price": 1909953,
+    "vol": [
+     {
+      "id": "BIG-V0641",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 3,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00649",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 642",
+    "unit": "m2",
+    "qty": 29.5,
+    "price": 455183
+   },
+   {
+    "id": "BIG-00650",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 643",
+    "unit": "kg",
+    "qty": 28,
+    "price": 458901
+   },
+   {
+    "id": "BIG-00651",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 644",
+    "unit": "m'",
+    "qty": 2,
+    "price": 1616343
+   },
+   {
+    "id": "BIG-00652",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 645",
+    "unit": "m3",
+    "qty": 6.5,
+    "price": 1683193
+   },
+   {
+    "id": "BIG-00653",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 646",
+    "unit": "m2",
+    "qty": 5.25,
+    "price": 480823
+   },
+   {
+    "id": "BIG-00654",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 647",
+    "unit": "kg",
+    "qty": 30,
+    "price": 1682618
+   },
+   {
+    "id": "BIG-00655",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 648",
+    "unit": "m'",
+    "qty": 16,
+    "price": 2267234
+   },
+   {
+    "id": "BIG-00656",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 649",
+    "unit": "m3",
+    "qty": 10,
+    "price": 1245721
+   },
+   {
+    "id": "BIG-00657",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 650",
+    "unit": "m2",
+    "qty": 20.25,
+    "price": 1334286
+   },
+   {
+    "id": "BIG-00658",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 651 - bervolume",
+    "unit": "kg",
+    "price": 2203072,
+    "vol": [
+     {
+      "id": "BIG-V0651",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 4,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00659",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 652",
+    "unit": "m'",
+    "qty": 7.75,
+    "price": 1933664
+   },
+   {
+    "id": "BIG-00660",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 653",
+    "unit": "m3",
+    "qty": 27,
+    "price": 914131
+   },
+   {
+    "id": "BIG-00661",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 654",
+    "unit": "m2",
+    "qty": 26.5,
+    "price": 940258
+   },
+   {
+    "id": "BIG-00662",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 655",
+    "unit": "kg",
+    "qty": 5,
+    "price": 2325211
+   },
+   {
+    "id": "BIG-00663",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 656",
+    "unit": "m'",
+    "qty": 25.25,
+    "price": 697228
+   },
+   {
+    "id": "BIG-00664",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 657",
+    "unit": "m3",
+    "qty": 7.5,
+    "price": 1836023
+   },
+   {
+    "id": "BIG-00665",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 658",
+    "unit": "m2",
+    "qty": 30.25,
+    "price": 713417
+   },
+   {
+    "id": "BIG-00666",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN BESAR 08"
+   },
+   {
+    "id": "BIG-00667",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 659",
+    "unit": "kg",
+    "qty": 6.75,
+    "price": 412333
+   },
+   {
+    "id": "BIG-00668",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 660",
+    "unit": "m'",
+    "qty": 7.25,
+    "price": 1550607
+   },
+   {
+    "id": "BIG-00669",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 661 - bervolume",
+    "unit": "m3",
+    "price": 1382190,
+    "vol": [
+     {
+      "id": "BIG-V0661",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 5,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00670",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 662",
+    "unit": "m2",
+    "qty": 5.25,
+    "price": 2038119
+   },
+   {
+    "id": "BIG-00671",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 663",
+    "unit": "kg",
+    "qty": 15,
+    "price": 353273
+   },
+   {
+    "id": "BIG-00672",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 664",
+    "unit": "m'",
+    "qty": 5,
+    "price": 352253
+   },
+   {
+    "id": "BIG-00673",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 665",
+    "unit": "m3",
+    "qty": 1,
+    "price": 1888806
+   },
+   {
+    "id": "BIG-00674",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 666",
+    "unit": "m2",
+    "qty": 22,
+    "price": 498082
+   },
+   {
+    "id": "BIG-00675",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 667",
+    "unit": "kg",
+    "qty": 2,
+    "price": 1179591
+   },
+   {
+    "id": "BIG-00676",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 668",
+    "unit": "m'",
+    "qty": 26,
+    "price": 2331077
+   },
+   {
+    "id": "BIG-00677",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 669",
+    "unit": "m3",
+    "qty": 3.25,
+    "price": 1549614
+   },
+   {
+    "id": "BIG-00678",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 670",
+    "unit": "m2",
+    "qty": 28.25,
+    "price": 1856081
+   },
+   {
+    "id": "BIG-00679",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 671 - bervolume",
+    "unit": "kg",
+    "price": 2432759,
+    "vol": [
+     {
+      "id": "BIG-V0671",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 6,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00680",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 672",
+    "unit": "m'",
+    "qty": 5.75,
+    "price": 341135
+   },
+   {
+    "id": "BIG-00681",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 673",
+    "unit": "m3",
+    "qty": 26.25,
+    "price": 1058111
+   },
+   {
+    "id": "BIG-00682",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 674",
+    "unit": "m2",
+    "qty": 28.25,
+    "price": 2183630
+   },
+   {
+    "id": "BIG-00683",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 675",
+    "unit": "kg",
+    "qty": 28.5,
+    "price": 1281348
+   },
+   {
+    "id": "BIG-00684",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 676",
+    "unit": "m'",
+    "qty": 30,
+    "price": 1266319
+   },
+   {
+    "id": "BIG-00685",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 677",
+    "unit": "m3",
+    "qty": 14.25,
+    "price": 1999739
+   },
+   {
+    "id": "BIG-00686",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 678",
+    "unit": "m2",
+    "qty": 1.5,
+    "price": 1740668
+   },
+   {
+    "id": "BIG-00687",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 679",
+    "unit": "kg",
+    "qty": 26,
+    "price": 588218
+   },
+   {
+    "id": "BIG-00688",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 680",
+    "unit": "m'",
+    "qty": 24.5,
+    "price": 2175043
+   },
+   {
+    "id": "BIG-00689",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 681 - bervolume",
+    "unit": "m3",
+    "price": 1794070,
+    "vol": [
+     {
+      "id": "BIG-V0681",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 7,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00690",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 682",
+    "unit": "m2",
+    "qty": 10.75,
+    "price": 2205252
+   },
+   {
+    "id": "BIG-00691",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 683",
+    "unit": "kg",
+    "qty": 14,
+    "price": 1527700
+   },
+   {
+    "id": "BIG-00692",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 684",
+    "unit": "m'",
+    "qty": 26,
+    "price": 224927
+   },
+   {
+    "id": "BIG-00693",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 685",
+    "unit": "m3",
+    "qty": 16.75,
+    "price": 1986996
+   },
+   {
+    "id": "BIG-00694",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 686",
+    "unit": "m2",
+    "qty": 20,
+    "price": 1653242
+   },
+   {
+    "id": "BIG-00695",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 687",
+    "unit": "kg",
+    "qty": 23.75,
+    "price": 2352791
+   },
+   {
+    "id": "BIG-00696",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 688",
+    "unit": "m'",
+    "qty": 12.5,
+    "price": 317490
+   },
+   {
+    "id": "BIG-00697",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 689",
+    "unit": "m3",
+    "qty": 27,
+    "price": 1092914
+   },
+   {
+    "id": "BIG-00698",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 690",
+    "unit": "m2",
+    "qty": 20.5,
+    "price": 1687987
+   },
+   {
+    "id": "BIG-00699",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 691 - bervolume",
+    "unit": "kg",
+    "price": 912336,
+    "vol": [
+     {
+      "id": "BIG-V0691",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 8,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00700",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 692",
+    "unit": "m'",
+    "qty": 10.75,
+    "price": 1302834
+   },
+   {
+    "id": "BIG-00701",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 693",
+    "unit": "m3",
+    "qty": 15.25,
+    "price": 786912
+   },
+   {
+    "id": "BIG-00702",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 694",
+    "unit": "m2",
+    "qty": 17.5,
+    "price": 320014
+   },
+   {
+    "id": "BIG-00703",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 695",
+    "unit": "kg",
+    "qty": 8,
+    "price": 918215
+   },
+   {
+    "id": "BIG-00704",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 696",
+    "unit": "m'",
+    "qty": 6.25,
+    "price": 1534333
+   },
+   {
+    "id": "BIG-00705",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 697",
+    "unit": "m3",
+    "qty": 8.75,
+    "price": 1446962
+   },
+   {
+    "id": "BIG-00706",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 698",
+    "unit": "m2",
+    "qty": 26.25,
+    "price": 1796714
+   },
+   {
+    "id": "BIG-00707",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 699",
+    "unit": "kg",
+    "qty": 1.75,
+    "price": 362537
+   },
+   {
+    "id": "BIG-00708",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 700",
+    "unit": "m'",
+    "qty": 9.75,
+    "price": 2173320
+   },
+   {
+    "id": "BIG-00709",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 701 - bervolume",
+    "unit": "m3",
+    "price": 1446104,
+    "vol": [
+     {
+      "id": "BIG-V0701",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 9,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00710",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 702",
+    "unit": "m2",
+    "qty": 15.75,
+    "price": 182034
+   },
+   {
+    "id": "BIG-00711",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 703",
+    "unit": "kg",
+    "qty": 5,
+    "price": 484819
+   },
+   {
+    "id": "BIG-00712",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 704",
+    "unit": "m'",
+    "qty": 15.75,
+    "price": 1043774
+   },
+   {
+    "id": "BIG-00713",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 705",
+    "unit": "m3",
+    "qty": 23.25,
+    "price": 194632
+   },
+   {
+    "id": "BIG-00714",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 706",
+    "unit": "m2",
+    "qty": 14.25,
+    "price": 1486158
+   },
+   {
+    "id": "BIG-00715",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 707",
+    "unit": "kg",
+    "qty": 2.5,
+    "price": 1689181
+   },
+   {
+    "id": "BIG-00716",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 708",
+    "unit": "m'",
+    "qty": 27.75,
+    "price": 1037008
+   },
+   {
+    "id": "BIG-00717",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 709",
+    "unit": "m3",
+    "qty": 29.5,
+    "price": 132285
+   },
+   {
+    "id": "BIG-00718",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 710",
+    "unit": "m2",
+    "qty": 12.75,
+    "price": 345199
+   },
+   {
+    "id": "BIG-00719",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 711 - bervolume",
+    "unit": "kg",
+    "price": 811527,
+    "vol": [
+     {
+      "id": "BIG-V0711",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 10,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00720",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 712",
+    "unit": "m'",
+    "qty": 4.75,
+    "price": 1866356
+   },
+   {
+    "id": "BIG-00721",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 713",
+    "unit": "m3",
+    "qty": 7.5,
+    "price": 470432
+   },
+   {
+    "id": "BIG-00722",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 714",
+    "unit": "m2",
+    "qty": 27.75,
+    "price": 2450886
+   },
+   {
+    "id": "BIG-00723",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 715",
+    "unit": "kg",
+    "qty": 7.5,
+    "price": 1736737
+   },
+   {
+    "id": "BIG-00724",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 716",
+    "unit": "m'",
+    "qty": 26.5,
+    "price": 1571863
+   },
+   {
+    "id": "BIG-00725",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 717",
+    "unit": "m3",
+    "qty": 22.5,
+    "price": 1884260
+   },
+   {
+    "id": "BIG-00726",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 718",
+    "unit": "m2",
+    "qty": 23.75,
+    "price": 1530249
+   },
+   {
+    "id": "BIG-00727",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 719",
+    "unit": "kg",
+    "qty": 21,
+    "price": 965855
+   },
+   {
+    "id": "BIG-00728",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 720",
+    "unit": "m'",
+    "qty": 18.75,
+    "price": 574968
+   },
+   {
+    "id": "BIG-00729",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 721 - bervolume",
+    "unit": "m3",
+    "price": 554964,
+    "vol": [
+     {
+      "id": "BIG-V0721",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 2,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00730",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 722",
+    "unit": "m2",
+    "qty": 26,
+    "price": 2075310
+   },
+   {
+    "id": "BIG-00731",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 723",
+    "unit": "kg",
+    "qty": 23.75,
+    "price": 933271
+   },
+   {
+    "id": "BIG-00732",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 724",
+    "unit": "m'",
+    "qty": 26.25,
+    "price": 1083195
+   },
+   {
+    "id": "BIG-00733",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 725",
+    "unit": "m3",
+    "qty": 13,
+    "price": 361931
+   },
+   {
+    "id": "BIG-00734",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 726",
+    "unit": "m2",
+    "qty": 30.25,
+    "price": 1422768
+   },
+   {
+    "id": "BIG-00735",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 727",
+    "unit": "kg",
+    "qty": 15.25,
+    "price": 673914
+   },
+   {
+    "id": "BIG-00736",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 728",
+    "unit": "m'",
+    "qty": 16.25,
+    "price": 1844841
+   },
+   {
+    "id": "BIG-00737",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 729",
+    "unit": "m3",
+    "qty": 11,
+    "price": 2424927
+   },
+   {
+    "id": "BIG-00738",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 730",
+    "unit": "m2",
+    "qty": 14.25,
+    "price": 783686
+   },
+   {
+    "id": "BIG-00739",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 731 - bervolume",
+    "unit": "kg",
+    "price": 2240438,
+    "vol": [
+     {
+      "id": "BIG-V0731",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 3,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00740",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 732",
+    "unit": "m'",
+    "qty": 22.75,
+    "price": 253659
+   },
+   {
+    "id": "BIG-00741",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 733",
+    "unit": "m3",
+    "qty": 30.25,
+    "price": 796290
+   },
+   {
+    "id": "BIG-00742",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 734",
+    "unit": "m2",
+    "qty": 18,
+    "price": 2023181
+   },
+   {
+    "id": "BIG-00743",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 735",
+    "unit": "kg",
+    "qty": 20.5,
+    "price": 1670409
+   },
+   {
+    "id": "BIG-00744",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 736",
+    "unit": "m'",
+    "qty": 26.5,
+    "price": 1803551
+   },
+   {
+    "id": "BIG-00745",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 737",
+    "unit": "m3",
+    "qty": 27.25,
+    "price": 1103111
+   },
+   {
+    "id": "BIG-00746",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 738",
+    "unit": "m2",
+    "qty": 22.5,
+    "price": 2190112
+   },
+   {
+    "id": "BIG-00747",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 739",
+    "unit": "kg",
+    "qty": 16.75,
+    "price": 503492
+   },
+   {
+    "id": "BIG-00748",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 740",
+    "unit": "m'",
+    "qty": 28.75,
+    "price": 893252
+   },
+   {
+    "id": "BIG-00749",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 741 - bervolume",
+    "unit": "m3",
+    "price": 2139425,
+    "vol": [
+     {
+      "id": "BIG-V0741",
+      "ket": "Dimensi sintetis",
+      "kind": "pl",
+      "n": 1,
+      "p": 4,
+      "l": 1
+     }
+    ]
+   },
+   {
+    "id": "BIG-00750",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 742",
+    "unit": "m2",
+    "qty": 18.5,
+    "price": 196761
+   },
+   {
+    "id": "BIG-00751",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 743",
+    "unit": "kg",
+    "qty": 12.5,
+    "price": 1848639
+   },
+   {
+    "id": "BIG-00752",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 744",
+    "unit": "m'",
+    "qty": 10,
+    "price": 181018
+   },
+   {
+    "id": "BIG-00753",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 745",
+    "unit": "m3",
+    "qty": 25.25,
+    "price": 408399
+   },
+   {
+    "id": "BIG-00754",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 746",
+    "unit": "m2",
+    "qty": 25.25,
+    "price": 1248531
+   },
+   {
+    "id": "BIG-00755",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 747",
+    "unit": "kg",
+    "qty": 9.75,
+    "price": 601277
+   },
+   {
+    "id": "BIG-00756",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 748",
+    "unit": "m'",
+    "qty": 22,
+    "price": 1289316
+   },
+   {
+    "id": "BIG-00757",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 749",
+    "unit": "m3",
+    "qty": 17.5,
+    "price": 814517
+   },
+   {
+    "id": "BIG-00758",
+    "level": 1,
+    "type": "item",
+    "name": "[SINTETIS] Pekerjaan besar 750",
+    "unit": "m2",
+    "qty": 26.75,
+    "price": 2223623
+   }
+  ],
+  "notes": {},
+  "sched": {},
+  "prog": {},
+  "act": {},
+  "hasModel": false
+ }
+}

@@ -1,0 +1,60 @@
+{
+  "branch": "arena/feffce3f-titik-rancang-estimator",
+  "pr": 1,
+  "implementationCheckpoint": "63d3cc8",
+  "workers": {
+    "agents": 1,
+    "subAgents": 0,
+    "cpu": 2,
+    "parallelShellSlotsUsed": 2,
+    "activeAtCheckpoint": 0
+  },
+  "verified": {
+    "p9Acceptance": {
+      "passed": 41,
+      "failed": 0
+    },
+    "historicalAtAuditCommit": {
+      "passed": 2,
+      "failed": 0
+    },
+    "volumeDomain": {
+      "passed": 212,
+      "failed": 0
+    },
+    "kendali": {
+      "passed": 25,
+      "failed": 0
+    },
+    "schemaN6": {
+      "passed": 31,
+      "failed": 0
+    },
+    "chromiumCatalogChecks": {
+      "passed": 23,
+      "failed": 0
+    },
+    "desktopContracts": {
+      "passed": 5,
+      "failed": 5
+    }
+  },
+  "criticalPath": [
+    "P0-02",
+    "P0-03",
+    "P0-04",
+    "P0-05",
+    "G0-01"
+  ],
+  "blocked": [
+    "Windows native",
+    "Rust executable parity",
+    "installer and authorized assets"
+  ],
+  "next": [
+    "Exercise Document 29 scope in browser and inspect the physical PDF",
+    "Implement serialized asynchronous browser project transactions",
+    "Map independent work to activities and share scope with Document 29"
+  ],
+  "releaseReady": false
+}

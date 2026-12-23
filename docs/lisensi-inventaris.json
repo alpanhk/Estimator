@@ -1,0 +1,7529 @@
+{
+  "schema": "tr-license-inventory/1",
+  "generator": "scripts/license/inventory.mjs",
+  "platform": "x86_64-pc-windows-msvc",
+  "sources": [
+    {
+      "id": "app",
+      "ecosystem": "cargo",
+      "manifest": "app/Cargo.toml",
+      "lockfile": "app/Cargo.lock",
+      "manifestSha256": "b5ab07f62e9761b880ccf30ce51785b0593760940347c74e50b1ed01b1d4ad5c",
+      "lockfileSha256": "631165362d4949f04aae0adb6888cc25d87627ac450871b0649736f03ccb14c3",
+      "platform": "x86_64-pc-windows-msvc",
+      "distributed": true,
+      "direct": {
+        "dependencies": [
+          "anyhow",
+          "calamine",
+          "chrono",
+          "csv",
+          "eframe",
+          "egui_extras",
+          "lopdf",
+          "png",
+          "quick-xml",
+          "rfd",
+          "rusqlite",
+          "rust_xlsxwriter",
+          "serde",
+          "serde_json",
+          "ttf-parser",
+          "uuid",
+          "zip"
+        ],
+        "buildDependencies": [],
+        "devDependencies": []
+      },
+      "componentCount": 192,
+      "excludedCount": 20
+    },
+    {
+      "id": "studio",
+      "ecosystem": "cargo",
+      "manifest": "app/studio/src-tauri/Cargo.toml",
+      "lockfile": "app/studio/src-tauri/Cargo.lock",
+      "manifestSha256": "977bc32be140b0e7728ed0eaf7c56a89abe1b2a3d34c3e4e5ee74a052de04cd6",
+      "lockfileSha256": "6395bc022d8d9ae41b872a3b5744d3b945465e285a463ea0380a2f04b4347288",
+      "platform": "x86_64-pc-windows-msvc",
+      "distributed": true,
+      "direct": {
+        "dependencies": [
+          "anyhow",
+          "next_compute",
+          "next_migrate_copy",
+          "next_xlsx",
+          "rfd",
+          "rusqlite",
+          "serde",
+          "serde_json",
+          "sha2",
+          "tauri",
+          "tr_estimator"
+        ],
+        "buildDependencies": [
+          "tauri-build"
+        ],
+        "devDependencies": []
+      },
+      "componentCount": 323,
+      "excludedCount": 30
+    },
+    {
+      "id": "next_compute",
+      "ecosystem": "cargo",
+      "manifest": "app/studio/next_compute/Cargo.toml",
+      "lockfile": "app/studio/next_compute/Cargo.lock",
+      "manifestSha256": "c8cdb7b04a5d2f8adf4147b7caee93fabb86773f7797bfea946742db32077d01",
+      "lockfileSha256": "66d74ef2696b3683e5981e291f5cb5972141872cc5afa8377c6ba2cb365e6ace",
+      "platform": "x86_64-pc-windows-msvc",
+      "distributed": true,
+      "direct": {
+        "dependencies": [
+          "serde",
+          "serde_json"
+        ],
+        "buildDependencies": [],
+        "devDependencies": [
+          "serde_json"
+        ]
+      },
+      "componentCount": 11,
+      "excludedCount": 0
+    },
+    {
+      "id": "next_migrate_copy",
+      "ecosystem": "cargo",
+      "manifest": "app/studio/next_migrate_copy/Cargo.toml",
+      "lockfile": "app/studio/next_migrate_copy/Cargo.lock",
+      "manifestSha256": "e0fe63d4edbee15a5556cefe328ea030e403cf26a7c54f0b03b0d962b43c1cfe",
+      "lockfileSha256": "a746a8ecdadd0d4a27316924b7ef78bff6b6eb131cff2b45d987500d0ce401a5",
+      "platform": "x86_64-pc-windows-msvc",
+      "distributed": true,
+      "direct": {
+        "dependencies": [
+          "rusqlite",
+          "serde_json",
+          "tr_estimator"
+        ],
+        "buildDependencies": [],
+        "devDependencies": [
+          "rusqlite",
+          "serde_json"
+        ]
+      },
+      "componentCount": 192,
+      "excludedCount": 20
+    },
+    {
+      "id": "next_xlsx",
+      "ecosystem": "cargo",
+      "manifest": "app/studio/next_xlsx/Cargo.toml",
+      "lockfile": "app/studio/next_xlsx/Cargo.lock",
+      "manifestSha256": "df90cd07c58e3c923e9ff46021bd097ed870e522ff595d57b34bc8fa2ecd6058",
+      "lockfileSha256": "68f2b5795038855fd368424181f9e29c0148f53dd21882a98928ac1900159345",
+      "platform": "x86_64-pc-windows-msvc",
+      "distributed": true,
+      "direct": {
+        "dependencies": [
+          "calamine",
+          "serde",
+          "serde_json",
+          "tr_estimator"
+        ],
+        "buildDependencies": [],
+        "devDependencies": [
+          "next_compute",
+          "rust_xlsxwriter"
+        ]
+      },
+      "componentCount": 192,
+      "excludedCount": 21
+    },
+    {
+      "id": "window_harness",
+      "ecosystem": "cargo",
+      "manifest": "scripts/window-plan/harness/Cargo.toml",
+      "lockfile": "scripts/window-plan/harness/Cargo.lock",
+      "manifestSha256": "186b69a2d4252d83424d3b536d4ca77e112d6e6ca787adbba323405fbfd78913",
+      "lockfileSha256": "04e05ee50e03e38c132d38dc39d6e97de54fe8f8328956b80ce1f42af276ba25",
+      "platform": "x86_64-pc-windows-msvc",
+      "distributed": false,
+      "direct": {
+        "dependencies": [],
+        "buildDependencies": [],
+        "devDependencies": []
+      },
+      "componentCount": 0,
+      "excludedCount": 0
+    },
+    {
+      "id": "next_web",
+      "ecosystem": "npm",
+      "manifest": "app/next/package.json",
+      "lockfile": "app/next/package-lock.json",
+      "manifestSha256": "4823bcb4ab8684170c9093bda744ef01384e49f8176c19a1a0e189db67d3c972",
+      "lockfileSha256": "fcd1491722c5cd5b50b2c9f874df141f2a92fd3125279988661fac996dab652c",
+      "platform": null,
+      "distributed": true,
+      "direct": {
+        "dependencies": [
+          "lucide-react",
+          "next",
+          "react",
+          "react-dom"
+        ],
+        "buildDependencies": [],
+        "devDependencies": [
+          "@tailwindcss/postcss",
+          "@types/node",
+          "@types/react",
+          "@types/react-dom",
+          "esbuild",
+          "eslint",
+          "eslint-config-next",
+          "postcss",
+          "tailwindcss",
+          "typescript"
+        ]
+      },
+      "componentCount": 55,
+      "excludedCount": 405
+    }
+  ],
+  "ownPackages": [
+    {
+      "name": "next_compute",
+      "version": "0.1.0",
+      "usedBy": [
+        "studio",
+        "next_compute"
+      ]
+    },
+    {
+      "name": "next_migrate_copy",
+      "version": "0.1.0",
+      "usedBy": [
+        "studio",
+        "next_migrate_copy"
+      ]
+    },
+    {
+      "name": "next_xlsx",
+      "version": "0.1.0",
+      "usedBy": [
+        "studio",
+        "next_xlsx"
+      ]
+    },
+    {
+      "name": "nextjs-postgresql-template",
+      "version": "(tanpa versi)",
+      "usedBy": [
+        "next_web"
+      ]
+    },
+    {
+      "name": "tr_estimator",
+      "version": "4.0.0",
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ]
+    },
+    {
+      "name": "tr_studio",
+      "version": "5.6.0",
+      "usedBy": [
+        "studio"
+      ]
+    },
+    {
+      "name": "window-plan-harness",
+      "version": "0.1.0",
+      "usedBy": [
+        "window_harness"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "ecosystem": "npm",
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "license": "MIT",
+      "owner": "upstream:@emnapi/runtime",
+      "source": "https://registry.npmjs.org/@emnapi/runtime",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/colour",
+      "version": "1.1.0",
+      "license": "MIT",
+      "owner": "upstream:@img/colour",
+      "source": "https://registry.npmjs.org/@img/colour",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-darwin-arm64",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-darwin-arm64",
+      "source": "https://registry.npmjs.org/@img/sharp-darwin-arm64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-darwin-x64",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-darwin-x64",
+      "source": "https://registry.npmjs.org/@img/sharp-darwin-x64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-freebsd-wasm32",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-freebsd-wasm32",
+      "source": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-darwin-arm64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-libvips-darwin-arm64",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-darwin-x64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-libvips-darwin-x64",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-darwin-x64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-arm",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-libvips-linux-arm",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-arm64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-libvips-linux-arm64",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-ppc64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-libvips-linux-ppc64",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-ppc64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-riscv64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-libvips-linux-riscv64",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-riscv64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-s390x",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-libvips-linux-s390x",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-s390x",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-libvips-linux-x64",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linux-x64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linuxmusl-arm64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-libvips-linuxmusl-arm64",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-arm64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-libvips-linuxmusl-x64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-libvips-linuxmusl-x64",
+      "source": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-x64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-arm",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-linux-arm",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-arm",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-arm64",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-linux-arm64",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-arm64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-ppc64",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-linux-ppc64",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-ppc64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-riscv64",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-linux-riscv64",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-riscv64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-s390x",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-linux-s390x",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-s390x",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linux-x64",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-linux-x64",
+      "source": "https://registry.npmjs.org/@img/sharp-linux-x64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linuxmusl-arm64",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-linuxmusl-arm64",
+      "source": "https://registry.npmjs.org/@img/sharp-linuxmusl-arm64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-linuxmusl-x64",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-linuxmusl-x64",
+      "source": "https://registry.npmjs.org/@img/sharp-linuxmusl-x64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-wasm32",
+      "version": "0.35.6",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+      "owner": "upstream:@img/sharp-wasm32",
+      "source": "https://registry.npmjs.org/@img/sharp-wasm32",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-webcontainers-wasm32",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:@img/sharp-webcontainers-wasm32",
+      "source": "https://registry.npmjs.org/@img/sharp-webcontainers-wasm32",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-win32-arm64",
+      "version": "0.35.6",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-win32-arm64",
+      "source": "https://registry.npmjs.org/@img/sharp-win32-arm64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-win32-ia32",
+      "version": "0.35.6",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-win32-ia32",
+      "source": "https://registry.npmjs.org/@img/sharp-win32-ia32",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@img/sharp-win32-x64",
+      "version": "0.35.6",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "owner": "upstream:@img/sharp-win32-x64",
+      "source": "https://registry.npmjs.org/@img/sharp-win32-x64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/env",
+      "version": "16.4.6",
+      "license": "MIT",
+      "owner": "upstream:@next/env",
+      "source": "https://registry.npmjs.org/@next/env",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-darwin-arm64",
+      "version": "16.4.6",
+      "license": "MIT",
+      "owner": "upstream:@next/swc-darwin-arm64",
+      "source": "https://registry.npmjs.org/@next/swc-darwin-arm64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-darwin-x64",
+      "version": "16.4.6",
+      "license": "MIT",
+      "owner": "upstream:@next/swc-darwin-x64",
+      "source": "https://registry.npmjs.org/@next/swc-darwin-x64",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-linux-arm64-gnu",
+      "version": "16.4.6",
+      "license": "MIT",
+      "owner": "upstream:@next/swc-linux-arm64-gnu",
+      "source": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-linux-arm64-musl",
+      "version": "16.4.6",
+      "license": "MIT",
+      "owner": "upstream:@next/swc-linux-arm64-musl",
+      "source": "https://registry.npmjs.org/@next/swc-linux-arm64-musl",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-linux-x64-gnu",
+      "version": "16.4.6",
+      "license": "MIT",
+      "owner": "upstream:@next/swc-linux-x64-gnu",
+      "source": "https://registry.npmjs.org/@next/swc-linux-x64-gnu",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-linux-x64-musl",
+      "version": "16.4.6",
+      "license": "MIT",
+      "owner": "upstream:@next/swc-linux-x64-musl",
+      "source": "https://registry.npmjs.org/@next/swc-linux-x64-musl",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-win32-arm64-msvc",
+      "version": "16.4.6",
+      "license": "MIT",
+      "owner": "upstream:@next/swc-win32-arm64-msvc",
+      "source": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@next/swc-win32-x64-msvc",
+      "version": "16.4.6",
+      "license": "MIT",
+      "owner": "upstream:@next/swc-win32-x64-msvc",
+      "source": "https://registry.npmjs.org/@next/swc-win32-x64-msvc",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@swc/helpers",
+      "version": "0.5.23",
+      "license": "Apache-2.0",
+      "owner": "upstream:@swc/helpers",
+      "source": "https://registry.npmjs.org/@swc/helpers",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "installer",
+      "name": "Microsoft Edge WebView2 Runtime",
+      "version": "evergreen / offline",
+      "license": "Proprietary-Microsoft",
+      "owner": "Microsoft",
+      "source": "https://developer.microsoft.com/microsoft-edge/webview2/",
+      "evidence": [
+        "installer/tauri.bundle.conf.json",
+        "installer/tauri.bundle.offline.conf.json",
+        "installer/README-INSTALLER.md"
+      ],
+      "notes": "Varian online menyematkan bootstrapper; varian offline menyematkan installer WebView2. Sertakan istilah lisensi Microsoft pada notices/installer.",
+      "usedBy": [],
+      "status": "PERLU_TINDAKAN",
+      "attribution": "periksa"
+    },
+    {
+      "ecosystem": "installer",
+      "name": "NSIS",
+      "version": "(melalui Tauri)",
+      "license": "Zlib",
+      "owner": "NSIS contributors",
+      "source": "https://nsis.sourceforge.io/",
+      "evidence": [
+        "installer/tauri.bundle.conf.json",
+        "installer/tauri.bundle.offline.conf.json"
+      ],
+      "notes": "Pembuat installer NSIS dipanggil oleh Tauri saat build.",
+      "usedBy": [],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ab_glyph",
+      "version": "0.2.33",
+      "license": "Apache-2.0",
+      "owner": "upstream:ab_glyph",
+      "source": "https://github.com/alexheretic/ab-glyph",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ab_glyph_rasterizer",
+      "version": "0.1.10",
+      "license": "Apache-2.0",
+      "owner": "upstream:ab_glyph_rasterizer",
+      "source": "https://github.com/alexheretic/ab-glyph",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "adler2",
+      "version": "2.0.1",
+      "license": "0BSD OR MIT OR Apache-2.0",
+      "owner": "upstream:adler2",
+      "source": "https://github.com/oyvindln/adler2",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "aes",
+      "version": "0.8.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:aes",
+      "source": "https://github.com/RustCrypto/block-ciphers",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ahash",
+      "version": "0.8.17",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:ahash",
+      "source": "https://github.com/tkaitchuck/ahash",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "aho-corasick",
+      "version": "1.1.5",
+      "license": "Unlicense OR MIT",
+      "owner": "upstream:aho-corasick",
+      "source": "https://github.com/BurntSushi/aho-corasick",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "alloc-no-stdlib",
+      "version": "3.0.0",
+      "license": "BSD-3-Clause",
+      "owner": "upstream:alloc-no-stdlib",
+      "source": "https://github.com/dropbox/rust-alloc-no-stdlib",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "alloc-stdlib",
+      "version": "0.3.0",
+      "license": "BSD-3-Clause",
+      "owner": "upstream:alloc-stdlib",
+      "source": "https://github.com/dropbox/rust-alloc-no-stdlib",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "anyhow",
+      "version": "1.0.105",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:anyhow",
+      "source": "https://github.com/dtolnay/anyhow",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "arboard",
+      "version": "3.7.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:arboard",
+      "source": "https://github.com/1Password/arboard",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "atoi_simd",
+      "version": "0.16.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:atoi_simd",
+      "source": "https://github.com/RoDmitry/atoi_simd",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "base64",
+      "version": "0.23.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:base64",
+      "source": "https://github.com/marshallpierce/rust-base64",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "baseline-browser-mapping",
+      "version": "2.11.44",
+      "license": "Apache-2.0",
+      "owner": "upstream:baseline-browser-mapping",
+      "source": "https://registry.npmjs.org/baseline-browser-mapping",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bit-set",
+      "version": "0.11.1",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:bit-set",
+      "source": "https://github.com/contain-rs/bit-vec",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bit-vec",
+      "version": "0.10.2",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:bit-vec",
+      "source": "https://github.com/contain-rs/bit-vec",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bitflags",
+      "version": "2.13.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:bitflags",
+      "source": "https://github.com/bitflags/bitflags",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "block-buffer",
+      "version": "0.10.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:block-buffer",
+      "source": "https://github.com/RustCrypto/utils",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "block-buffer",
+      "version": "0.12.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:block-buffer",
+      "source": "https://github.com/RustCrypto/utils",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "block-padding",
+      "version": "0.3.3",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:block-padding",
+      "source": "https://github.com/RustCrypto/utils",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "brotli",
+      "version": "9.1.5",
+      "license": "BSD-3-Clause AND MIT",
+      "owner": "upstream:brotli",
+      "source": "https://github.com/dropbox/rust-brotli",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "brotli-decompressor",
+      "version": "6.4.2",
+      "license": "BSD-3-Clause/MIT",
+      "owner": "upstream:brotli-decompressor",
+      "source": "https://github.com/dropbox/rust-brotli-decompressor",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bumpalo",
+      "version": "3.20.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:bumpalo",
+      "source": "https://github.com/fitzgen/bumpalo",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bytecount",
+      "version": "0.6.9",
+      "license": "Apache-2.0/MIT",
+      "owner": "upstream:bytecount",
+      "source": "https://github.com/llogiq/bytecount",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "owner": "upstream:bytemuck",
+      "source": "https://github.com/Lokathor/bytemuck",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bytemuck_derive",
+      "version": "1.12.1",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "owner": "upstream:bytemuck_derive",
+      "source": "https://github.com/Lokathor/bytemuck",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "byteorder",
+      "version": "1.5.1",
+      "license": "Unlicense OR MIT",
+      "owner": "upstream:byteorder",
+      "source": "https://github.com/BurntSushi/byteorder",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "byteorder-lite",
+      "version": "0.1.0",
+      "license": "Unlicense OR MIT",
+      "owner": "upstream:byteorder-lite",
+      "source": "https://github.com/image-rs/byteorder-lite",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bytes",
+      "version": "1.12.2",
+      "license": "MIT",
+      "owner": "upstream:bytes",
+      "source": "https://github.com/tokio-rs/bytes",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "calamine",
+      "version": "0.31.0",
+      "license": "MIT",
+      "owner": "upstream:calamine",
+      "source": "https://github.com/tafia/calamine",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "camino",
+      "version": "1.2.6",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:camino",
+      "source": "https://github.com/camino-rs/camino",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "caniuse-lite",
+      "version": "1.0.30001834",
+      "license": "CC-BY-4.0",
+      "owner": "upstream:caniuse-lite",
+      "source": "https://registry.npmjs.org/caniuse-lite",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cargo-platform",
+      "version": "0.3.3",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:cargo-platform",
+      "source": "https://github.com/rust-lang/cargo",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cargo_metadata",
+      "version": "0.23.1",
+      "license": "MIT",
+      "owner": "upstream:cargo_metadata",
+      "source": "https://github.com/oli-obk/cargo_metadata",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cbc",
+      "version": "0.1.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:cbc",
+      "source": "https://github.com/RustCrypto/block-modes",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cfb",
+      "version": "0.14.0",
+      "license": "MIT",
+      "owner": "upstream:cfb",
+      "source": "https://github.com/mdsteele/rust-cfb",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cfg-if",
+      "version": "1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:cfg-if",
+      "source": "https://github.com/rust-lang/cfg-if",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "chrono",
+      "version": "0.4.46",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:chrono",
+      "source": "https://github.com/chronotope/chrono",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cipher",
+      "version": "0.4.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:cipher",
+      "source": "https://github.com/RustCrypto/traits",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "client-only",
+      "version": "0.0.1",
+      "license": "MIT",
+      "owner": "upstream:client-only",
+      "source": "https://registry.npmjs.org/client-only",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "clipboard-win",
+      "version": "5.5.0",
+      "license": "BSL-1.0",
+      "owner": "upstream:clipboard-win",
+      "source": "https://github.com/DoumanAsh/clipboard-win",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "codepage",
+      "version": "0.1.3",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:codepage",
+      "source": "https://github.com/hsivonen/codepage",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "const-oid",
+      "version": "0.10.3",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:const-oid",
+      "source": "https://github.com/RustCrypto/formats",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cookie",
+      "version": "0.18.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:cookie",
+      "source": "https://github.com/SergioBenitez/cookie-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "core_detect",
+      "version": "1.0.0",
+      "license": "MIT/Apache-2.0",
+      "owner": "upstream:core_detect",
+      "source": "https://github.com/thomcc/core_detect",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cpufeatures",
+      "version": "0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:cpufeatures",
+      "source": "https://github.com/RustCrypto/utils",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cpufeatures",
+      "version": "0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:cpufeatures",
+      "source": "https://github.com/RustCrypto/utils",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:crc32fast",
+      "source": "https://github.com/srijs/rust-crc32fast",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "crossbeam-channel",
+      "version": "0.5.17",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:crossbeam-channel",
+      "source": "https://github.com/crossbeam-rs/crossbeam",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "crossbeam-utils",
+      "version": "0.8.23",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:crossbeam-utils",
+      "source": "https://github.com/crossbeam-rs/crossbeam",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "crypto-common",
+      "version": "0.1.7",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:crypto-common",
+      "source": "https://github.com/RustCrypto/traits",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "crypto-common",
+      "version": "0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:crypto-common",
+      "source": "https://github.com/RustCrypto/traits",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cssparser",
+      "version": "0.38.0",
+      "license": "MPL-2.0",
+      "owner": "upstream:cssparser",
+      "source": "https://github.com/servo/rust-cssparser",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cssparser-macros",
+      "version": "0.7.1",
+      "license": "MPL-2.0",
+      "owner": "upstream:cssparser-macros",
+      "source": "https://github.com/servo/rust-cssparser",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "csv",
+      "version": "1.4.0",
+      "license": "Unlicense/MIT",
+      "owner": "upstream:csv",
+      "source": "https://github.com/BurntSushi/rust-csv",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "csv-core",
+      "version": "0.1.13",
+      "license": "Unlicense/MIT",
+      "owner": "upstream:csv-core",
+      "source": "https://github.com/BurntSushi/rust-csv",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ctor",
+      "version": "1.0.14",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:ctor",
+      "source": "https://github.com/mmastrac/linktime",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cursor-icon",
+      "version": "1.2.0",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "owner": "upstream:cursor-icon",
+      "source": "https://github.com/rust-windowing/cursor-icon",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "darling",
+      "version": "0.24.1",
+      "license": "MIT",
+      "owner": "upstream:darling",
+      "source": "https://github.com/TedDriggs/darling",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "darling_core",
+      "version": "0.24.1",
+      "license": "MIT",
+      "owner": "upstream:darling_core",
+      "source": "https://github.com/TedDriggs/darling",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "darling_macro",
+      "version": "0.24.1",
+      "license": "MIT",
+      "owner": "upstream:darling_macro",
+      "source": "https://github.com/TedDriggs/darling",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "debug_unsafe",
+      "version": "0.1.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:debug_unsafe",
+      "source": "https://github.com/RoDmitry/debug_unsafe",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "deranged",
+      "version": "0.5.9",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:deranged",
+      "source": "https://github.com/jhpratt/deranged",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "derive_more",
+      "version": "2.1.1",
+      "license": "MIT",
+      "owner": "upstream:derive_more",
+      "source": "https://github.com/JelteF/derive_more",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "derive_more-impl",
+      "version": "2.1.1",
+      "license": "MIT",
+      "owner": "upstream:derive_more-impl",
+      "source": "https://github.com/JelteF/derive_more",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "license": "Apache-2.0",
+      "owner": "upstream:detect-libc",
+      "source": "https://registry.npmjs.org/detect-libc",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "digest",
+      "version": "0.10.7",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:digest",
+      "source": "https://github.com/RustCrypto/traits",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "digest",
+      "version": "0.11.3",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:digest",
+      "source": "https://github.com/RustCrypto/traits",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dirs",
+      "version": "7.0.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:dirs",
+      "source": "https://codeberg.org/dirs/dirs-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dirs-sys",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:dirs-sys",
+      "source": "https://github.com/dirs-dev/dirs-sys-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "displaydoc",
+      "version": "0.2.7",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:displaydoc",
+      "source": "https://github.com/yaahc/displaydoc",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "document-features",
+      "version": "0.2.12",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:document-features",
+      "source": "https://github.com/slint-ui/document-features",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dom_query",
+      "version": "0.30.0",
+      "license": "MIT",
+      "owner": "upstream:dom_query",
+      "source": "https://github.com/niklak/dom_query",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dpi",
+      "version": "0.1.2",
+      "license": "Apache-2.0 AND MIT",
+      "owner": "upstream:dpi",
+      "source": "https://github.com/rust-windowing/winit",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dtoa",
+      "version": "1.0.11",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:dtoa",
+      "source": "https://github.com/dtolnay/dtoa",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dtoa-short",
+      "version": "0.3.5",
+      "license": "MPL-2.0",
+      "owner": "upstream:dtoa-short",
+      "source": "https://github.com/upsuper/dtoa-short",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dunce",
+      "version": "1.0.5",
+      "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+      "owner": "upstream:dunce",
+      "source": "https://gitlab.com/kornelski/dunce",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dyn-clone",
+      "version": "1.0.20",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:dyn-clone",
+      "source": "https://github.com/dtolnay/dyn-clone",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ecb",
+      "version": "0.1.2",
+      "license": "MIT",
+      "owner": "upstream:ecb",
+      "source": "https://github.com/magic-akari/ecb",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ecolor",
+      "version": "0.31.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:ecolor",
+      "source": "https://github.com/emilk/egui",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "eframe",
+      "version": "0.31.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:eframe",
+      "source": "https://github.com/emilk/egui/tree/master/crates/eframe",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "egui",
+      "version": "0.31.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:egui",
+      "source": "https://github.com/emilk/egui",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "egui-winit",
+      "version": "0.31.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:egui-winit",
+      "source": "https://github.com/emilk/egui/tree/master/crates/egui-winit",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "egui_extras",
+      "version": "0.31.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:egui_extras",
+      "source": "https://github.com/emilk/egui",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "egui_glow",
+      "version": "0.31.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:egui_glow",
+      "source": "https://github.com/emilk/egui/tree/master/crates/egui_glow",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "emath",
+      "version": "0.31.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:emath",
+      "source": "https://github.com/emilk/egui/tree/master/crates/emath",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "encoding_rs",
+      "version": "0.8.44",
+      "license": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+      "owner": "upstream:encoding_rs",
+      "source": "https://github.com/hsivonen/encoding_rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "enum-map",
+      "version": "2.7.3",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:enum-map",
+      "source": "https://codeberg.org/xfix/enum-map",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "enum-map-derive",
+      "version": "0.17.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:enum-map-derive",
+      "source": "https://codeberg.org/xfix/enum-map",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "epaint",
+      "version": "0.31.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:epaint",
+      "source": "https://github.com/emilk/egui/tree/master/crates/epaint",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "epaint_default_fonts",
+      "version": "0.31.1",
+      "license": "(MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0",
+      "owner": "upstream:epaint_default_fonts",
+      "source": "https://github.com/emilk/egui/tree/master/crates/epaint_default_fonts",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "equivalent",
+      "version": "1.0.3",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:equivalent",
+      "source": "https://github.com/indexmap-rs/equivalent",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "erased-serde",
+      "version": "0.4.11",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:erased-serde",
+      "source": "https://github.com/dtolnay/erased-serde",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "error-code",
+      "version": "3.4.0",
+      "license": "BSL-1.0",
+      "owner": "upstream:error-code",
+      "source": "https://github.com/DoumanAsh/error-code",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "fallible-iterator",
+      "version": "0.3.0",
+      "license": "MIT/Apache-2.0",
+      "owner": "upstream:fallible-iterator",
+      "source": "https://github.com/sfackler/rust-fallible-iterator",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "fallible-streaming-iterator",
+      "version": "0.1.9",
+      "license": "MIT/Apache-2.0",
+      "owner": "upstream:fallible-streaming-iterator",
+      "source": "https://github.com/sfackler/fallible-streaming-iterator",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "fast-float2",
+      "version": "0.2.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:fast-float2",
+      "source": "https://github.com/Alexhuszagh/fast-float-rust",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "fastrand",
+      "version": "2.5.0",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:fastrand",
+      "source": "https://github.com/smol-rs/fastrand",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "fax",
+      "version": "0.2.7",
+      "license": "MIT",
+      "owner": "upstream:fax",
+      "source": "https://github.com/pdf-rs/fax",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "fdeflate",
+      "version": "0.3.7",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:fdeflate",
+      "source": "https://github.com/image-rs/fdeflate",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "flate2",
+      "version": "1.1.11",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:flate2",
+      "source": "https://github.com/rust-lang/flate2-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "fnv",
+      "version": "1.0.7",
+      "license": "Apache-2.0 / MIT",
+      "owner": "upstream:fnv",
+      "source": "https://github.com/servo/rust-fnv",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "foldhash",
+      "version": "0.1.5",
+      "license": "Zlib",
+      "owner": "upstream:foldhash",
+      "source": "https://github.com/orlp/foldhash",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "foldhash",
+      "version": "0.2.0",
+      "license": "Zlib",
+      "owner": "upstream:foldhash",
+      "source": "https://github.com/orlp/foldhash",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "form_urlencoded",
+      "version": "1.2.3",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:form_urlencoded",
+      "source": "https://github.com/servo/rust-url",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "generic-array",
+      "version": "0.14.7",
+      "license": "MIT",
+      "owner": "upstream:generic-array",
+      "source": "https://github.com/fizyk20/generic-array.git",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "getrandom",
+      "version": "0.3.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:getrandom",
+      "source": "https://github.com/rust-random/getrandom",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "getrandom",
+      "version": "0.4.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:getrandom",
+      "source": "https://github.com/rust-random/getrandom",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "glob",
+      "version": "0.3.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:glob",
+      "source": "https://github.com/rust-lang/glob",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "glow",
+      "version": "0.16.0",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "owner": "upstream:glow",
+      "source": "https://github.com/grovesNL/glow",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "glutin",
+      "version": "0.32.3",
+      "license": "Apache-2.0",
+      "owner": "upstream:glutin",
+      "source": "https://github.com/rust-windowing/glutin",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "glutin-winit",
+      "version": "0.5.0",
+      "license": "MIT",
+      "owner": "upstream:glutin-winit",
+      "source": "https://github.com/rust-windowing/glutin",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "glutin_egl_sys",
+      "version": "0.7.1",
+      "license": "Apache-2.0",
+      "owner": "upstream:glutin_egl_sys",
+      "source": "https://github.com/rust-windowing/glutin",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "glutin_wgl_sys",
+      "version": "0.6.1",
+      "license": "Apache-2.0",
+      "owner": "upstream:glutin_wgl_sys",
+      "source": "https://github.com/rust-windowing/glutin",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "half",
+      "version": "2.7.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:half",
+      "source": "https://github.com/VoidStarKat/half-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "hashbrown",
+      "version": "0.15.5",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:hashbrown",
+      "source": "https://github.com/rust-lang/hashbrown",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "hashbrown",
+      "version": "0.17.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:hashbrown",
+      "source": "https://github.com/rust-lang/hashbrown",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "hashlink",
+      "version": "0.10.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:hashlink",
+      "source": "https://github.com/kyren/hashlink",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "heck",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:heck",
+      "source": "https://github.com/withoutboats/heck",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "html5ever",
+      "version": "0.40.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:html5ever",
+      "source": "https://github.com/servo/html5ever",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "http",
+      "version": "1.6.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:http",
+      "source": "https://github.com/hyperium/http",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "hybrid-array",
+      "version": "0.4.16",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:hybrid-array",
+      "source": "https://github.com/RustCrypto/hybrid-array",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ico",
+      "version": "0.6.0",
+      "license": "MIT",
+      "owner": "upstream:ico",
+      "source": "https://github.com/mdsteele/rust-ico",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_collections",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "owner": "upstream:icu_collections",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_locale_core",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "owner": "upstream:icu_locale_core",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_normalizer",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "owner": "upstream:icu_normalizer",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_normalizer_data",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "owner": "upstream:icu_normalizer_data",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_properties",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "owner": "upstream:icu_properties",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_properties_data",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "owner": "upstream:icu_properties_data",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_provider",
+      "version": "2.4.0",
+      "license": "Unicode-3.0",
+      "owner": "upstream:icu_provider",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ident_case",
+      "version": "1.0.1",
+      "license": "MIT/Apache-2.0",
+      "owner": "upstream:ident_case",
+      "source": "https://github.com/TedDriggs/ident_case",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "idna",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:idna",
+      "source": "https://github.com/servo/rust-url/",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "idna_adapter",
+      "version": "1.2.2",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:idna_adapter",
+      "source": "https://github.com/hsivonen/idna_adapter",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "image",
+      "version": "0.25.10",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:image",
+      "source": "https://github.com/image-rs/image",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "indexmap",
+      "version": "2.15.0",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:indexmap",
+      "source": "https://github.com/indexmap-rs/indexmap",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "infer",
+      "version": "0.22.0",
+      "license": "MIT",
+      "owner": "upstream:infer",
+      "source": "https://github.com/bojand/infer",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "inout",
+      "version": "0.1.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:inout",
+      "source": "https://github.com/RustCrypto/utils",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "itoa",
+      "version": "1.0.19",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:itoa",
+      "source": "https://github.com/dtolnay/itoa",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "json-patch",
+      "version": "5.0.0",
+      "license": "MIT/Apache-2.0",
+      "owner": "upstream:json-patch",
+      "source": "https://github.com/idubrov/json-patch",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "jsonptr",
+      "version": "0.8.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:jsonptr",
+      "source": "https://github.com/chanced/jsonptr",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "keyboard-types",
+      "version": "0.8.3",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:keyboard-types",
+      "source": "https://github.com/rust-windowing/keyboard-types",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "libc",
+      "version": "0.2.191",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:libc",
+      "source": "https://github.com/rust-lang/libc",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "libloading",
+      "version": "0.8.9",
+      "license": "ISC",
+      "owner": "upstream:libloading",
+      "source": "https://github.com/nagisa/rust_libloading/",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "libsqlite3-sys",
+      "version": "0.32.0",
+      "license": "MIT",
+      "owner": "upstream:libsqlite3-sys",
+      "source": "https://github.com/rusqlite/rusqlite",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "litemap",
+      "version": "0.8.3",
+      "license": "Unicode-3.0",
+      "owner": "upstream:litemap",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "litrs",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:litrs",
+      "source": "https://github.com/LukasKalbertodt/litrs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "lock_api",
+      "version": "0.4.14",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:lock_api",
+      "source": "https://github.com/Amanieu/parking_lot",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "log",
+      "version": "0.4.35",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:log",
+      "source": "https://github.com/rust-lang/log",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "lopdf",
+      "version": "0.38.0",
+      "license": "MIT",
+      "owner": "upstream:lopdf",
+      "source": "https://github.com/J-F-Liu/lopdf.git",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lucide-react",
+      "version": "1.92.0",
+      "license": "ISC",
+      "owner": "upstream:lucide-react",
+      "source": "https://registry.npmjs.org/lucide-react",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": true,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "markup5ever",
+      "version": "0.40.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:markup5ever",
+      "source": "https://github.com/servo/html5ever",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "md-5",
+      "version": "0.10.6",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:md-5",
+      "source": "https://github.com/RustCrypto/hashes",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "memchr",
+      "version": "2.8.4",
+      "license": "Unlicense OR MIT",
+      "owner": "upstream:memchr",
+      "source": "https://github.com/BurntSushi/memchr",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "memoffset",
+      "version": "0.9.1",
+      "license": "MIT",
+      "owner": "upstream:memoffset",
+      "source": "https://github.com/Gilnaa/memoffset",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "mime",
+      "version": "0.3.18",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:mime",
+      "source": "https://github.com/hyperium/mime",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "mime_guess2",
+      "version": "2.3.1",
+      "license": "MIT",
+      "owner": "upstream:mime_guess2",
+      "source": "https://github.com/ttys3/mime_guess2",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "miniz_oxide",
+      "version": "0.8.9",
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "owner": "upstream:miniz_oxide",
+      "source": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "miniz_oxide",
+      "version": "0.9.1",
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "owner": "upstream:miniz_oxide",
+      "source": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "mio",
+      "version": "1.2.6",
+      "license": "MIT",
+      "owner": "upstream:mio",
+      "source": "https://github.com/tokio-rs/mio",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "moxcms",
+      "version": "0.8.2",
+      "license": "BSD-3-Clause OR Apache-2.0",
+      "owner": "upstream:moxcms",
+      "source": "https://github.com/awxkee/moxcms.git",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "muda",
+      "version": "0.22.2",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:muda",
+      "source": "https://github.com/tauri-apps/muda",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "multiversion_no_op",
+      "version": "1.0.0",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:multiversion_no_op",
+      "source": "https://github.com/hsivonen/multiversion_no_op",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "nanoid",
+      "version": "3.3.20",
+      "license": "MIT",
+      "owner": "upstream:nanoid",
+      "source": "https://registry.npmjs.org/nanoid",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "new_debug_unreachable",
+      "version": "1.0.6",
+      "license": "MIT",
+      "owner": "upstream:new_debug_unreachable",
+      "source": "https://github.com/mbrubeck/rust-debug-unreachable",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "next",
+      "version": "16.4.6",
+      "license": "MIT",
+      "owner": "upstream:next",
+      "source": "https://registry.npmjs.org/next",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": true,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "nohash-hasher",
+      "version": "0.2.0",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:nohash-hasher",
+      "source": "https://github.com/paritytech/nohash-hasher",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "nom",
+      "version": "8.0.0",
+      "license": "MIT",
+      "owner": "upstream:nom",
+      "source": "https://github.com/rust-bakery/nom",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "nom_locate",
+      "version": "5.0.0",
+      "license": "MIT",
+      "owner": "upstream:nom_locate",
+      "source": "https://github.com/fflorent/nom_locate",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "num-conv",
+      "version": "0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:num-conv",
+      "source": "https://github.com/jhpratt/num-conv",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "num-traits",
+      "version": "0.2.19",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:num-traits",
+      "source": "https://github.com/rust-num/num-traits",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "once_cell",
+      "version": "1.21.4",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:once_cell",
+      "source": "https://github.com/matklad/once_cell",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "option-ext",
+      "version": "0.2.0",
+      "license": "MPL-2.0",
+      "owner": "upstream:option-ext",
+      "source": "https://github.com/soc/option-ext.git",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "owned_ttf_parser",
+      "version": "0.25.3",
+      "license": "Apache-2.0",
+      "owner": "upstream:owned_ttf_parser",
+      "source": "https://github.com/alexheretic/owned-ttf-parser",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "parking_lot",
+      "version": "0.12.5",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:parking_lot",
+      "source": "https://github.com/Amanieu/parking_lot",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "parking_lot_core",
+      "version": "0.9.12",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:parking_lot_core",
+      "source": "https://github.com/Amanieu/parking_lot",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "percent-encoding",
+      "version": "2.3.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:percent-encoding",
+      "source": "https://github.com/servo/rust-url/",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "phf",
+      "version": "0.14.0",
+      "license": "MIT",
+      "owner": "upstream:phf",
+      "source": "https://github.com/rust-phf/rust-phf",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "phf_generator",
+      "version": "0.14.0",
+      "license": "MIT",
+      "owner": "upstream:phf_generator",
+      "source": "https://github.com/rust-phf/rust-phf",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "phf_macros",
+      "version": "0.14.0",
+      "license": "MIT",
+      "owner": "upstream:phf_macros",
+      "source": "https://github.com/rust-phf/rust-phf",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "phf_shared",
+      "version": "0.14.0",
+      "license": "MIT",
+      "owner": "upstream:phf_shared",
+      "source": "https://github.com/rust-phf/rust-phf",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "picocolors",
+      "version": "1.1.1",
+      "license": "ISC",
+      "owner": "upstream:picocolors",
+      "source": "https://registry.npmjs.org/picocolors",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "pin-project-lite",
+      "version": "0.2.19",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:pin-project-lite",
+      "source": "https://github.com/taiki-e/pin-project-lite",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "plist",
+      "version": "1.10.5",
+      "license": "MIT",
+      "owner": "upstream:plist",
+      "source": "https://github.com/ebarnard/rust-plist/",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "png",
+      "version": "0.18.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:png",
+      "source": "https://github.com/image-rs/image-png",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "postcss",
+      "version": "8.5.23",
+      "license": "MIT",
+      "owner": "upstream:postcss",
+      "source": "https://registry.npmjs.org/postcss",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "potential_utf",
+      "version": "0.1.6",
+      "license": "Unicode-3.0",
+      "owner": "upstream:potential_utf",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "powerfmt",
+      "version": "0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:powerfmt",
+      "source": "https://github.com/jhpratt/powerfmt",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ppv-lite86",
+      "version": "0.2.21",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:ppv-lite86",
+      "source": "https://github.com/cryptocorrosion/cryptocorrosion",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "precomputed-hash",
+      "version": "0.1.1",
+      "license": "MIT",
+      "owner": "upstream:precomputed-hash",
+      "source": "https://github.com/emilio/precomputed-hash",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:proc-macro2",
+      "source": "https://github.com/dtolnay/proc-macro2",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "profiling",
+      "version": "1.0.18",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:profiling",
+      "source": "https://github.com/aclysma/profiling",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "pxfm",
+      "version": "0.2.1",
+      "license": "BSD-3-Clause OR Apache-2.0",
+      "owner": "upstream:pxfm",
+      "source": "https://github.com/awxkee/pxfm",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "quick-error",
+      "version": "2.0.1",
+      "license": "MIT/Apache-2.0",
+      "owner": "upstream:quick-error",
+      "source": "http://github.com/tailhook/quick-error",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "quick-xml",
+      "version": "0.38.4",
+      "license": "MIT",
+      "owner": "upstream:quick-xml",
+      "source": "https://github.com/tafia/quick-xml",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "quick-xml",
+      "version": "0.42.0",
+      "license": "MIT",
+      "owner": "upstream:quick-xml",
+      "source": "https://github.com/tafia/quick-xml",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "quote",
+      "version": "1.0.47",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:quote",
+      "source": "https://github.com/dtolnay/quote",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rand",
+      "version": "0.9.5",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:rand",
+      "source": "https://github.com/rust-random/rand",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rand_chacha",
+      "version": "0.9.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:rand_chacha",
+      "source": "https://github.com/rust-random/rand",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rand_core",
+      "version": "0.9.5",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:rand_core",
+      "source": "https://github.com/rust-random/rand",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rangemap",
+      "version": "1.9.0",
+      "license": "MIT/Apache-2.0",
+      "owner": "upstream:rangemap",
+      "source": "https://github.com/jeffparsons/rangemap",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "raw-window-handle",
+      "version": "0.6.2",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "owner": "upstream:raw-window-handle",
+      "source": "https://github.com/rust-windowing/raw-window-handle",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "version": "19.2.6",
+      "license": "MIT",
+      "owner": "upstream:react",
+      "source": "https://registry.npmjs.org/react",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": true,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "version": "19.2.6",
+      "license": "MIT",
+      "owner": "upstream:react-dom",
+      "source": "https://registry.npmjs.org/react-dom",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": true,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "regex",
+      "version": "1.13.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:regex",
+      "source": "https://github.com/rust-lang/regex",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "regex-automata",
+      "version": "0.4.19",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:regex-automata",
+      "source": "https://github.com/rust-lang/regex",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "regex-syntax",
+      "version": "0.8.12",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:regex-syntax",
+      "source": "https://github.com/rust-lang/regex",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rfd",
+      "version": "0.15.4",
+      "license": "MIT",
+      "owner": "upstream:rfd",
+      "source": "https://github.com/PolyMeilex/rfd",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rusqlite",
+      "version": "0.34.0",
+      "license": "MIT",
+      "owner": "upstream:rusqlite",
+      "source": "https://github.com/rusqlite/rusqlite",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rust_xlsxwriter",
+      "version": "0.90.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:rust_xlsxwriter",
+      "source": "https://github.com/jmcnamara/rust_xlsxwriter",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rustc-hash",
+      "version": "2.1.4",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:rustc-hash",
+      "source": "https://github.com/rust-lang/rustc-hash",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ryu",
+      "version": "1.0.23",
+      "license": "Apache-2.0 OR BSL-1.0",
+      "owner": "upstream:ryu",
+      "source": "https://github.com/dtolnay/ryu",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "same-file",
+      "version": "1.0.6",
+      "license": "Unlicense/MIT",
+      "owner": "upstream:same-file",
+      "source": "https://github.com/BurntSushi/same-file",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "scheduler",
+      "version": "0.27.0",
+      "license": "MIT",
+      "owner": "upstream:scheduler",
+      "source": "https://registry.npmjs.org/scheduler",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "schemars",
+      "version": "0.8.22",
+      "license": "MIT",
+      "owner": "upstream:schemars",
+      "source": "https://github.com/GREsau/schemars",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "schemars_derive",
+      "version": "0.8.22",
+      "license": "MIT",
+      "owner": "upstream:schemars_derive",
+      "source": "https://github.com/GREsau/schemars",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "scopeguard",
+      "version": "1.2.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:scopeguard",
+      "source": "https://github.com/bluss/scopeguard",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "selectors",
+      "version": "0.41.0",
+      "license": "MPL-2.0",
+      "owner": "upstream:selectors",
+      "source": "https://github.com/servo/stylo",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "semver",
+      "version": "1.0.28",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:semver",
+      "source": "https://github.com/dtolnay/semver",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "semver",
+      "version": "7.8.6",
+      "license": "ISC",
+      "owner": "upstream:semver",
+      "source": "https://registry.npmjs.org/semver",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde",
+      "version": "1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serde",
+      "source": "https://github.com/serde-rs/serde",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde-untagged",
+      "version": "0.1.9",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serde-untagged",
+      "source": "https://github.com/dtolnay/serde-untagged",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_core",
+      "version": "1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serde_core",
+      "source": "https://github.com/serde-rs/serde",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_derive",
+      "version": "1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serde_derive",
+      "source": "https://github.com/serde-rs/serde",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_derive_internals",
+      "version": "0.29.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serde_derive_internals",
+      "source": "https://github.com/serde-rs/serde",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_json",
+      "version": "1.0.157",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serde_json",
+      "source": "https://github.com/serde-rs/json",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_repr",
+      "version": "0.1.21",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serde_repr",
+      "source": "https://github.com/dtolnay/serde-repr",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_spanned",
+      "version": "1.1.3",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serde_spanned",
+      "source": "https://github.com/toml-rs/toml",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_with",
+      "version": "3.25.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serde_with",
+      "source": "https://github.com/jonasbb/serde_with/",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_with_macros",
+      "version": "3.25.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serde_with_macros",
+      "source": "https://github.com/jonasbb/serde_with/",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serialize-to-javascript",
+      "version": "0.1.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serialize-to-javascript",
+      "source": "https://github.com/chippers/serialize-to-javascript",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serialize-to-javascript-impl",
+      "version": "0.1.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:serialize-to-javascript-impl",
+      "source": "https://github.com/chippers/serialize-to-javascript",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "servo_arc",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:servo_arc",
+      "source": "https://github.com/servo/stylo",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "sha2",
+      "version": "0.10.9",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:sha2",
+      "source": "https://github.com/RustCrypto/hashes",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "sha2",
+      "version": "0.11.3",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:sha2",
+      "source": "https://github.com/RustCrypto/hashes",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "sharp",
+      "version": "0.35.6",
+      "license": "Apache-2.0",
+      "owner": "upstream:sharp",
+      "source": "https://registry.npmjs.org/sharp",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "simd-adler32",
+      "version": "0.3.10",
+      "license": "MIT",
+      "owner": "upstream:simd-adler32",
+      "source": "https://github.com/mcountryman/simd-adler32",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "simdutf8",
+      "version": "0.1.5",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:simdutf8",
+      "source": "https://github.com/rusticstuff/simdutf8",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "siphasher",
+      "version": "1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:siphasher",
+      "source": "https://github.com/jedisct1/rust-siphash",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "smallvec",
+      "version": "1.16.6",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:smallvec",
+      "source": "https://github.com/smallvec/smallvec",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "smol_str",
+      "version": "0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:smol_str",
+      "source": "https://github.com/rust-analyzer/smol_str",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "socket2",
+      "version": "0.6.7",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:socket2",
+      "source": "https://github.com/rust-lang/socket2",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "license": "BSD-3-Clause",
+      "owner": "upstream:source-map-js",
+      "source": "https://registry.npmjs.org/source-map-js",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "stable_deref_trait",
+      "version": "1.2.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:stable_deref_trait",
+      "source": "https://github.com/storyyeller/stable_deref_trait",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "static_assertions",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:static_assertions",
+      "source": "https://github.com/nvzqz/static-assertions-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "string_cache",
+      "version": "0.11.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:string_cache",
+      "source": "https://github.com/servo/string-cache",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "stringprep",
+      "version": "0.1.5",
+      "license": "MIT/Apache-2.0",
+      "owner": "upstream:stringprep",
+      "source": "https://github.com/sfackler/rust-stringprep",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "strsim",
+      "version": "0.11.1",
+      "license": "MIT",
+      "owner": "upstream:strsim",
+      "source": "https://github.com/rapidfuzz/strsim-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "styled-jsx",
+      "version": "5.1.6",
+      "license": "MIT",
+      "owner": "upstream:styled-jsx",
+      "source": "https://registry.npmjs.org/styled-jsx",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "syn",
+      "version": "2.0.119",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:syn",
+      "source": "https://github.com/dtolnay/syn",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "syn",
+      "version": "3.0.10",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:syn",
+      "source": "https://github.com/dtolnay/syn",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "synstructure",
+      "version": "0.14.0",
+      "license": "MIT",
+      "owner": "upstream:synstructure",
+      "source": "https://github.com/mystor/synstructure",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tao",
+      "version": "0.38.0",
+      "license": "Apache-2.0",
+      "owner": "upstream:tao",
+      "source": "https://github.com/tauri-apps/tao",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tauri",
+      "version": "2.13.1",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:tauri",
+      "source": "https://github.com/tauri-apps/tauri",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tauri-codegen",
+      "version": "2.8.1",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:tauri-codegen",
+      "source": "https://github.com/tauri-apps/tauri",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tauri-macros",
+      "version": "2.8.1",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:tauri-macros",
+      "source": "https://github.com/tauri-apps/tauri",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tauri-runtime",
+      "version": "2.13.1",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:tauri-runtime",
+      "source": "https://github.com/tauri-apps/tauri",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tauri-runtime-wry",
+      "version": "2.14.0",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:tauri-runtime-wry",
+      "source": "https://github.com/tauri-apps/tauri",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tauri-utils",
+      "version": "2.11.1",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:tauri-utils",
+      "source": "https://github.com/tauri-apps/tauri",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tendril",
+      "version": "0.5.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:tendril",
+      "source": "https://github.com/servo/html5ever",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "thiserror",
+      "version": "2.0.21",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:thiserror",
+      "source": "https://github.com/dtolnay/thiserror",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "thiserror-impl",
+      "version": "2.0.21",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:thiserror-impl",
+      "source": "https://github.com/dtolnay/thiserror",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tiff",
+      "version": "0.11.3",
+      "license": "MIT",
+      "owner": "upstream:tiff",
+      "source": "https://github.com/image-rs/image-tiff",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "time",
+      "version": "0.3.55",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:time",
+      "source": "https://github.com/time-rs/time",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "time-core",
+      "version": "0.1.9",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:time-core",
+      "source": "https://github.com/time-rs/time",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "time-macros",
+      "version": "0.2.32",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:time-macros",
+      "source": "https://github.com/time-rs/time",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tinystr",
+      "version": "0.8.5",
+      "license": "Unicode-3.0",
+      "owner": "upstream:tinystr",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tinyvec",
+      "version": "1.13.3",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "owner": "upstream:tinyvec",
+      "source": "https://github.com/Lokathor/tinyvec",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tokio",
+      "version": "1.54.2",
+      "license": "MIT",
+      "owner": "upstream:tokio",
+      "source": "https://github.com/tokio-rs/tokio",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "toml",
+      "version": "1.2.3+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:toml",
+      "source": "https://github.com/toml-rs/toml",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "toml_datetime",
+      "version": "1.1.3+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:toml_datetime",
+      "source": "https://github.com/toml-rs/toml",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "toml_parser",
+      "version": "1.1.7+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:toml_parser",
+      "source": "https://github.com/toml-rs/toml",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "toml_writer",
+      "version": "1.2.0+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:toml_writer",
+      "source": "https://github.com/toml-rs/toml",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tracing",
+      "version": "0.1.44",
+      "license": "MIT",
+      "owner": "upstream:tracing",
+      "source": "https://github.com/tokio-rs/tracing",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tracing-attributes",
+      "version": "0.1.32",
+      "license": "MIT",
+      "owner": "upstream:tracing-attributes",
+      "source": "https://github.com/tokio-rs/tracing",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tracing-core",
+      "version": "0.1.37",
+      "license": "MIT",
+      "owner": "upstream:tracing-core",
+      "source": "https://github.com/tokio-rs/tracing",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tray-icon",
+      "version": "0.27.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:tray-icon",
+      "source": "https://github.com/tauri-apps/tray-icon",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "owner": "upstream:tslib",
+      "source": "https://registry.npmjs.org/tslib",
+      "evidence": [
+        "next_web"
+      ],
+      "distributed": true,
+      "direct": false,
+      "usedBy": [
+        "next_web"
+      ],
+      "status": "OK",
+      "attribution": "tidak"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ttf-parser",
+      "version": "0.25.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:ttf-parser",
+      "source": "https://github.com/harfbuzz/ttf-parser",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "typeid",
+      "version": "1.0.3",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:typeid",
+      "source": "https://github.com/dtolnay/typeid",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "typenum",
+      "version": "1.20.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:typenum",
+      "source": "https://github.com/paholg/typenum",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unicase",
+      "version": "2.10.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:unicase",
+      "source": "https://github.com/seanmonstar/unicase",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unicode-bidi",
+      "version": "0.3.18",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:unicode-bidi",
+      "source": "https://github.com/servo/unicode-bidi",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "owner": "upstream:unicode-ident",
+      "source": "https://github.com/dtolnay/unicode-ident",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unicode-normalization",
+      "version": "0.1.26",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "owner": "upstream:unicode-normalization",
+      "source": "https://github.com/unicode-rs/unicode-normalization",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unicode-properties",
+      "version": "0.1.5",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "owner": "upstream:unicode-properties",
+      "source": "https://github.com/unicode-rs/unicode-properties",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unicode-segmentation",
+      "version": "1.14.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:unicode-segmentation",
+      "source": "https://github.com/unicode-rs/unicode-segmentation",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "url",
+      "version": "2.5.9",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:url",
+      "source": "https://github.com/servo/rust-url",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "urlpattern",
+      "version": "0.6.0",
+      "license": "MIT",
+      "owner": "upstream:urlpattern",
+      "source": "https://github.com/denoland/rust-urlpattern",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "utf8_iter",
+      "version": "1.1.0",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:utf8_iter",
+      "source": "https://github.com/hsivonen/utf8_iter",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "utf_types",
+      "version": "1.0.0",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:utf_types",
+      "source": "https://github.com/hsivonen/utf_types",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "uuid",
+      "version": "1.29.3",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:uuid",
+      "source": "https://github.com/uuid-rs/uuid",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "walkdir",
+      "version": "2.5.1",
+      "license": "Unlicense/MIT",
+      "owner": "upstream:walkdir",
+      "source": "https://github.com/BurntSushi/walkdir",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "web-time",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:web-time",
+      "source": "https://github.com/daxpedda/web-time",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "web_atoms",
+      "version": "0.3.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:web_atoms",
+      "source": "https://github.com/servo/html5ever",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "webbrowser",
+      "version": "1.2.8",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:webbrowser",
+      "source": "https://github.com/amodm/webbrowser-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "webview2-com",
+      "version": "0.39.1",
+      "license": "MIT",
+      "owner": "upstream:webview2-com",
+      "source": "https://github.com/wravery/webview2-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "webview2-com-macros",
+      "version": "0.8.1",
+      "license": "MIT",
+      "owner": "upstream:webview2-com-macros",
+      "source": "https://github.com/wravery/webview2-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "webview2-com-sys",
+      "version": "0.39.1",
+      "license": "MIT",
+      "owner": "upstream:webview2-com-sys",
+      "source": "https://github.com/wravery/webview2-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "weezl",
+      "version": "0.1.12",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:weezl",
+      "source": "https://github.com/image-rs/weezl",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "winapi",
+      "version": "0.3.9",
+      "license": "MIT/Apache-2.0",
+      "owner": "upstream:winapi",
+      "source": "https://github.com/retep998/winapi-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "winapi-util",
+      "version": "0.1.11",
+      "license": "Unlicense OR MIT",
+      "owner": "upstream:winapi-util",
+      "source": "https://github.com/BurntSushi/winapi-util",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "window-vibrancy",
+      "version": "0.8.1",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:window-vibrancy",
+      "source": "https://github.com/tauri-apps/tauri-plugin-vibrancy",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows",
+      "version": "0.62.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-collections",
+      "version": "0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-collections",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-core",
+      "version": "0.62.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-core",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-future",
+      "version": "0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-future",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-implement",
+      "version": "0.60.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-implement",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-interface",
+      "version": "0.59.3",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-interface",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-link",
+      "version": "0.101.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-link",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-link",
+      "version": "0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-link",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-numerics",
+      "version": "0.3.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-numerics",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-result",
+      "version": "0.4.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-result",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-strings",
+      "version": "0.5.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-strings",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-sys",
+      "version": "0.101.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-sys",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-sys",
+      "version": "0.52.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-sys",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-sys",
+      "version": "0.59.0",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-sys",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-sys",
+      "version": "0.61.2",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-sys",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-targets",
+      "version": "0.52.6",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-targets",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-threading",
+      "version": "0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-threading",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-version",
+      "version": "0.1.7",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows-version",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows_x86_64_msvc",
+      "version": "0.52.6",
+      "license": "MIT OR Apache-2.0",
+      "owner": "upstream:windows_x86_64_msvc",
+      "source": "https://github.com/microsoft/windows-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "winit",
+      "version": "0.30.13",
+      "license": "Apache-2.0",
+      "owner": "upstream:winit",
+      "source": "https://github.com/rust-windowing/winit",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "winnow",
+      "version": "1.0.5",
+      "license": "MIT",
+      "owner": "upstream:winnow",
+      "source": "https://github.com/winnow-rs/winnow",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "writeable",
+      "version": "0.6.4",
+      "license": "Unicode-3.0",
+      "owner": "upstream:writeable",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "wry",
+      "version": "0.58.2",
+      "license": "Apache-2.0 OR MIT",
+      "owner": "upstream:wry",
+      "source": "https://github.com/tauri-apps/wry",
+      "evidence": [
+        "studio"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "studio"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "yoke",
+      "version": "0.8.4",
+      "license": "Unicode-3.0",
+      "owner": "upstream:yoke",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "yoke-derive",
+      "version": "0.8.4",
+      "license": "Unicode-3.0",
+      "owner": "upstream:yoke-derive",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zerocopy",
+      "version": "0.8.66",
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "owner": "upstream:zerocopy",
+      "source": "https://github.com/google/zerocopy",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zerocopy-derive",
+      "version": "0.8.66",
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "owner": "upstream:zerocopy-derive",
+      "source": "https://github.com/google/zerocopy",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zerofrom",
+      "version": "0.1.8",
+      "license": "Unicode-3.0",
+      "owner": "upstream:zerofrom",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zerofrom-derive",
+      "version": "0.1.8",
+      "license": "Unicode-3.0",
+      "owner": "upstream:zerofrom-derive",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zerotrie",
+      "version": "0.2.5",
+      "license": "Unicode-3.0",
+      "owner": "upstream:zerotrie",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zerovec",
+      "version": "0.11.9",
+      "license": "Unicode-3.0",
+      "owner": "upstream:zerovec",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zerovec-derive",
+      "version": "0.11.7",
+      "license": "Unicode-3.0",
+      "owner": "upstream:zerovec-derive",
+      "source": "https://github.com/unicode-org/icu4x",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zip",
+      "version": "2.6.1",
+      "license": "MIT",
+      "owner": "upstream:zip",
+      "source": "https://github.com/zip-rs/zip2.git",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zip",
+      "version": "4.6.1",
+      "license": "MIT",
+      "owner": "upstream:zip",
+      "source": "https://github.com/zip-rs/zip2.git",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zlib-rs",
+      "version": "0.6.9",
+      "license": "Zlib",
+      "owner": "upstream:zlib-rs",
+      "source": "https://github.com/trifectatechfoundation/zlib-rs",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zmij",
+      "version": "1.0.23",
+      "license": "MIT",
+      "owner": "upstream:zmij",
+      "source": "https://github.com/dtolnay/zmij",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_compute",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zopfli",
+      "version": "0.8.4",
+      "license": "Apache-2.0",
+      "owner": "upstream:zopfli",
+      "source": "https://github.com/zopfli-rs/zopfli",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zune-core",
+      "version": "0.5.4",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "owner": "upstream:zune-core",
+      "source": "https://github.com/etemesi254/zune-image",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zune-jpeg",
+      "version": "0.5.15",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "owner": "upstream:zune-jpeg",
+      "source": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg",
+      "evidence": [
+        "app"
+      ],
+      "distributed": true,
+      "usedBy": [
+        "app",
+        "studio",
+        "next_migrate_copy",
+        "next_xlsx"
+      ],
+      "status": "OK",
+      "attribution": "wajib"
+    }
+  ],
+  "assets": [
+    {
+      "path": "app/next/src/data/ahspUniversal.json",
+      "kind": "data",
+      "owner": "Titik Rancang",
+      "license": "Milik sendiri (data sintetis)",
+      "attribution": "tidak",
+      "status": "OK",
+      "distributed": true,
+      "evidence": [
+        "README.md"
+      ],
+      "notes": "Fixture AHSP sintetis berlabel SINTETIS/UJI.",
+      "present": true
+    },
+    {
+      "path": "app/next/src/data/master.ts",
+      "kind": "data",
+      "owner": "Titik Rancang",
+      "license": "Milik sendiri (data sintetis)",
+      "attribution": "tidak",
+      "status": "OK",
+      "distributed": true,
+      "evidence": [
+        "README.md"
+      ],
+      "notes": "Database master simulasi; bukan harga resmi.",
+      "present": true
+    },
+    {
+      "path": "app/next/src/data/sample.ts",
+      "kind": "data",
+      "owner": "Titik Rancang",
+      "license": "Milik sendiri (data sintetis)",
+      "attribution": "tidak",
+      "status": "OK",
+      "distributed": true,
+      "evidence": [
+        "README.md"
+      ],
+      "notes": "Proyek contoh sintetis.",
+      "present": true
+    }
+  ],
+  "missingAssets": [
+    {
+      "path": "app/studio/src-tauri/icons/icon.ico",
+      "kind": "icon",
+      "owner": "Titik Rancang (keputusan pemilik)",
+      "license": null,
+      "status": "HILANG",
+      "present": false,
+      "referencedBy": [
+        "app/studio/src-tauri/tauri.conf.json",
+        "installer/tauri.bundle.conf.json",
+        "installer/tauri.bundle.offline.conf.json"
+      ],
+      "action": "Pemilik menyediakan ikon yang hak distribusinya jelas sebelum bundling installer.",
+      "references": [
+        "app/studio/src-tauri/tauri.conf.json",
+        "installer/tauri.bundle.conf.json",
+        "installer/tauri.bundle.offline.conf.json"
+      ]
+    },
+    {
+      "path": "app/studio/public/fonts/dm.woff2",
+      "kind": "font",
+      "owner": "Titik Rancang (sumber privat)",
+      "license": null,
+      "status": "DIPEGANG_PRIVAT",
+      "present": false,
+      "referencedBy": [
+        "app/next/tests/legacy-unification-l95.test.mjs"
+      ],
+      "action": "Bila font disertakan pada rilis, catat lisensi font (mis. OFL) dan teks atribusinya; saat ini tidak didistribusikan dari repo publik.",
+      "references": [
+        "app/next/tests/legacy-unification-l95.test.mjs"
+      ]
+    }
+  ],
+  "openness": [
+    {
+      "path": "app/src/booklet.ps1",
+      "openness": "PRIVAT",
+      "evidence": [
+        "scripts/run-ci.ps1",
+        "README.md"
+      ],
+      "action": "Pertahankan di lingkungan pemilik; jangan commit. Checkout publik memakai fixture sintetis."
+    },
+    {
+      "path": "app/studio/public/fonts/dm.woff2",
+      "openness": "PRIVAT",
+      "evidence": [
+        "app/next/tests/legacy-unification-l95.test.mjs",
+        "AUDIT-RILIS.md"
+      ],
+      "action": "Simpan di lingkungan pemilik; catat lisensi sebelum dipakai pada rilis."
+    },
+    {
+      "path": "installer/out",
+      "openness": "ARTEFAK_BUILD",
+      "evidence": [
+        "installer/README-INSTALLER.md"
+      ],
+      "action": "Hasil build/installer tidak boleh di-commit; simpan di direktori bukti rilis."
+    },
+    {
+      "path": null,
+      "openness": "PRIVAT",
+      "evidence": [
+        "README.md",
+        "MEGA-COOKING-4.0 bagian 07"
+      ],
+      "action": "Alat penerbit lisensi dan modul eksklusif dipegang di lingkungan pemilik, bukan GitHub publik; kontrak integrasinya diuji dengan fixture sintetis."
+    }
+  ],
+  "project": {
+    "name": "Titik Rancang Estimator",
+    "license": null,
+    "status": "KEPUTUSAN_PEMILIK",
+    "evidence": [
+      "README.md"
+    ],
+    "identity": [
+      {
+        "id": "package-json-name",
+        "value": "nextjs-postgresql-template",
+        "status": "PERLU_TINDAKAN",
+        "evidence": [
+          "app/next/package.json"
+        ],
+        "action": "Ganti nama paket template dengan identitas produk sebelum publikasi."
+      },
+      {
+        "id": "product-versions",
+        "value": "tr_estimator 4.0.0 / tr_studio 5.6.0",
+        "status": "PERLU_TINDAKAN",
+        "evidence": [
+          "app/Cargo.toml",
+          "app/studio/src-tauri/Cargo.toml"
+        ],
+        "action": "Satukan kebijakan versi produk sebelum rilis."
+      },
+      {
+        "id": "product-name",
+        "value": "Titik Rancang Studio vs Titik Rancang Estimator 2027",
+        "status": "PERLU_TINDAKAN",
+        "evidence": [
+          "app/studio/src-tauri/tauri.conf.json",
+          "installer/README-INSTALLER.md"
+        ],
+        "action": "Tetapkan satu identitas produk (R8) sebelum publikasi."
+      }
+    ],
+    "notes": "Belum ada berkas LICENSE. Pemilihan lisensi produk adalah keputusan pemilik, bukan worker."
+  },
+  "summary": {
+    "components": 380,
+    "byEcosystem": {
+      "npm": 55,
+      "installer": 2,
+      "cargo": 323
+    },
+    "byStatus": {
+      "OK": 379,
+      "PERLU_TINDAKAN": 1
+    },
+    "licenseExpressions": 35,
+    "needsAction": 1,
+    "attributionRequired": 378,
+    "assets": 3,
+    "missingAssets": 2
+  },
+  "problems": []
+}

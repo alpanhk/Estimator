@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "beta-persetujuan.schema.json",
+  "title": "Persetujuan beta Titik Rancang Estimator",
+  "description": "Satu persetujuan terikat pada satu kandidat (versi + commit + build + SHA-256 installer). Berkas yang ditulis worker bukan persetujuan.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "kandidat", "persetujuan", "lingkup", "penguji"],
+  "properties": {
+    "status": {
+      "enum": ["DISETUJUI", "DITOLAK", "DICABUT", "CONTOH-TIDAK-SAH"],
+      "description": "Hanya DISETUJUI yang dapat membuka beta; CONTOH-TIDAK-SAH selalu ditolak."
+    },
+    "kandidat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["versi", "commit", "buildId", "sha256Installer"],
+      "properties": {
+        "versi": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "buildId": { "type": "string", "minLength": 1 },
+        "sha256Installer": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "persetujuan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["oleh", "peran", "sumber", "waktu", "tandaTangan"],
+      "properties": {
+        "oleh": { "type": "string", "minLength": 1 },
+        "peran": { "enum": ["pemilik"] },
+        "sumber": {
+          "enum": ["eksternal"],
+          "description": "eksternal = pernyataan pemilik di luar paket ini (kanal resmi/berkas bertanda tangan). Worker tidak dapat mengisi ini untuk dirinya."
+        },
+        "waktu": { "type": "string", "minLength": 1 },
+        "tandaTangan": { "type": "string", "minLength": 8 },
+        "kanal": { "type": "string" }
+      }
+    },
+    "lingkup": {
+      "type": "object",
+      "required": ["skenario", "lingkungan"],
+      "properties": {
+        "skenario": { "type": "array", "items": { "enum": ["S1", "S2", "S3", "S4"] }, "minItems": 1 },
+        "lingkungan": { "type": "string", "minLength": 1 },
+        "catatan": { "type": "string" }
+      }
+    },
+    "penguji": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pengujiId", "peran"],
+        "properties": {
+          "pengujiId": { "type": "string", "minLength": 1 },
+          "peran": { "type": "string", "minLength": 1 },
+          "gedung": { "type": "string" }
+        }
+      }
+    },
+    "dibuatOleh": { "enum": ["pemilik", "worker", "penguji"] },
+    "catatan": { "type": "string" }
+  }
+}

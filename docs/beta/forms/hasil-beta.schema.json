@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "beta-hasil.schema.json",
+  "title": "Catatan hasil sesi beta",
+  "description": "Satu sesi beta oleh satu penguji pada satu kandidat. Hasil sesi bukan keputusan rilis; keputusan pemilik terpisah dan awalannya BELUM-DIPUTUSKAN.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sesiId", "pengujiId", "waktu", "kandidat", "lingkungan", "skenario", "hasil", "ringkasan", "keputusanPemilik"],
+  "properties": {
+    "sesiId": { "type": "string", "minLength": 1 },
+    "pengujiId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identitas semu penguji (mis. BETA-01). Jangan simpan data pribadi penguji di paket."
+    },
+    "waktu": { "type": "string", "minLength": 1 },
+    "kandidat": {
+      "type": "object",
+      "required": ["versi", "commit", "buildId", "sha256Installer"],
+      "properties": {
+        "versi": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "buildId": { "type": "string", "minLength": 1 },
+        "sha256Installer": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "lingkungan": {
+      "type": "object",
+      "required": ["os", "arsitektur", "webview2", "ram", "layar", "dpi"],
+      "properties": {
+        "os": { "type": "string" },
+        "arsitektur": { "type": "string" },
+        "webview2": { "type": "string" },
+        "ram": { "type": "string" },
+        "layar": { "type": "string", "description": "Jumlah/jenis monitor, mis. 1 atau 2." },
+        "dpi": { "type": "string" },
+        "catatan": { "type": "string" }
+      }
+    },
+    "skenario": { "enum": ["S1", "S2", "S3", "S4"] },
+    "hasil": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["tugasId", "status", "mulai", "selesai", "bukti"],
+        "properties": {
+          "tugasId": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["LULUS", "GAGAL", "TERHAMBAT", "TIDAK-DIJALANKAN"] },
+          "mulai": { "type": "string" },
+          "selesai": { "type": "string" },
+          "menit": { "type": "number", "minimum": 0 },
+          "temuan": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["temuanId", "tingkat", "uraian"],
+              "properties": {
+                "temuanId": { "type": "string", "minLength": 1 },
+                "tingkat": { "enum": ["KRITIS", "TINGGI", "SEDANG", "RENDAH"] },
+                "uraian": { "type": "string" },
+                "langkahReproduksi": { "type": "string" },
+                "diperbaiki": { "type": "boolean" },
+                "bukti": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "bukti": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" },
+            "description": "Nama berkas bukti (tangkapan layar, PDF/XLSX ekspor, proyek setelah buka ulang) beserta hash bila ada."
+          },
+          "catatan": { "type": "string" }
+        }
+      }
+    },
+    "ringkasan": {
+      "type": "object",
+      "required": ["tugasLulus", "tugasGagal", "temuanKritis", "temuanTinggi"],
+      "properties": {
+        "tugasLulus": { "type": "integer", "minimum": 0 },
+        "tugasGagal": { "type": "integer", "minimum": 0 },
+        "temuanKritis": { "type": "integer", "minimum": 0 },
+        "temuanTinggi": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "keputusanPemilik": {
+      "enum": ["BELUM-DIPUTUSKAN", "DITERIMA", "DITOLAK", "DITARIK"],
+      "description": "Diisi pemilik yang berwenang, bukan penguji. BELUM-DIPUTUSKAN wajib menjadi nilai awal."
+    },
+    "catatanPemilik": { "type": "string" }
+  }
+}

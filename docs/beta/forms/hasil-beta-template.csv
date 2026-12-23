@@ -1,0 +1,2 @@
+sesi_id,penguji_id,waktu,build_id,versi,commit,sha256_installer,skenario,tugas_id,status,menit,temuan_id,tingkat,bukti,catatan,keputusan_pemilik
+CONTOH-TIDAK-SAH,CONTOH,2026-12-19T00:00:00Z,CONTOH-BUKAN-BUILD,CONTOH-5.6.0,0000000000000000000000000000000000000000,0000000000000000000000000000000000000000000000000000000000000000,S1,T1-CONTOH,TIDAK-DIJALANKAN,0,-,-,contoh-tidak-ada.md,Baris contoh untuk bentuk kolom; bukan hasil beta.,BELUM-DIPUTUSKAN

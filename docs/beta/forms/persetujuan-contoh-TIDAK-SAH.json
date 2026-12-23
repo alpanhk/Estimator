@@ -1,0 +1,25 @@
+{
+  "status": "CONTOH-TIDAK-SAH",
+  "kandidat": {
+    "versi": "CONTOH-5.6.0",
+    "commit": "0000000000000000000000000000000000000000",
+    "buildId": "CONTOH-BUKAN-BUILD-NYATA",
+    "sha256Installer": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "persetujuan": {
+    "oleh": "CONTOH",
+    "peran": "pemilik",
+    "sumber": "eksternal",
+    "waktu": "2026-12-19",
+    "tandaTangan": "CONTOH-BUKAN-TANDA-TANGAN",
+    "kanal": "contoh"
+  },
+  "lingkup": {
+    "skenario": ["S1", "S2", "S3", "S4"],
+    "lingkungan": "contoh",
+    "catatan": "Berkas contoh untuk menguji gerbang; bukan persetujuan."
+  },
+  "penguji": [],
+  "dibuatOleh": "worker",
+  "catatan": "CONTOH TIDAK SAH. Status dan pembuatnya sengaja salah; pemeriksa wajib menolaknya. Persetujuan nyata hanya datang dari pemilik yang berwenang dan terikat pada hash kandidat."
+}

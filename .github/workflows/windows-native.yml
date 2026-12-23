@@ -1,0 +1,89 @@
+name: Windows native terisolasi
+
+# Runner windows-latest bersifat sementara/terisolasi. Drill native memakai
+# profil sandbox di direktori bukti; profil pengguna nyata tidak dibaca/ditulis.
+# Padanan lokal: scripts/run-ci.ps1 -Mode full -NativeHarness
+on:
+  workflow_dispatch:
+    inputs:
+      jalankan-harness:
+        description: Jalankan drill profil sandbox native
+        type: boolean
+        default: true
+  push:
+    branches:
+      - main
+    paths:
+      - 'app/**'
+      - 'scripts/native-harness/**'
+      - 'scripts/run-ci.ps1'
+      - '.github/workflows/windows-native.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-native-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '26'
+  CARGO_TERM_COLOR: always
+  # Batasi paralelisme rustc agar tidak kehabisan memori pada runner bersama.
+  CARGO_BUILD_JOBS: '2'
+
+jobs:
+  windows:
+    name: Windows (runner terisolasi)
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: app/next/package-lock.json
+
+      - name: Cache registry Cargo (terkunci pada Cargo.lock)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-cargo-registry-${{ hashFiles('app/Cargo.lock', 'app/studio/src-tauri/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-registry-
+
+      - name: Versi toolchain
+        shell: powershell
+        run: |
+          node --version
+          npm --version
+          rustc --version
+          cargo --version
+          git rev-parse HEAD
+
+      - name: CI lokal Windows (fast + cargo check)
+        shell: powershell
+        run: |
+          ./scripts/run-ci.ps1 -Mode full -EvidenceDir (Join-Path $env:RUNNER_TEMP 'ci-windows')
+
+      - name: Drill native profil sandbox
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.jalankan-harness }}
+        shell: powershell
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'ci-windows\native-harness'
+          ./scripts/native-harness/run-native-harness.ps1 -EvidenceDir $evidence -Online
+
+      - name: Unggah bukti
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-native-${{ github.sha }}
+          path: ${{ runner.temp }}/ci-windows
+          if-no-files-found: warn
+          retention-days: 14

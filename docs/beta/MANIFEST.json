@@ -1,0 +1,186 @@
+{
+ "version": 1,
+ "pack": "BETA_PLAN",
+ "preparedAt": "2026-12-19",
+ "baseSha": "d7e8d3d7edc05c048c516429966e8d69ddd85527",
+ "node": "v26.8.1",
+ "keterangan": "Paket persiapan beta. Hash hanya membuktikan integritas berkas, bukan kelulusan produk.",
+ "files": [
+  {
+   "path": "FORMULIR-HASIL-BETA.md",
+   "sha256": "462f892611b9523481868b391ba5bcf8cd1a3a8c2eb455e301f8bc08a9ab993e",
+   "bytes": 2548
+  },
+  {
+   "path": "KANDIDAT-BETA.md",
+   "sha256": "6c7a690f5f6fa9a1689d6e289e8cfd1278ef49fbdec53cdeee997537a6e4cf46",
+   "bytes": 1313
+  },
+  {
+   "path": "PERSETUJUAN-BETA.md",
+   "sha256": "3319370e8ded0bcf86ce2ac8c6fab11aeb5c818472c69bd06ee10ca2598586f2",
+   "bytes": 2517
+  },
+  {
+   "path": "PROTOKOL-BETA.md",
+   "sha256": "c1c69dd75f93f1fb8c6227efb9ac2fa9f09dee2bce96c8b3df87da0d8b456484",
+   "bytes": 11649
+  },
+  {
+   "path": "PROYEK-SINTETIS.md",
+   "sha256": "4c9593cd7beb695bd256bf8738b10f988c91593026d7b6c9be402d0829745208",
+   "bytes": 2763
+  },
+  {
+   "path": "README.md",
+   "sha256": "eaf8faa75de820f6924443b97f78c4fd129f44430642919d7eaa85577dbfa548",
+   "bytes": 2479
+  },
+  {
+   "path": "fixtures/B01-gedung-tunggal.json",
+   "sha256": "742842a1bd132e3d0e4f56beecf5d7a7e82bb991e3fa7aa2304871070cb65e73",
+   "bytes": 7964
+  },
+  {
+   "path": "fixtures/B02-multi-gedung-struktur-arsitektur-mep.json",
+   "sha256": "6c055c99cfe516a152f9fd2923ceacdc1d581249afc2026898f57dcbf26917a9",
+   "bytes": 14760
+  },
+  {
+   "path": "fixtures/B03-harga-langsung.json",
+   "sha256": "4027a240210b80730c9a47bcdc95c82a5ae92c2da0e0b3d059f0f88fce8b9205",
+   "bytes": 2465
+  },
+  {
+   "path": "fixtures/B04-proyek-besar.json",
+   "sha256": "38c4797465c3c11d622b2a23fc851125bb1aaaeed81217956ba1062d40841b91",
+   "bytes": 141055
+  },
+  {
+   "path": "forms/hasil-beta-template.csv",
+   "sha256": "c4202dbf35fda7b4c437ef6938255b701b7b078bd5255660b01ed277810776bc",
+   "bytes": 452
+  },
+  {
+   "path": "forms/hasil-beta.schema.json",
+   "sha256": "828c8d06ef7c4f4894083dc7c0eee4ca4ef03a690f798ab537131d712df9e655",
+   "bytes": 3822
+  },
+  {
+   "path": "forms/persetujuan-contoh-TIDAK-SAH.json",
+   "sha256": "26179a737bc9c8fdfe21bceb6d5bcaec80cf801446fd962df0d3050cce66e689",
+   "bytes": 866
+  },
+  {
+   "path": "forms/persetujuan.schema.json",
+   "sha256": "d3876a7f571667192cd3ee3a32008db477b0333e648f094c87a5bb8ea4cacce9",
+   "bytes": 2522
+  },
+  {
+   "path": "tools/check-beta-pack.mjs",
+   "sha256": "f6e4ad7844c0a46063312b9dbfb111d38c2da517a9391acff3b44cf07b36db0b",
+   "bytes": 16926
+  },
+  {
+   "path": "tools/generate-fixtures.mjs",
+   "sha256": "8fcbd7ef3b4f0d608c17d03818283632437d283415c350907fc4bf386e20cc48",
+   "bytes": 17301
+  },
+  {
+   "path": "tools/stamp-manifest.mjs",
+   "sha256": "66f06173eea286da2eb4d477e555efea5aa2437b49532c1be79f386a024fdf79",
+   "bytes": 3885
+  }
+ ],
+ "fixtures": [
+  {
+   "path": "fixtures/B01-gedung-tunggal.json",
+   "skenario": "S1",
+   "schema": 6,
+   "sha256": "742842a1bd132e3d0e4f56beecf5d7a7e82bb991e3fa7aa2304871070cb65e73",
+   "ringkasan": {
+    "items": 24,
+    "groups": 8,
+    "volumeItems": 15,
+    "totalVolume": 6609.32,
+    "totalHargaLangsung": 36860000
+   }
+  },
+  {
+   "path": "fixtures/B02-multi-gedung-struktur-arsitektur-mep.json",
+   "skenario": "S2",
+   "schema": 7,
+   "sha256": "6c055c99cfe516a152f9fd2923ceacdc1d581249afc2026898f57dcbf26917a9",
+   "ringkasan": {
+    "items": 9,
+    "groups": 4,
+    "volumeItems": 6,
+    "totalVolume": 453.24,
+    "totalHargaLangsung": 0,
+    "sheets": {
+     "R-A-ARS": {
+      "items": 5,
+      "groups": 1,
+      "volumeItems": 5,
+      "totalVolume": 3000,
+      "totalHargaLangsung": 0
+     },
+     "R-A-MEP": {
+      "items": 5,
+      "groups": 1,
+      "volumeItems": 1,
+      "totalVolume": 60,
+      "totalHargaLangsung": 0
+     },
+     "R-B-STR": {
+      "items": 5,
+      "groups": 1,
+      "volumeItems": 4,
+      "totalVolume": 253.2,
+      "totalHargaLangsung": 0
+     },
+     "R-B-ARS": {
+      "items": 3,
+      "groups": 1,
+      "volumeItems": 3,
+      "totalVolume": 820,
+      "totalHargaLangsung": 0
+     },
+     "R-B-MEP": {
+      "items": 3,
+      "groups": 1,
+      "volumeItems": 2,
+      "totalVolume": 65,
+      "totalHargaLangsung": 0
+     }
+    }
+   }
+  },
+  {
+   "path": "fixtures/B03-harga-langsung.json",
+   "skenario": "S3",
+   "schema": 6,
+   "sha256": "4027a240210b80730c9a47bcdc95c82a5ae92c2da0e0b3d059f0f88fce8b9205",
+   "ringkasan": {
+    "items": 6,
+    "groups": 1,
+    "volumeItems": 3,
+    "totalVolume": 31.8,
+    "totalHargaLangsung": 8236000
+   }
+  },
+  {
+   "path": "fixtures/B04-proyek-besar.json",
+   "skenario": "S4",
+   "schema": 6,
+   "sha256": "38c4797465c3c11d622b2a23fc851125bb1aaaeed81217956ba1062d40841b91",
+   "ringkasan": {
+    "items": 750,
+    "groups": 8,
+    "volumeItems": 75,
+    "totalVolume": 441,
+    "totalHargaLangsung": 13981481142.25
+   }
+  }
+ ]
+}

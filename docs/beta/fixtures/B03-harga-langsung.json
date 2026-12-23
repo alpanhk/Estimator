@@ -1,0 +1,132 @@
+{
+ "app": "Titik Rancang Estimator NEXT",
+ "schema": 6,
+ "exportedAt": "2026-12-19T00:00:00.000Z",
+ "generator": "beta-fixture-generator (MC4 BETA_PLAN)",
+ "note": "Proyek SINTETIS untuk beta - bukan data pelanggan (skema 6)",
+ "project": {
+  "id": "BETA-S3-HARGA-LANGSUNG",
+  "info": {
+   "schema": 6,
+   "name": "[SINTETIS] Pekerjaan harga langsung",
+   "lokasi": "Sintetis - tanpa katalog",
+   "tahun": 2026,
+   "pemilik": "SINTETIS - bukan data pelanggan",
+   "sumberHarga": "Data simulasi beta MC4 - bukan harga pasar",
+   "acuan": "Beta pack BETA_PLAN (MC4)",
+   "overhead": 5,
+   "profit": 10,
+   "ppn": 11,
+   "durasi": 14,
+   "minggu": 0,
+   "luas": 0,
+   "lantai": 1
+  },
+  "items": [
+   {
+    "id": "S3-G001",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN HARGA LANGSUNG"
+   },
+   {
+    "id": "S3-I002",
+    "level": 1,
+    "type": "item",
+    "name": "Galian tanah manual",
+    "unit": "m3",
+    "price": 85000,
+    "vol": [
+     {
+      "id": "S3-V01",
+      "ket": "Galian 2 titik 1,5×1,2×1",
+      "kind": "plt",
+      "n": 2,
+      "p": 1.5,
+      "l": 1.2,
+      "t": 1
+     }
+    ]
+   },
+   {
+    "id": "S3-I003",
+    "level": 1,
+    "type": "item",
+    "name": "Urugan pasir padat",
+    "unit": "m3",
+    "price": 120000,
+    "qty": 12.5
+   },
+   {
+    "id": "S3-I004",
+    "level": 1,
+    "type": "item",
+    "name": "Beton non-struktural",
+    "unit": "m3",
+    "price": 950000,
+    "vol": [
+     {
+      "id": "S3-V02",
+      "ket": "Pelat 4×3×0,1",
+      "kind": "plt",
+      "n": 1,
+      "p": 4,
+      "l": 3,
+      "t": 0.1
+     }
+    ]
+   },
+   {
+    "id": "S3-I005",
+    "level": 1,
+    "type": "item",
+    "name": "Pekerjaan bebas PPN",
+    "unit": "ls",
+    "price": 500000,
+    "qty": 2,
+    "source": "[NONPPN]"
+   },
+   {
+    "id": "S3-I006",
+    "level": 1,
+    "type": "item",
+    "name": "Sewa alat bantu",
+    "unit": "jam",
+    "price": 30000,
+    "priceExpr": "=2*15000",
+    "qty": 8
+   },
+   {
+    "id": "S3-I007",
+    "level": 1,
+    "type": "item",
+    "name": "Bekisting dikurangi bukaan",
+    "unit": "m2",
+    "price": 150000,
+    "vol": [
+     {
+      "id": "S3-V03",
+      "ket": "Bekisting penuh",
+      "kind": "pl",
+      "n": 1,
+      "p": 10,
+      "l": 3
+     },
+     {
+      "id": "S3-V04",
+      "ket": "Dikurangi bukaan",
+      "kind": "pl",
+      "n": -1,
+      "p": 2,
+      "l": 1.5
+     }
+    ]
+   }
+  ],
+  "notes": {},
+  "sched": {},
+  "prog": {},
+  "act": {},
+  "hasModel": false
+ }
+}

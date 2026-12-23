@@ -1,0 +1,61 @@
+{
+  "schema": "tr-identity/1",
+  "diperbarui": "2026-12-23",
+  "mandat": "MEGA-COOKING-4.0 bagian 07 R8 - Identitas Titik Rancang Estimator 2027",
+  "nama": {
+    "resmi": "TR ESTIMATOR",
+    "status": "DIPUTUSKAN_PEMILIK",
+    "catatan": "Nama resmi ditetapkan pemilik (2026-12-23): TR ESTIMATOR. String legacy lain di sumber Web/pendamping masih dicatat apa adanya untuk pelacakan.",
+    "teramati": [
+      { "nilai": "Titik Rancang Estimator NEXT", "sumber": "app/next/src/app/layout.tsx", "konteks": "judul metadata aplikasi web" },
+      { "nilai": "Titik Rancang Estimator NEXT", "sumber": "app/next/src/shell/AppShell.tsx", "konteks": "merek shell dan judul dokumen" },
+      { "nilai": "TR ESTIMATOR", "sumber": "app/studio/src-tauri/tauri.conf.json", "konteks": "productName Tauri (resmi)" },
+      { "nilai": "Titik Rancang Studio.", "sumber": "app/next/src/startup/EstimatorSplash.tsx", "konteks": "merek pada splash resmi" },
+      { "nilai": "Titik Rancang Estimator", "sumber": "app/src/main.rs", "konteks": "judul jendela pendamping" },
+      { "nilai": "Titik Rancang Estimator untuk", "sumber": "installer/tauri.bundle.conf.json", "konteks": "deskripsi panjang installer" }
+    ]
+  },
+  "versi": {
+    "labelSplash": "2027",
+    "guiTauri": "5.6.0",
+    "pendampingRust": "5.6.0",
+    "status": "DISATUKAN_5.6.0_LABEL_SPLASH_2027",
+    "teramati": [
+      { "nilai": "Versi 2027", "sumber": "app/next/src/startup/EstimatorSplash.tsx", "konteks": "label splash" },
+      { "nilai": "\"version\":\"5.6.0\"", "sumber": "app/studio/src-tauri/tauri.conf.json", "konteks": "versi GUI Tauri" },
+      { "nilai": "version=\"5.6.0\"", "sumber": "app/Cargo.toml", "konteks": "versi bin pendamping tr_estimator" }
+    ]
+  },
+  "identifier": {
+    "nilai": "id.titikrancang.studio",
+    "status": "DIPERTAHANKAN_PEMILIK",
+    "sumber": "app/studio/src-tauri/tauri.conf.json"
+  },
+  "aset": {
+    "loading": {
+      "jenis": "loading screen / splash",
+      "berkasPublik": "app/next/src/startup/assets/estimator-2027.png",
+      "sha256Disetujui": "e288dc9ef8128c7d08583584d140ec67801af4766ba23d6d0b3a00165c984360",
+      "dimensi": "1568x1003",
+      "statusPublik": "PLACEHOLDER",
+      "penanda": "data-identity-placeholder",
+      "lokasiPrivat": "koordinasi/mandat/loading-2027/asli/assets/estimator-2027.png",
+      "hak": "BELUM_DIVERIFIKASI_PEMILIK"
+    },
+    "ikon": {
+      "jenis": "ikon aplikasi/installer",
+      "berkas": "app/studio/src-tauri/icons/icon.ico",
+      "sha256Disetujui": null,
+      "status": "TIDAK_ADA",
+      "dirujukOleh": [
+        "app/studio/src-tauri/tauri.conf.json",
+        "installer/tauri.bundle.conf.json"
+      ],
+      "hak": "BELUM_DIVERIFIKASI_PEMILIK"
+    }
+  },
+  "keputusanPemilik": [
+    "Hak distribusi aset identitas asli (loading screen 1568x1003 dan ikon .ico) ditunda ke rilis eksternal",
+    "Izin memuat splash PNG asli di paket komersial dan publik ditunda ke rilis eksternal"
+  ]
+}

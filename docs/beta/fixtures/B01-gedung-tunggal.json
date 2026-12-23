@@ -1,0 +1,460 @@
+{
+ "app": "Titik Rancang Estimator NEXT",
+ "schema": 6,
+ "exportedAt": "2026-12-19T00:00:00.000Z",
+ "generator": "beta-fixture-generator (MC4 BETA_PLAN)",
+ "note": "Proyek SINTETIS untuk beta - bukan data pelanggan (skema 6)",
+ "project": {
+  "id": "BETA-S1-GEDUNG-TUNGGAL",
+  "info": {
+   "schema": 6,
+   "name": "[SINTETIS] Gedung kantor dua lantai",
+   "lokasi": "Sintetis - Kota Contoh",
+   "tahun": 2026,
+   "pemilik": "SINTETIS - bukan data pelanggan",
+   "sumberHarga": "Data simulasi beta MC4 - bukan harga pasar",
+   "acuan": "Beta pack BETA_PLAN (MC4)",
+   "overhead": 5,
+   "profit": 10,
+   "ppn": 11,
+   "durasi": 56,
+   "minggu": 0,
+   "luas": 0,
+   "lantai": 2
+  },
+  "items": [
+   {
+    "id": "S1-G001",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN PERSIAPAN"
+   },
+   {
+    "id": "S1-I009",
+    "level": 1,
+    "type": "item",
+    "name": "Pembersihan lapangan dan perataan",
+    "unit": "m2",
+    "ahsp": "T.01",
+    "vol": [
+     {
+      "id": "S1-V001",
+      "ket": "Luas lahan kerja",
+      "kind": "pl",
+      "n": 1,
+      "p": 30,
+      "l": 22
+     }
+    ]
+   },
+   {
+    "id": "S1-I010",
+    "level": 1,
+    "type": "item",
+    "name": "Pengukuran dan pemasangan bouwplank",
+    "unit": "m'",
+    "ahsp": "T.02",
+    "vol": [
+     {
+      "id": "S1-V002",
+      "ket": "Keliling lahan",
+      "kind": "p",
+      "n": 2,
+      "p": 56
+     }
+    ]
+   },
+   {
+    "id": "S1-I011",
+    "level": 1,
+    "type": "item",
+    "name": "Direksi keet, gudang dan los kerja",
+    "unit": "m2",
+    "price": 1450000,
+    "vol": [
+     {
+      "id": "S1-V003",
+      "ket": "Direksi keet",
+      "kind": "pl",
+      "n": 1,
+      "p": 6,
+      "l": 4
+     }
+    ]
+   },
+   {
+    "id": "S1-I012",
+    "level": 1,
+    "type": "item",
+    "name": "Papan nama proyek",
+    "unit": "ls",
+    "price": 1250000,
+    "qty": 1
+   },
+   {
+    "id": "S1-G002",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN STRUKTUR LANTAI 1"
+   },
+   {
+    "id": "S1-G003",
+    "level": 1,
+    "type": "group",
+    "name": "Kolom K1 30×30"
+   },
+   {
+    "id": "S1-I013",
+    "level": 2,
+    "type": "item",
+    "name": "Beton kolom K1",
+    "unit": "m3",
+    "ahsp": "B.02",
+    "vol": [
+     {
+      "id": "S1-V004",
+      "ket": "12 kolom 30×30×4 m",
+      "kind": "plt",
+      "n": 12,
+      "p": 0.3,
+      "l": 0.3,
+      "t": 4
+     }
+    ]
+   },
+   {
+    "id": "S1-I014",
+    "level": 2,
+    "type": "item",
+    "name": "Bekisting kolom K1",
+    "unit": "m2",
+    "ahsp": "B.05",
+    "vol": [
+     {
+      "id": "S1-V005",
+      "ket": "Keliling 1,2 m × 4 m × 12",
+      "kind": "pl",
+      "n": 12,
+      "p": 1.2,
+      "l": 4
+     }
+    ]
+   },
+   {
+    "id": "S1-I015",
+    "level": 2,
+    "type": "item",
+    "name": "Pembesian kolom K1",
+    "unit": "kg",
+    "ahsp": "B.03",
+    "qty": 640.8
+   },
+   {
+    "id": "S1-G004",
+    "level": 1,
+    "type": "group",
+    "name": "Balok B1 25×40"
+   },
+   {
+    "id": "S1-I016",
+    "level": 2,
+    "type": "item",
+    "name": "Beton balok B1",
+    "unit": "m3",
+    "ahsp": "B.02",
+    "vol": [
+     {
+      "id": "S1-V006",
+      "ket": "8 balok 25×40×6 m",
+      "kind": "plt",
+      "n": 8,
+      "p": 0.25,
+      "l": 0.4,
+      "t": 6
+     }
+    ]
+   },
+   {
+    "id": "S1-I017",
+    "level": 2,
+    "type": "item",
+    "name": "Bekisting balok B1",
+    "unit": "m2",
+    "ahsp": "B.05",
+    "vol": [
+     {
+      "id": "S1-V007",
+      "ket": "8 balok keliling 1,05 m × 6 m",
+      "kind": "pl",
+      "n": 8,
+      "p": 1.05,
+      "l": 6
+     }
+    ]
+   },
+   {
+    "id": "S1-I018",
+    "level": 2,
+    "type": "item",
+    "name": "Pembesian balok B1",
+    "unit": "kg",
+    "ahsp": "B.03",
+    "qty": 480
+   },
+   {
+    "id": "S1-G005",
+    "level": 1,
+    "type": "group",
+    "name": "Pelat lantai t=12 cm"
+   },
+   {
+    "id": "S1-I019",
+    "level": 2,
+    "type": "item",
+    "name": "Beton pelat lantai",
+    "unit": "m3",
+    "ahsp": "B.02",
+    "vol": [
+     {
+      "id": "S1-V008",
+      "ket": "Pelat 24×15×0,12 m",
+      "kind": "plt",
+      "n": 1,
+      "p": 24,
+      "l": 15,
+      "t": 0.12
+     }
+    ]
+   },
+   {
+    "id": "S1-I020",
+    "level": 2,
+    "type": "item",
+    "name": "Bekisting pelat lantai",
+    "unit": "m2",
+    "ahsp": "B.07",
+    "vol": [
+     {
+      "id": "S1-V009",
+      "ket": "Pelat 24×15 m",
+      "kind": "pl",
+      "n": 1,
+      "p": 24,
+      "l": 15
+     }
+    ]
+   },
+   {
+    "id": "S1-I021",
+    "level": 2,
+    "type": "item",
+    "name": "Pembesian pelat lantai",
+    "unit": "kg",
+    "ahsp": "B.03",
+    "qty": 4320
+   },
+   {
+    "id": "S1-G006",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN ARSITEKTUR"
+   },
+   {
+    "id": "S1-I022",
+    "level": 1,
+    "type": "item",
+    "name": "Pasangan dinding bata ringan",
+    "unit": "m2",
+    "ahsp": "D.01",
+    "vol": [
+     {
+      "id": "S1-V010",
+      "ket": "2 lantai dinding 120×3,5",
+      "kind": "pl",
+      "n": 2,
+      "p": 120,
+      "l": 3.5
+     },
+     {
+      "id": "S1-V011",
+      "ket": "Dikurangi bukaan",
+      "kind": "p",
+      "n": -1,
+      "p": 96
+     }
+    ]
+   },
+   {
+    "id": "S1-I023",
+    "level": 1,
+    "type": "item",
+    "name": "Plesteran dinding",
+    "unit": "m2",
+    "ahsp": "D.02",
+    "vol": [
+     {
+      "id": "S1-V012",
+      "ket": "Dua sisi",
+      "kind": "pl",
+      "n": 2,
+      "p": 240,
+      "l": 3.5
+     }
+    ]
+   },
+   {
+    "id": "S1-I024",
+    "level": 1,
+    "type": "item",
+    "name": "Acian dinding",
+    "unit": "m2",
+    "ahsp": "D.03",
+    "vol": [
+     {
+      "id": "S1-V013",
+      "ket": "Dua sisi",
+      "kind": "pl",
+      "n": 2,
+      "p": 240,
+      "l": 3.5
+     }
+    ]
+   },
+   {
+    "id": "S1-I025",
+    "level": 1,
+    "type": "item",
+    "name": "Pasangan lantai keramik",
+    "unit": "m2",
+    "ahsp": "F.02",
+    "vol": [
+     {
+      "id": "S1-V014",
+      "ket": "Lantai dasar",
+      "kind": "pl",
+      "n": 1,
+      "p": 24,
+      "l": 15
+     }
+    ]
+   },
+   {
+    "id": "S1-I026",
+    "level": 1,
+    "type": "item",
+    "name": "Pengecatan dinding interior",
+    "unit": "m2",
+    "ahsp": "C.01",
+    "vol": [
+     {
+      "id": "S1-V015",
+      "ket": "Luas cat dinding",
+      "kind": "p",
+      "n": 1,
+      "p": 744
+     }
+    ]
+   },
+   {
+    "id": "S1-G007",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN MEP"
+   },
+   {
+    "id": "S1-I027",
+    "level": 1,
+    "type": "item",
+    "name": "Instalasi titik lampu",
+    "unit": "ttk",
+    "ahsp": "E.01",
+    "qty": 24
+   },
+   {
+    "id": "S1-I028",
+    "level": 1,
+    "type": "item",
+    "name": "Instalasi titik stop kontak",
+    "unit": "ttk",
+    "ahsp": "E.02",
+    "qty": 18
+   },
+   {
+    "id": "S1-I029",
+    "level": 1,
+    "type": "item",
+    "name": "Instalasi pipa air bersih",
+    "unit": "m'",
+    "ahsp": "M.01",
+    "vol": [
+     {
+      "id": "S1-V016",
+      "ket": "Panjang pipa",
+      "kind": "p",
+      "n": 1,
+      "p": 85
+     }
+    ]
+   },
+   {
+    "id": "S1-I030",
+    "level": 1,
+    "type": "item",
+    "name": "Pemasangan kloset duduk",
+    "unit": "unit",
+    "ahsp": "M.03",
+    "qty": 4
+   },
+   {
+    "id": "S1-G008",
+    "level": 0,
+    "type": "group",
+    "name": "PEKERJAAN LAIN-LAIN"
+   },
+   {
+    "id": "S1-I031",
+    "level": 1,
+    "type": "item",
+    "name": "Pekerjaan bebas tanpa AHSP",
+    "unit": "ls",
+    "price": 750000,
+    "qty": 1,
+    "source": "[NONPPN]"
+   },
+   {
+    "id": "S1-I032",
+    "level": 1,
+    "type": "item",
+    "name": "Jasa pengujian peralatan",
+    "unit": "jam",
+    "price": 30000,
+    "priceExpr": "=2*15000",
+    "qty": 2
+   }
+  ],
+  "notes": {
+   "S1-I012": "Catatan sintetis: periksa keberadaan setelah buka ulang."
+  },
+  "sched": {
+   "S1-G001": {
+    "start": 0,
+    "dur": 2
+   },
+   "S1-G002": {
+    "start": 2,
+    "dur": 10
+   },
+   "S1-G006": {
+    "start": 12,
+    "dur": 9
+   },
+   "S1-G007": {
+    "start": 14,
+    "dur": 7
+   }
+  },
+  "prog": {},
+  "act": {},
+  "hasModel": false
+ }
+}
